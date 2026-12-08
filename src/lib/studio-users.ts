@@ -1,5 +1,6 @@
 import "server-only";
 
+import { callDatabase, databaseEnabled } from "@/lib/database";
 import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import fs from "fs";
 import path from "path";
@@ -58,6 +59,10 @@ function isUser(value: unknown): value is StudioUser {
 }
 
 function readUsers() {
+  if (databaseEnabled()) {
+    const loaded = callDatabase<StudioUser[]>({ op: "users-load" });
+    if (loaded) return loaded.filter(isUser);
+  }
   const file = usersFile();
   if (!fs.existsSync(file)) return [] as StudioUser[];
   const parsed = JSON.parse(fs.readFileSync(file, "utf8")) as unknown;
@@ -66,6 +71,11 @@ function readUsers() {
 }
 
 function writeUsers(users: StudioUser[]) {
+  if (databaseEnabled()) {
+    const saved = callDatabase<boolean>({ op: "users-save", users });
+    if (!saved) throw new Error("The studio database could not be saved.");
+    return;
+  }
   const file = usersFile();
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const temporary = `${file}.${process.pid}.tmp`;

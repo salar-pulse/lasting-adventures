@@ -6,6 +6,7 @@ import { assignSequence, buildMediaFileName, explainMediaName, isMediaFileName, 
 import { getLongformHtml, readSeedHtml } from "@/lib/longform";
 import { canonicalSiteUrl } from "@/lib/site-host";
 import { siteKind } from "@/lib/site-mode";
+import { callDatabase, databaseEnabled } from "@/lib/database";
 import { randomUUID } from "crypto";
 import fs from "fs";
 import path from "path";
@@ -21,7 +22,38 @@ export function mediaDir() {
   return path.join(dataRoot(), "media");
 }
 
+function mediaNames() {
+  if (databaseEnabled()) {
+    const names = callDatabase<string[]>({ op: "media-list" });
+    if (names) return names.filter((name) => isMediaFileName(name));
+  }
+  const dir = mediaDir();
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((name) => isMediaFileName(name));
+}
+
+function mediaTaken(name: string) {
+  if (databaseEnabled()) {
+    const taken = callDatabase<boolean>({ op: "media-exists", name });
+    if (typeof taken === "boolean") return taken;
+  }
+  return fs.existsSync(path.join(mediaDir(), name));
+}
+
+export function readMediaBytes(name: string) {
+  if (!isMediaFileName(name)) return null;
+  if (databaseEnabled()) {
+    const loaded = callDatabase<{ data: string | null }>({ op: "media-read", name });
+    if (loaded?.data) return Buffer.from(loaded.data, "base64");
+    if (loaded) return null;
+  }
+  const file = mediaFile(name);
+  if (!file) return null;
+  return fs.readFileSync(file);
+}
+
 export function listMedia(): MediaItem[] {
+  if (databaseEnabled()) return mediaNames().map((name) => ({ name, url: `/media/${name}` }));
   const dir = mediaDir();
   if (!fs.existsSync(dir)) return [];
   return fs
@@ -245,9 +277,7 @@ export function mediaFile(name: string) {
 }
 
 function storedNames() {
-  const dir = mediaDir();
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir).filter((name) => isMediaFileName(name));
+  return mediaNames();
 }
 
 function allocateName(naming: MediaNameInput, extension: string, ignore?: string) {
@@ -255,8 +285,7 @@ function allocateName(naming: MediaNameInput, extension: string, ignore?: string
   if (sequence > 9999) return { error: "That park, date, and trip already has 9999 pictures." };
   let name = buildMediaFileName({ ...naming, sequence, extension });
   if (!name) return { error: explainMediaName(naming) };
-  const dir = mediaDir();
-  while (name && name !== ignore && fs.existsSync(path.join(dir, name))) {
+  while (name && name !== ignore && mediaTaken(name)) {
     sequence += 1;
     if (sequence > 9999) return { error: "That park, date, and trip already has 9999 pictures." };
     name = buildMediaFileName({ ...naming, sequence, extension });
@@ -283,11 +312,17 @@ export async function saveMedia(file: File, folderId?: string | null, naming?: M
   const allocated = allocateName(naming, extension);
   if (!allocated.name) return { error: allocated.error ?? explainMediaName(naming) };
   const bytes = Buffer.from(await file.arrayBuffer());
-  const dir = mediaDir();
-  fs.mkdirSync(dir, { recursive: true });
-  const target = path.join(dir, allocated.name);
-  if (fs.existsSync(target)) return { error: "A picture already has that name. Upload it again so it can take the next number." };
-  fs.writeFileSync(target, bytes);
+  if (databaseEnabled()) {
+    if (mediaTaken(allocated.name)) return { error: "A picture already has that name. Upload it again so it can take the next number." };
+    const saved = callDatabase<boolean>({ op: "media-write", name: allocated.name, data: bytes.toString("base64") });
+    if (!saved) return { error: "The picture could not be saved." };
+  } else {
+    const dir = mediaDir();
+    fs.mkdirSync(dir, { recursive: true });
+    const target = path.join(dir, allocated.name);
+    if (fs.existsSync(target)) return { error: "A picture already has that name. Upload it again so it can take the next number." };
+    fs.writeFileSync(target, bytes);
+  }
   const url = `/media/${allocated.name}`;
   if (destination) {
     catalog.files[url] = destination;
@@ -306,20 +341,31 @@ function libraryFileName(url: string) {
 export async function renameMedia(url: string, naming: MediaNameInput): Promise<{ error?: string }> {
   const currentName = libraryFileName(url);
   if (!currentName) return adoptMedia(url, naming);
-  const file = mediaFile(currentName);
-  if (!file) return { error: "That picture is no longer there." };
+  if (databaseEnabled() ? !mediaTaken(currentName) : !mediaFile(currentName)) return { error: "That picture is no longer there." };
   const extension = currentName.split(".").pop()?.toLowerCase() ?? "";
   const allocated = allocateName(naming, extension, currentName);
   if (!allocated.name) return { error: allocated.error ?? explainMediaName(naming) };
   if (allocated.name === currentName) return {};
-  const target = path.join(path.dirname(file), allocated.name);
-  if (fs.existsSync(target)) return { error: "A picture already has that name." };
-  fs.renameSync(file, target);
+  if (databaseEnabled()) {
+    if (mediaTaken(allocated.name)) return { error: "A picture already has that name." };
+    const renamed = callDatabase<boolean>({ op: "media-rename", from: currentName, to: allocated.name });
+    if (!renamed) return { error: "That name could not be saved." };
+  } else {
+    const file = mediaFile(currentName);
+    if (!file) return { error: "That picture is no longer there." };
+    const target = path.join(path.dirname(file), allocated.name);
+    if (fs.existsSync(target)) return { error: "A picture already has that name." };
+    fs.renameSync(file, target);
+  }
   try {
     rewriteSharedMediaUrl(`/media/${currentName}`, `/media/${allocated.name}`);
   } catch {
     try {
-      fs.renameSync(target, file);
+      if (databaseEnabled()) callDatabase<boolean>({ op: "media-rename", from: allocated.name, to: currentName });
+      else {
+        const file = mediaFile(allocated.name);
+        if (file) fs.renameSync(file, path.join(path.dirname(file), currentName));
+      }
     } catch {
       return { error: "The file name changed, but the library record could not be updated." };
     }
@@ -455,11 +501,17 @@ async function adoptMedia(url: string, naming: MediaNameInput) {
   if ("error" in loaded) return { error: loaded.error };
   const allocated = allocateName(naming, loaded.extension);
   if (!allocated.name) return { error: allocated.error ?? explainMediaName(naming) };
-  const dir = mediaDir();
-  fs.mkdirSync(dir, { recursive: true });
-  const target = path.join(dir, allocated.name);
-  if (fs.existsSync(target)) return { error: "A picture already has that name." };
-  fs.writeFileSync(target, loaded.bytes);
+  if (databaseEnabled()) {
+    if (mediaTaken(allocated.name)) return { error: "A picture already has that name." };
+    const saved = callDatabase<boolean>({ op: "media-write", name: allocated.name, data: loaded.bytes.toString("base64") });
+    if (!saved) return { error: "The picture could not be saved." };
+  } else {
+    const dir = mediaDir();
+    fs.mkdirSync(dir, { recursive: true });
+    const target = path.join(dir, allocated.name);
+    if (fs.existsSync(target)) return { error: "A picture already has that name." };
+    fs.writeFileSync(target, loaded.bytes);
+  }
   const nextUrl = `/media/${allocated.name}`;
   const articles: Record<string, string> = {};
   for (const entry of getLongformIndex()) {
@@ -476,7 +528,8 @@ async function adoptMedia(url: string, naming: MediaNameInput) {
   const rewritten = rewritePictureUrl(url, nextUrl, { articles, trips, heroImage });
   if (rewritten.error) {
     try {
-      fs.unlinkSync(target);
+      if (databaseEnabled()) callDatabase<boolean>({ op: "media-delete", name: allocated.name });
+      else fs.unlinkSync(path.join(mediaDir(), allocated.name));
     } catch {
       return { error: "The picture was copied, but the site could not be updated." };
     }

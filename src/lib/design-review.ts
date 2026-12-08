@@ -4,6 +4,7 @@ import type { ReviewColumn, ReviewComment, ReviewItem, ReviewKind, ReviewStatus 
 import { reviewKinds, reviewStatuses } from "@/lib/design-review-types";
 import { siteKind } from "@/lib/site-mode";
 import type { SiteKind } from "@/lib/site-host";
+import { callDatabase, databaseEnabled } from "@/lib/database";
 import { randomUUID } from "crypto";
 import fs from "fs";
 import path from "path";
@@ -128,6 +129,17 @@ function cleanComments(value: unknown) {
 }
 
 function readFile(site: SiteKind): ReviewFile {
+  if (databaseEnabled()) {
+    const loaded = callDatabase<ReviewFile>({ op: "reviews-load", site });
+    if (loaded && Array.isArray(loaded.items)) {
+      return {
+        items: loaded.items.filter((item): item is StoredItem => {
+          if (!item || typeof item !== "object") return false;
+          return typeof item.id === "string" && item.id.length > 0;
+        }),
+      };
+    }
+  }
   const file = reviewFile(site);
   if (!fs.existsSync(file)) return { items: [] };
   const parsed = JSON.parse(fs.readFileSync(file, "utf8")) as { items?: unknown };
@@ -141,6 +153,11 @@ function readFile(site: SiteKind): ReviewFile {
 }
 
 function writeFile(site: SiteKind, data: ReviewFile) {
+  if (databaseEnabled()) {
+    const saved = callDatabase<boolean>({ op: "reviews-save", site, items: data.items });
+    if (!saved) throw new Error("The studio database could not be saved.");
+    return;
+  }
   const file = reviewFile(site);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const temporary = `${file}.tmp`;

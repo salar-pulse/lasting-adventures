@@ -1,5 +1,4 @@
-import { mediaFile } from "@/lib/media";
-import fs from "fs";
+import { readMediaBytes } from "@/lib/media";
 
 export const dynamic = "force-dynamic";
 
@@ -13,10 +12,9 @@ const types: Record<string, string> = {
 
 export async function GET(_request: Request, { params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
-  const file = mediaFile(name);
-  if (!file) return new Response("Not found", { status: 404 });
+  const body = readMediaBytes(name);
+  if (!body) return new Response("Not found", { status: 404 });
   const extension = name.split(".").pop()?.toLowerCase() ?? "";
-  const body = fs.readFileSync(file);
   return new Response(new Uint8Array(body), {
     headers: {
       "Content-Type": types[extension] ?? "application/octet-stream",

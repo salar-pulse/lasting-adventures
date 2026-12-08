@@ -8,6 +8,7 @@ import { siteKind } from "@/lib/site-mode";
 import { parseTheme, type Theme } from "@/lib/theme";
 import type { SiteKind } from "@/lib/site-host";
 import type { Audience, Block, BookingMode, DestinationId, Difficulty, Trip, TripStatus, TripType } from "@/lib/types";
+import { callDatabase, databaseEnabled } from "@/lib/database";
 import { cache } from "react";
 import fs from "fs";
 import path from "path";
@@ -153,7 +154,30 @@ function emptyStore(): CmsStore {
   return { trips: {}, org: {}, pages: {}, articles: {}, placement: {}, knowledge: emptyKnowledge(), media: emptyMedia(), posts: {}, googleReviews: emptyGoogleReviews(), homepage: null, tripLayouts: {}, theme: null };
 }
 
+function storeSite(file: string): SiteKind {
+  return file.endsWith("cms.org.json") ? "org" : "com";
+}
+
 function readParsed(file: string): CmsStore {
+  if (databaseEnabled()) {
+    const loaded = callDatabase<Partial<CmsStore>>({ op: "load", site: storeSite(file) });
+    if (loaded) {
+      return {
+        trips: loaded.trips && typeof loaded.trips === "object" ? loaded.trips : {},
+        org: loaded.org && typeof loaded.org === "object" ? loaded.org : {},
+        pages: loaded.pages && typeof loaded.pages === "object" ? loaded.pages : {},
+        articles: loaded.articles && typeof loaded.articles === "object" ? loaded.articles : {},
+        placement: loaded.placement && typeof loaded.placement === "object" ? loaded.placement : {},
+        knowledge: readKnowledge(loaded.knowledge),
+        media: readMedia(loaded.media),
+        posts: readPosts(loaded.posts),
+        googleReviews: normalizeGoogleReviews(loaded.googleReviews),
+        homepage: isHomepageSettings(loaded.homepage) ? loaded.homepage : null,
+        tripLayouts: readTripLayouts(loaded.tripLayouts),
+        theme: parseTheme(loaded.theme),
+      };
+    }
+  }
   if (!fs.existsSync(file)) return emptyStore();
   const parsed = JSON.parse(fs.readFileSync(file, "utf8")) as Partial<CmsStore>;
   return {
@@ -210,6 +234,11 @@ export function studioActivity(site: SiteKind) {
 }
 
 function writeJson(file: string, store: CmsStore) {
+  if (databaseEnabled()) {
+    const saved = callDatabase<boolean>({ op: "save", site: storeSite(file), store });
+    if (!saved) throw new Error("The studio database could not be saved.");
+    return;
+  }
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const temporary = `${file}.tmp`;
   fs.writeFileSync(temporary, `${JSON.stringify(store, null, 2)}\n`);
@@ -445,7 +474,7 @@ export function rewriteSharedMediaUrl(oldUrl: string, newUrl: string) {
   const nextCom = replaceUrl(com, oldUrl, newUrl);
   if (!sameJson(com, nextCom)) writeJson(comFile, nextCom);
   const orgFile = storeFile("org");
-  if (!fs.existsSync(orgFile)) return;
+  if (!databaseEnabled() && !fs.existsSync(orgFile)) return;
   const org = readParsed(orgFile);
   const nextOrg = replaceUrl(org, oldUrl, newUrl);
   if (!sameJson(org, nextOrg)) writeJson(orgFile, nextOrg);
@@ -496,10 +525,10 @@ export function rewritePictureUrl(
     if (!sameJson(com, nextCom)) writeJson(comFile, nextCom);
 
     const orgFile = storeFile("org");
-    const org = fs.existsSync(orgFile) ? readParsed(orgFile) : emptyStore();
+    const org = databaseEnabled() || fs.existsSync(orgFile) ? readParsed(orgFile) : emptyStore();
     let nextOrg = JSON.parse(replacePictureText(JSON.stringify(org), oldUrl, newUrl)) as CmsStore;
     nextOrg = applySeedArticles(nextOrg, extras.articles);
-    if (!sameJson(org, nextOrg) && (fs.existsSync(orgFile) || Object.keys(nextOrg.articles).length > 0)) writeJson(orgFile, nextOrg);
+    if (!sameJson(org, nextOrg) && (databaseEnabled() || fs.existsSync(orgFile) || Object.keys(nextOrg.articles).length > 0)) writeJson(orgFile, nextOrg);
   } catch {
     return { error: "The picture was copied, but the site could not be updated." };
   }
