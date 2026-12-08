@@ -1,0 +1,884 @@
+[
+  {
+    "path": "/yosemite-national-park-guide-service/backpacking-trips/glacier-point-to-half-dome",
+    "title": "Yosemite Glacier Point to Half Dome Guided Backpacking Trip",
+    "description": "Our Yosemite Glacier Point to Half Dome Adventure is an epic backpacking journey through the most beautiful and popular parts of the park.",
+    "file": "yosemite-national-park-guide-service__backpacking-trips__glacier-point-to-half-dome.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/backpacking-trips/hidden-yosemite-backpacking-trip",
+    "title": "Guided Yosemite Backpacking Tours - Explore Hidden Yosemite!",
+    "description": "Join us for our epic Guided Yosemite backpacking tours into the northern portion of Yosemite - the last true wilderness of the Sierra Nevada.",
+    "file": "yosemite-national-park-guide-service__backpacking-trips__hidden-yosemite-backpacking-trip.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/backpacking-trips/the-ozette-triangle",
+    "title": "Ozette Triangle & Cape Alava Olympic Backpacking Trips",
+    "description": "Looking to explore Olympic National Park? Our Ozette Triangle & Cape Alava Backpacking Trip is a once in a lifetime opportunity!",
+    "file": "olympic-national-park-guide-service__backpacking-trips__the-ozette-triangle.html"
+  },
+  {
+    "path": "/joshua-tree-national-park-winter-camps/5-day-joshua-tree-desert-adventure",
+    "title": "Teen Backpacking Trips - 5-Day Joshua Tree Winter Camp",
+    "description": "Join us on our brand-new 5-Day Teen backpacking trips in Joshua Tree during winter break! Epic backpacking and camping under the stars.",
+    "file": "joshua-tree-national-park-winter-camps__5-day-joshua-tree-desert-adventure.html"
+  },
+  {
+    "path": "/yosemite-national-park-outdoor-summer-camps/yosemite-6-day-young-adventurers-program",
+    "title": "Yosemite Summer Camp for Kids | 6-Day Trip",
+    "description": "Our Young Adventurer's Program is a 6-day outdoor summer camp for kids, the perfect introduction to backpacking and camping.",
+    "file": "yosemite-national-park-outdoor-summer-camps__yosemite-6-day-young-adventurers-program.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/half-dome-in-a-day",
+    "title": "Half Dome Day Hike | Summit in a Day, Permit Included",
+    "description": "A Half Dome day hike can be logistically challenging. Leave the permitting and planning to us on our Half Dome in a Day trip.",
+    "file": "yosemite-national-park-guide-service__day-hikes__half-dome-in-a-day.html"
+  },
+  {
+    "path": "/joshua-tree-national-park-guide-service/backpacking-trips/4-day-joshua-tree-backpacking",
+    "title": "Joshua Tree Backpacking Trips",
+    "description": "Joshua Tree Backpacking Trips - 4 Day Guided Adventures exploring this unique and diverse ecosystem. Led by our award-winning guides!",
+    "file": "joshua-tree-national-park-guide-service__backpacking-trips__4-day-joshua-tree-backpacking.html"
+  },
+  {
+    "path": "/joshua-tree-national-park-guide-service/camping-trips/joshua-tree-4-day-classic-camping",
+    "title": "Joshua Tree 4-Day Classic Camping & Hiking Trip",
+    "description": "Our 4-day Joshua Tree camping trip blends a classic desert camping experience with epic day hikes through this beautiful landscape.",
+    "file": "joshua-tree-national-park-guide-service__camping-trips__joshua-tree-4-day-classic-camping.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/backpacking-trips/hoh-rainforest-and-the-blue-glacier",
+    "title": "Hoh Rainforest Backpacking Trip | Olympic NP Guides",
+    "description": "Our Hoh Rainforest backpacking trip to Blue Glacier is a favorite of guides and guests alike. Highly rated and reviewed.",
+    "file": "olympic-national-park-guide-service__backpacking-trips__hoh-rainforest-and-the-blue-glacier.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/backpacking-trips/north-coast-backpack-trip",
+    "title": "Olympic North Coast Backpacking Trip | Top-Rated",
+    "description": "Our Olympic North Coast backpacking trip explores remote coastal wilderness at the northwestern edge of the continental U.S.",
+    "file": "olympic-national-park-guide-service__backpacking-trips__north-coast-backpack-trip.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/backpacking-trips/rainforests-and-alpine-lakes",
+    "title": "Olympic Backpacking Trip: Rainforest & Alpine Lakes",
+    "description": "A guided Olympic backpacking trip through the Hoh River Valley and the High Divide Trail, with alpine lakes, wildflowers, and Mount Olympus views.",
+    "file": "olympic-national-park-guide-service__backpacking-trips__rainforests-and-alpine-lakes.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/backpacking-trips/sol-duc-and-the-seven-lakes-basin",
+    "title": "Olympic National Park Tour - Sol Duc & the Seven Lakes",
+    "description": "Our Sol Duc and the Seven Lakes Basin Backpacking Trip is possibly our most popular Olympic National Park Tour.",
+    "file": "olympic-national-park-guide-service__backpacking-trips__sol-duc-and-the-seven-lakes-basin.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/backpacking-trips/the-grand-valley",
+    "title": "Backpacking in Olympic National Park - The Grand Valley",
+    "description": "Our Grand Valley Guided Trip is a Perfect Way To Experience Backpacking in Olympic National Park. Top-Rated Backpacking Guide Service",
+    "file": "olympic-national-park-guide-service__backpacking-trips__the-grand-valley.html"
+  },
+  {
+    "path": "/olympic-camping/olympic-national-park-camping",
+    "title": "Olympic National Park Camping & Hiking Trips",
+    "description": "Our Olympic National Park classic camping trip is an adventure suited for everyone, exploring this incredibly diverse park.",
+    "file": "olympic-camping__olympic-national-park-camping.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/day-hikes/hurricane-hill-klahhane-ridge",
+    "title": "Hurricane Hill & Klahhane Ridge Guided Day Hike",
+    "description": "Guided day hikes on Hurricane Hill and Klahhane Ridge in Olympic National Park, with wildflowers, wildlife, and panoramic Hurricane Ridge views.",
+    "file": "olympic-national-park-guide-service__day-hikes__hurricane-hill-klahhane-ridge.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/day-hikes/lake-crescent-mt-stormking-marymere-falls",
+    "title": "Lake Crescent Hike: Mt. Storm King & Marymere Falls",
+    "description": "A guided Lake Crescent hike to Mt. Storm King and Marymere Falls in Olympic National Park, with trail stats and directions from Port Angeles.",
+    "file": "olympic-national-park-guide-service__day-hikes__lake-crescent-mt-stormking-marymere-falls.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/day-hikes/maiden-peak-hike",
+    "title": "Maiden Peak Day Hike - Best Hikes in Olympic National Park",
+    "description": "If you are interested in an Olympic day hike that has it all, then look no further than our Maiden Peak hike!",
+    "file": "olympic-national-park-guide-service__day-hikes__maiden-peak-hike.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/day-hikes/ozette-triangle-day-hike",
+    "title": "Ozette Coast Hike - Olympic National Park Day Hikes",
+    "description": "Our Ozette Coast Hike is a great choice for those looking for great guided Olympic National Park Day Hikes.",
+    "file": "olympic-national-park-guide-service__day-hikes__ozette-triangle-day-hike.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/day-hikes/rialto-beach-tide-pooling-hike",
+    "title": "Rialto Beach Hike | Tide Pool Day Hike, Olympic NP",
+    "description": "Our Rialto Beach tide pooling hike is one of our most popular Olympic National Park day hikes, perfect for all ability levels.",
+    "file": "olympic-national-park-guide-service__day-hikes__rialto-beach-tide-pooling-hike.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/day-hikes/sol-duc-lovers-lane-loop-day-hike",
+    "title": "Sol Duc Falls Loop Day Hike, Olympic National Park",
+    "description": "A guided Sol Duc Falls and Lover's Lane loop day hike in Olympic, with old-growth forest, river views, and an optional soak at the nearby hot springs.",
+    "file": "olympic-national-park-guide-service__day-hikes__sol-duc-lovers-lane-loop-day-hike.html"
+  },
+  {
+    "path": "/olympic-national-park-outdoor-summer-camps/pacific-northwest-summer-camp-backpacking-adventure-for-teens",
+    "title": "Pacific Northwest Summer Camps - Olympic 10 Day Backpacking",
+    "description": "Our 10 Day Teen Adventure Summer Camps in Olympic National Park allow your teen to explore everything this richly diverse Park has to offer.",
+    "file": "olympic-national-park-outdoor-summer-camps__pacific-northwest-summer-camp-backpacking-adventure-for-teens.html"
+  },
+  {
+    "path": "/olympic-national-park-outdoor-summer-camps/13-day-olympic-backpacking-adventure-for-teens",
+    "title": "Teen Adventure Summer Camps - Olympic 13 Day Backpacking",
+    "description": "Our 13 Day Teen Adventure Summer Camps in Olympic National Park allow your teen to explore everything this richly diverse Park has to offer.",
+    "file": "olympic-national-park-outdoor-summer-camps__13-day-olympic-backpacking-adventure-for-teens.html"
+  },
+  {
+    "path": "/olympic-national-park-outdoor-summer-camps/backpacking-adventure-for-teens",
+    "title": "6-Day Olympic Backpacking Camp for Teens 13-18",
+    "description": "A 6-day Olympic backpacking camp for teens ages 13-18, with a choice of rugged coastal or alpine routes through rainforest and alpine lakes.",
+    "file": "olympic-national-park-outdoor-summer-camps__backpacking-adventure-for-teens.html"
+  },
+  {
+    "path": "/olympic-national-park-outdoor-summer-camps/olympic-6-day-young-adventurers-program",
+    "title": "Backpacking Summer Camps - 6 Day Coastal Backpacking Trip",
+    "description": "Looking for Summer Camp Options in Washington State? Our Olympic National Park Backpacking Summer Camps are Perfect for Outdoorsy Teens.",
+    "file": "olympic-national-park-outdoor-summer-camps__olympic-6-day-young-adventurers-program.html"
+  },
+  {
+    "path": "/olympic-national-park-outdoor-summer-camps/olympic-6-day-young-womens-program",
+    "title": "Summer Camps for Girls - Olympic NP Young Women's Program",
+    "description": "Interested in Outdoor Summer Camps for girls in Olympic National Park? Our Young Women's Programs are the Perfect Adventure Experience!",
+    "file": "olympic-national-park-outdoor-summer-camps__olympic-6-day-young-womens-program.html"
+  },
+  {
+    "path": "/sequoia-national-park-outdoor-summer-camps/10-day-sequoia-high-country-adventure",
+    "title": "Sequoia Backpacking for Teens: 10-Day High Country Trip",
+    "description": "A 10-day Sequoia backpacking trip for teens ages 15-18, with alpine lakes, high passes like Kaweah Gap, and a summit of 11,208-foot Alta Peak.",
+    "file": "sequoia-national-park-outdoor-summer-camps__10-day-sequoia-high-country-adventure.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/backpacking-trips/alpine-lakes-and-summits",
+    "title": "Alpine Lakes & Summits | Yosemite Backpacking Trip",
+    "description": "Our Alpine Lakes & Summits trip is a great way to camp in Yosemite, led by the #1 rated guided backpacking operator in the park.",
+    "file": "yosemite-national-park-guide-service__backpacking-trips__alpine-lakes-and-summits.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/backpacking-trips/the-amazing-sunsets-trip",
+    "title": "Yosemite Guided Backpacking Tour - The Amazing Sunsets Trip",
+    "description": "During this five-day Yosemite Guided Backpacking Tour, you\u2019ll experience some of Yosemite\u2019s pristine wilderness locations.",
+    "file": "yosemite-national-park-guide-service__backpacking-trips__the-amazing-sunsets-trip.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/backpacking-trips/cathedral-lakes-to-clouds-rest-half-dome",
+    "title": "Half Dome Backpacking Tour: #1 Rated Yosemite Guide Service",
+    "description": "Our Cathedral Lakes to Clouds Rest & Half Dome Backpacking Tour is a Phenomenal Way to Experience The Wonder of Yosemite! - #1 Rated Guides",
+    "file": "yosemite-national-park-guide-service__backpacking-trips__cathedral-lakes-to-clouds-rest-half-dome.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/backpacking-trips/founders-fall-adventure",
+    "title": "Yosemite Guided Backpacking Trips - Founders Fall Adventure",
+    "description": "Join Lasting Adventures\u2019 Founder/Executive Director Scott Gehrman on our special 6-day Yosemite Guided backpacking trips into the backcountry",
+    "file": "yosemite-national-park-guide-service__backpacking-trips__founders-fall-adventure.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/backpacking-trips/grand-canyon-of-the-tuolumne",
+    "title": "Guided Yosemite Tours - Grand Canyon of the Tuolumne",
+    "description": "Guided Yosemite Tours exploring the Grand Canyon of the Tuolumne - a true gem in a less-visited area of Yosemite. #1 Rated Guide Service",
+    "file": "yosemite-national-park-guide-service__backpacking-trips__grand-canyon-of-the-tuolumne.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/backpacking-trips/may-lake-to-snow-creek",
+    "title": "Yosemite Backpacking Adventures - May Lake to Snow Creek",
+    "description": "Our family-friendly May Lake to Snow Creek Yosemite Backpacking Adventures are an Excellent way To Camp & Backpack in Yosemite National Park.",
+    "file": "yosemite-national-park-guide-service__backpacking-trips__may-lake-to-snow-creek.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/backpacking-trips/tuolumne-meadows-to-half-dome",
+    "title": "Tuolumne Meadows to Half Dome Guided Tour",
+    "description": "Our Tuolumne Meadows to Half Dome Guided Tour is a perfect way to experience camping in Yosemite. #1 Guide Service in Yosemite since 1998!",
+    "file": "yosemite-national-park-guide-service__backpacking-trips__tuolumne-meadows-to-half-dome.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/backpacking-trips/yosemite-icons-backpacking",
+    "title": "Yosemite Backpacking Adventure - Yosemite Icons",
+    "description": "This Yosemite Backpacking Adventure offers stunning views of Yosemite\u2019s most famous landmarks from rarely seen perspectives.",
+    "file": "yosemite-national-park-guide-service__backpacking-trips__yosemite-icons-backpacking.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/backpacking-trips/yosemite-yoga-retreat",
+    "title": "Yosemite Yoga Retreat - A Guided Yoga Experience",
+    "description": "The stunning Sierra high country is your classroom for this three-day Yosemite yoga retreat! It doesn\u2019t get much better than yoga in Yosemite!",
+    "file": "yosemite-national-park-guide-service__backpacking-trips__yosemite-yoga-retreat.html"
+  },
+  {
+    "path": "/yosemite-national-park-classic-camping/yosemite-classic-camping-hiking",
+    "title": "Yosemite Camping Hiking Packages",
+    "description": "Our Yosemite Camping Hiking Packages combine the convenience of camping with daily excursions to every corner of this magnificent park.",
+    "file": "yosemite-national-park-classic-camping__yosemite-classic-camping-hiking.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/4-mile-trail-to-glacier-point-day-hike",
+    "title": "4 Mile Trail to Glacier Point | Yosemite Day Hike",
+    "description": "Looking for a guided Yosemite day hike? Our 4 Mile Trail to Glacier Point trip is challenging, with some of the park's best views.",
+    "file": "yosemite-national-park-guide-service__day-hikes__4-mile-trail-to-glacier-point-day-hike.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/clouds-rest-hike",
+    "title": "Clouds Rest Hike | Yosemite Day Hikes, #1 Rated",
+    "description": "Is the Clouds Rest hike worth it? We'd say so. It's one of our most popular Yosemite day hikes, and here's why guests love it.",
+    "file": "yosemite-national-park-guide-service__day-hikes__clouds-rest-hike.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/el-capitan-day-hike",
+    "title": "El Capitan Day Hike | Guided Climbing Wall Tour",
+    "description": "An extended day adventure for those who want to stand atop the giant monolith featured in the documentary Free Solo.",
+    "file": "yosemite-national-park-guide-service__day-hikes__el-capitan-day-hike.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/giant-sequoia-grove-hike",
+    "title": "Giant Sequoia Hike - Walk amongst the Big Trees of Yosemite",
+    "description": "Our Giant Sequoia hike in Yosemite is one of our most popular day hikes, and a great way to explore the Tuolumne and Merced Groves.",
+    "file": "yosemite-national-park-guide-service__day-hikes__giant-sequoia-grove-hike.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/glacier-point-down-panorama-mist-trail-day-hike",
+    "title": "Glacier Point to Yosemite Valley | Panorama Trail",
+    "description": "Our Glacier Point hike to Yosemite Valley descends the Panorama and Mist trails, revealing some of the park's most iconic views.",
+    "file": "yosemite-national-park-guide-service__day-hikes__glacier-point-down-panorama-mist-trail-day-hike.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/hetch-hetchy-and-wapama-falls-day-hike",
+    "title": "Hetch Hetchy and Wapama Falls Day Hike",
+    "description": "On our Hetch Hetchy and Wapama Falls Day Hike you will explore this beautiful and lesser-known Valley that John Muir called his favorite.",
+    "file": "yosemite-national-park-guide-service__day-hikes__hetch-hetchy-and-wapama-falls-day-hike.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/mist-trail-nevada-fall-loop",
+    "title": "Yosemite Mist Trail to Yosemite Nevada Falls Loop",
+    "description": "Our Yosemite Mist Trail to Yosemite Nevada Falls Loop is a Popular Yosemite Day Hike & is perfect for All Ages.",
+    "file": "yosemite-national-park-guide-service__day-hikes__mist-trail-nevada-fall-loop.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/yosemite-mist-trail-panorama-trail-glacier-point-and-4-mile-trail",
+    "title": "Yosemite Mist Trail To 4-Mile Trail",
+    "description": "Our Yosemite Mist Trail to 4 Mile Trail Hike is one of our Most Popular Yosemite Day Hiking Options. Guiding in Yosemite Since 1998!",
+    "file": "yosemite-national-park-guide-service__day-hikes__yosemite-mist-trail-panorama-trail-glacier-point-and-4-mile-trail.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/mount-hoffmann-hike",
+    "title": "Mount Hoffmann Hike - Yosemite National Park Guided Tours",
+    "description": "Mount Hoffmann Hike in Yosemite National Park, is one of our More Popular Day Hikes in Yosemite. Yosemite Guides Since 1998, Highly Rated...",
+    "file": "yosemite-national-park-guide-service__day-hikes__mount-hoffmann-hike.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/north-dome-day-hike",
+    "title": "North Dome Day Hike - Yosemite Hiking Tours",
+    "description": "Our North Dome Day Hike is one of Our More Popular Yosemite Hiking Trails. We've Been Guiding Yosemite Since 1998!",
+    "file": "yosemite-national-park-guide-service__day-hikes__north-dome-day-hike.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/sentinel-dome-and-taft-point-from-glacier-point",
+    "title": "Sentinel Dome and Taft Point Hike from Glacier Point",
+    "description": "Experience one of the most awe-inspiring day hikes in Yosemite. This guided hike takes you to Sentinel Dome and Taft Point from Glacier Point",
+    "file": "yosemite-national-park-guide-service__day-hikes__sentinel-dome-and-taft-point-from-glacier-point.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/tuolumne-meadows-tour",
+    "title": "Tuolumne Meadows Tour - Top-Rated Yosemite Guided Day Hikes",
+    "description": "Our Tuolumne Meadows hike is an amazing guided tour around the Yosemite high country - a favorite spot for locals and guides!",
+    "file": "yosemite-national-park-guide-service__day-hikes__tuolumne-meadows-tour.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/yosemite-falls-day-hike",
+    "title": "Yosemite Falls Hike - Yosemite Guided Day Hikes",
+    "description": "One of our more Popular Yosemite Day Hikes is our Yosemite Falls Hike. Join us on this beautiful hike and experience the wonder of Yosemite",
+    "file": "yosemite-national-park-guide-service__day-hikes__yosemite-falls-day-hike.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes/yosemite-valley-hiking-tour",
+    "title": "Yosemite Valley Guided Hike | Top-Rated Tours",
+    "description": "Looking for the best hiking trails in Yosemite? Our Yosemite Valley guided hike is perfect for day hikes and exploration.",
+    "file": "yosemite-national-park-guide-service__day-hikes__yosemite-valley-hiking-tour.html"
+  },
+  {
+    "path": "/yosemite-national-park-hiking-lodging/yosemite-lodging-hiking-packages",
+    "title": "Yosemite Lodging & Hiking Packages at Rush Creek",
+    "description": "A 6-day, 5-night Yosemite lodging and hiking package, with guided day hikes, daily pickup, and nightly stays at Rush Creek Lodge. Meals included.",
+    "file": "yosemite-national-park-hiking-lodging__yosemite-lodging-hiking-packages.html"
+  },
+  {
+    "path": "/yosemite-national-park-winter-adventures/badger-pass-to-dewey-point-snowshoe",
+    "title": "Snowshoeing Yosemite: Badger Pass to Dewey Point Guided Tour",
+    "description": "Interested in Snowshoeing Yosemite? Our Badger Pass to Dewey Point Snowshoeing Adventure is the Perfect Way to Experience Yosemite in Winter!",
+    "file": "yosemite-national-park-winter-adventures__badger-pass-to-dewey-point-snowshoe.html"
+  },
+  {
+    "path": "/yosemite-national-park-winter-adventures/giant-sequoia-grove-hike-snowshoe",
+    "title": "Yosemite Snowshoe Tour: Giant Sequoia Hike & Snowshoe Trip",
+    "description": "Experience the Yosemite backcountry in Winter on our Giant Sequoia Hike & Yosemite Snowshoe Tour! Top-Rated Yosemite Guide Service",
+    "file": "yosemite-national-park-winter-adventures__giant-sequoia-grove-hike-snowshoe.html"
+  },
+  {
+    "path": "/yosemite-national-park-winter-adventures/yosemite-overnight-snowshoe",
+    "title": "Winter in Yosemite - Guided Snowshoe Backpacking Tour",
+    "description": "Experience the wonderland that is Winter in Yosemite on one of our snowshoe backpacking tours! Top-Rated Yosemite Guide Service.",
+    "file": "yosemite-national-park-winter-adventures__yosemite-overnight-snowshoe.html"
+  },
+  {
+    "path": "/yosemite-national-park-winter-adventures/yosemite-valley-winter-tour",
+    "title": "Yosemite Winter Hiking - Yosemite Valley Tour",
+    "description": "Explore Yosemite Valley in All its Wintery Wonder. Our Yosemite Winter Hiking Tours are Perfect for All Ages.",
+    "file": "yosemite-national-park-winter-adventures__yosemite-valley-winter-tour.html"
+  },
+  {
+    "path": "/yosemite-national-park-outdoor-summer-camps/10-day-yosemite-high-country-adventure",
+    "title": "Summer Camp Yosemite - 10 Day High Country Adventure",
+    "description": "Our 10-Day High Country Summer Camp in Yosemite is Perfect for Teens 13-18 who are Experienced Backpackers & Want to Explore Yosemite!",
+    "file": "yosemite-national-park-outdoor-summer-camps__10-day-yosemite-high-country-adventure.html"
+  },
+  {
+    "path": "/yosemite-national-park-outdoor-summer-camps/13-day-high-country-adventure",
+    "title": "Backpacking Summer Camp - 13 Day Yosemite High Country",
+    "description": "Our 13-Day Yosemite High Country Adventure is the Perfect backpacking Summer Camp Experience for Teens 13-18. #1 Rated & Reviewed Program!",
+    "file": "yosemite-national-park-outdoor-summer-camps__13-day-high-country-adventure.html"
+  },
+  {
+    "path": "/yosemite-national-park-outdoor-summer-camps/junior-guide-leadership-expedition",
+    "title": "Adventure Summer Camp: 20 Day Teen Leadership Program",
+    "description": "On this 20-day California Adventure summer camp, teens learn all the skills needed to plan, prep and guide their own backpacking trips!",
+    "file": "yosemite-national-park-outdoor-summer-camps__junior-guide-leadership-expedition.html"
+  },
+  {
+    "path": "/yosemite-national-park-outdoor-summer-camps/6-day-yosemite-high-country-adventure",
+    "title": "Summer Camp Yosemite - 6 Day High Country Adventure",
+    "description": "Our 6-Day High Country Summer Camp in Yosemite is Perfect for Teens 13-18 who are Experienced Backpackers & Want to Explore Yosemite!",
+    "file": "yosemite-national-park-outdoor-summer-camps__6-day-yosemite-high-country-adventure.html"
+  },
+  {
+    "path": "/yosemite-national-park-outdoor-summer-camps/yosemite-13-day-young-womens-program",
+    "title": "Girls Summer Camp Adventure in Yosemite - #1 Rated Program",
+    "description": "This 6-Day or 13-Day Yosemite Girls Summer Camp Trip is for young women 13-18 who are Experienced Backpackers & Want to Explore Yosemite!",
+    "file": "yosemite-national-park-outdoor-summer-camps__yosemite-13-day-young-womens-program.html"
+  },
+  {
+    "path": "/privacy-policy",
+    "title": "Privacy Policy",
+    "description": "Our privacy policy explains how Lasting Adventures collects, uses, and protects personal information shared through our website and booking process.",
+    "file": "privacy-policy.html"
+  },
+  {
+    "path": "/half-dome-giveaway",
+    "title": "Half Dome Giveaway - Lasting Adventures | Top-Rated Guide Services",
+    "description": "Half Dome Giveaway in",
+    "file": "half-dome-giveaway.html"
+  },
+  {
+    "path": "/joshua-tree-national-park-guide-service/joshua-tree-winter-camps",
+    "title": "Joshua Tree Winter Camps - Lasting Adventures | Top-Rated Guide Services",
+    "description": "Joshua Tree Winter Camps in",
+    "file": "joshua-tree-national-park-guide-service__joshua-tree-winter-camps.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/day-hikes",
+    "title": "Yosemite Hiking Tours - Top-Rated Yosemite Day Hikes",
+    "description": "Yosemite Tours since 1998, and #1 Rated on TripAdvisor. Guided day hiking tours through Yosemite National Park. Book Your Private Tour Today!",
+    "file": "yosemite-national-park-guide-service__day-hikes.html"
+  },
+  {
+    "path": "/olympic-national-park-outdoor-summer-camps",
+    "title": "Olympic National Park Summer Camps",
+    "description": "Interested in Outdoor Summer Camps? Try our Olympic National Park Summer Camps, Highly Rated & Reviewed. Lasting Adventures Est. 1998",
+    "file": "olympic-national-park-outdoor-summer-camps.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/yosemite-family-adventures",
+    "title": "Yosemite Tours - Family Friendly Hikes & Guided Tours",
+    "description": "Planning a family trip to Yosemite? Our Yosemite Family Adventures are perfect for all ages\u2014guiding families since 1998! Call now!",
+    "file": "yosemite-national-park-guide-service__yosemite-family-adventures.html"
+  },
+  {
+    "path": "/resources/olympic-weather",
+    "title": "Olympic National Park Weather Guide",
+    "description": "Visiting the Olympic Peninsula & Need Up to Date Olympic Peninsula Weather. Information? Our Olympic Weather Page has all the info you need!",
+    "file": "resources__olympic-weather.html"
+  },
+  {
+    "path": "/about-lasting-adventures/contest-terms-conditions",
+    "title": "Contest Terms & Conditions - Lasting Adventures | Top-Rated Guide Services",
+    "description": "Contest Terms & Conditions in",
+    "file": "about-lasting-adventures__contest-terms-conditions.html"
+  },
+  {
+    "path": "/lassen-volcanic-national-park-outdoor-summer-camps",
+    "title": "Adventure Summer Camps in Lassen Volcanic National Park",
+    "description": "Looking for Adventure Summer Camps? Lasting Adventures Lassen Volcanic National Park Summer Camps are Perfect for Kids of All Ages!",
+    "file": "lassen-volcanic-national-park-outdoor-summer-camps.html"
+  },
+  {
+    "path": "/about-lasting-adventures/adventure-based-programming",
+    "title": "Adventure Based Program Philosophy & Training",
+    "description": "In collaboration with Project Adventure, Inc., our Lasting Adventures staff is trained in Adventure-Based Programming and Counseling concepts.",
+    "file": "about-lasting-adventures__adventure-based-programming.html"
+  },
+  {
+    "path": "/about-lasting-adventures/top-rated-backpacking-guide-service-reviews",
+    "title": "Lasting Adventures - Customer Reviews -",
+    "description": "Read real reviews from the thousands of people who have experienced our yosemite & national park backpacking, hiking, and summer camps !",
+    "file": "about-lasting-adventures__top-rated-backpacking-guide-service-reviews.html"
+  },
+  {
+    "path": "/archer-school",
+    "title": "Archer School - Lasting Adventures | Top-Rated Guide Services",
+    "description": "Archer School in",
+    "file": "archer-school.html"
+  },
+  {
+    "path": "/outdoor-education-programs",
+    "title": "Outdoor Education Programs - Adventure-Based Outdoor Ed",
+    "description": "Lasting Adventures offers special, reduced-rate Outdoor Education programs for schools, clubs, sports teams, scouts, and other special groups",
+    "file": "outdoor-education-programs.html"
+  },
+  {
+    "path": "/yosemite-national-park-outdoor-summer-camps",
+    "title": "Yosemite Summer Camps | Backpacking and Hiking Youth Camp",
+    "description": "Our top-rated Yosemite Summer Camps combine backpacking, hiking & adventure. Help your child connect with nature and themselves this summer!",
+    "file": "yosemite-national-park-outdoor-summer-camps.html"
+  },
+  {
+    "path": "/outdoor-summer-camps",
+    "title": "Outdoor Summer Camps - Top-Rated Youth Adventure Camps",
+    "description": "Looking for Outdoor Summer Camps? Lasting Adventures has been providing Outdoor Summer Camp Experiences Since 1998.",
+    "file": "outdoor-summer-camps.html"
+  },
+  {
+    "path": "/resources/coupon-terms-conditions",
+    "title": "Coupon Terms & Conditions",
+    "description": "Using a coupon for one of our trips? Check out the simple terms & conditions for our summer camps and guided hiking & backpacking trips!",
+    "file": "resources__coupon-terms-conditions.html"
+  },
+  {
+    "path": "/half-dome",
+    "title": "Half Dome Yosemite - Day Hikes & Backpacking Trips",
+    "description": "Curious about how to reach top of Half Dome in Yosemite? As Yosemite's #1 Guide Service, we've led thousands of guests to the summit.",
+    "file": "half-dome.html"
+  },
+  {
+    "path": "/resources/payment-options",
+    "title": "Payment Options",
+    "description": "Lasting Adventures Yosemite Hiking Tours, Backpacking Trips, and Outdoor summer camps can be paid for with a variety of convenient options.",
+    "file": "resources__payment-options.html"
+  },
+  {
+    "path": "/about-lasting-adventures/partners-in-adventure-sponsors",
+    "title": "Meet our Sponsors & Partners",
+    "description": "Sponsorship is vital to our mission at Lasting Adventures. Meet the partners who help make it all possible!",
+    "file": "about-lasting-adventures__partners-in-adventure-sponsors.html"
+  },
+  {
+    "path": "/resources/olympic-lodging",
+    "title": "Olympic Lodging - Where to Stay in Olympic National Park",
+    "description": "Wondering where to stay in Olympic National Park? Lasting Adventures Can Help you With our Olympic Lodging Information. Highly Rated & Reviewed!",
+    "file": "resources__olympic-lodging.html"
+  },
+  {
+    "path": "/yosemite-landmarks",
+    "title": "Yosemite Landmarks: Top Sights & Iconic Locations",
+    "description": "A guide to Yosemite landmarks including El Capitan, Glacier Point, Yosemite Falls, Tuolumne Meadows, and the park's three giant sequoia groves.",
+    "file": "yosemite-landmarks.html"
+  },
+  {
+    "path": "/about-lasting-adventures/non-profit-programs-causes-we-support",
+    "title": "Non-Profit Programs & Causes We Support",
+    "description": "Our non-profit programs support youth scholarships, leadership expeditions, and outreach for Native American and urban youth in the outdoors since 1997.",
+    "file": "about-lasting-adventures__non-profit-programs-causes-we-support.html"
+  },
+  {
+    "path": "/about-lasting-adventures/privacy-policy",
+    "title": "Privacy Policy",
+    "description": "Our privacy policy explains how Lasting Adventures collects, uses, and protects personal information shared through our website and booking process.",
+    "file": "about-lasting-adventures__privacy-policy.html"
+  },
+  {
+    "path": "/resources/frequent-meeting-locations",
+    "title": "Frequent Meeting Locations for Guided Trips",
+    "description": "Common meeting locations for Lasting Adventures guided trips, including trailheads at Tuolumne Meadows, Ten Lakes, and the Yosemite Valley area.",
+    "file": "resources__frequent-meeting-locations.html"
+  },
+  {
+    "path": "/yosemite-landmarks/tuolumne-meadows",
+    "title": "Tuolumne Meadows: Yosemite's High Country Hub",
+    "description": "An overview of Tuolumne Meadows in Yosemite's high country, including hiking near Mount Dana and Lembert Dome, climbing, and fly fishing options.",
+    "file": "yosemite-landmarks__tuolumne-meadows.html"
+  },
+  {
+    "path": "/outdoor-education-programs/backpacking-trips",
+    "title": "Outdoor Education Backpacking Trips for Groups",
+    "description": "Outdoor education backpacking trips for schools, scout troops, and youth groups in Yosemite, Olympic, Sequoia, Joshua Tree, and Lassen Volcanic parks.",
+    "file": "outdoor-education-programs__backpacking-trips.html"
+  },
+  {
+    "path": "/outdoor-education-programs/camping-and-lodging-trips",
+    "title": "Outdoor Education Camping & Lodging Trips",
+    "description": "Outdoor education camping trips for schools and groups, with campground-based programming, cabins, and tent cabins across national park locations.",
+    "file": "outdoor-education-programs__camping-and-lodging-trips.html"
+  },
+  {
+    "path": "/about-lasting-adventures/cookie-policy",
+    "title": "Cookie Policy",
+    "description": "Our cookie policy explains how Lasting Adventures uses cookies and similar tracking technologies on our website to improve your browsing experience.",
+    "file": "about-lasting-adventures__cookie-policy.html"
+  },
+  {
+    "path": "/about-lasting-adventures/terms-of-service",
+    "title": "Terms of Service & Booking Conditions",
+    "description": "Lasting Adventures' terms of service, including booking conditions, cancellation policy, and the lifetime transferable credit option for guided trips.",
+    "file": "about-lasting-adventures__terms-of-service.html"
+  },
+  {
+    "path": "/family-adventures",
+    "title": "Family Adventures: Guided Trips for All Ages",
+    "description": "Guided family adventures including day hikes, backpacking, and camping for kids of all ages across Yosemite, Olympic, Sequoia, Joshua Tree, and Lassen.",
+    "file": "family-adventures.html"
+  },
+  {
+    "path": "/glacier-point-day-hikes",
+    "title": "Glacier Point Day Hikes: Guided Yosemite Trails",
+    "description": "Guided Glacier Point day hikes in Yosemite, including the 8.5-mile Panorama Trail, the 4-Mile Trail, and the Sentinel Dome and Taft Point loop.",
+    "file": "glacier-point-day-hikes.html"
+  },
+  {
+    "path": "/influencer-giveaway",
+    "title": "Influencer Giveaway: Win a Guided Trip",
+    "description": "Enter the Lasting Adventures influencer giveaway for a chance to win a free guided national park adventure and share your trip with your audience.",
+    "file": "influencer-giveaway.html"
+  },
+  {
+    "path": "/joshua-tree-national-park-guide-service",
+    "title": "Joshua Tree Guide Service: Backpacking & Camps",
+    "description": "Joshua Tree guide service offering teen backpacking trips, classic camping, yoga retreats, and multi-sport wilderness packages in the high desert.",
+    "file": "joshua-tree-national-park-guide-service.html"
+  },
+  {
+    "path": "/outdoor-summer-camps/boy-girl-scout-trips",
+    "title": "Scout Backpacking Trips: Discounted Group Adventures",
+    "description": "Discounted scout backpacking trips with merit badge support in Backpacking, Camping, First Aid, and Orienteering in Yosemite, Lassen, and Joshua Tree.",
+    "file": "outdoor-summer-camps__boy-girl-scout-trips.html"
+  },
+  {
+    "path": "/resources/difficulty-levels",
+    "title": "Trip Difficulty Levels: Easy to Strenuous Ratings",
+    "description": "How Lasting Adventures assigns trip difficulty levels, with Easy, Moderate, and Strenuous ratings to help you match a trip to your fitness and skill.",
+    "file": "resources__difficulty-levels.html"
+  },
+  {
+    "path": "/resources/faq",
+    "title": "FAQ: Guided Trip Logistics, Safety & Gear",
+    "description": "Lasting Adventures FAQ covering trip logistics, WFR-certified guides, satellite check-ins, dietary accommodations, and the 25-45 lb pack weight range.",
+    "file": "resources__faq.html"
+  },
+  {
+    "path": "/resources/gift-certificates",
+    "title": "Gift Certificates: Give an Adventure Experience",
+    "description": "Lasting Adventures gift certificates can be applied toward any guided trip, with the balance payable by card or check and the deposit due at booking.",
+    "file": "resources__gift-certificates.html"
+  },
+  {
+    "path": "/resources/guide-approved-backpacking-gear",
+    "title": "Guide-Approved Backpacking Gear We Use",
+    "description": "A curated list of backpacking gear our guides personally use, including Gregory packs, Big Agnes tents, Klymit pads, and LEKI trekking poles.",
+    "file": "resources__guide-approved-backpacking-gear.html"
+  },
+  {
+    "path": "/resources/joshua-tree-adventure-shuttle",
+    "title": "Joshua Tree Shuttle: Palm Springs Airport Pickup",
+    "description": "The Joshua Tree shuttle picks up at Palm Springs International Airport at 11am and drops off at 2pm, with a mid-drive snack stop along the way.",
+    "file": "resources__joshua-tree-adventure-shuttle.html"
+  },
+  {
+    "path": "/resources/joshua-tree-transportation",
+    "title": "Joshua Tree Transportation: Getting To & Around",
+    "description": "Joshua Tree transportation guide, covering Palm Springs as the nearest airport, the lack of public transit in the park, and shuttle service options.",
+    "file": "resources__joshua-tree-transportation.html"
+  },
+  {
+    "path": "/resources/links",
+    "title": "Yosemite Planning Resources & Helpful Links",
+    "description": "Curated Yosemite planning resources, including wilderness permits, trailhead quotas, Half Dome hiking guidance, and Yosemite Conservancy webcams.",
+    "file": "resources__links.html"
+  },
+  {
+    "path": "/resources/yosemite-transportation",
+    "title": "Yosemite Transportation: How to Get to the Park",
+    "description": "A Yosemite transportation overview covering YARTS regional buses, Crossroads Tours, Mammoth All Weather Shuttle, and our SFO Adventure Shuttle option.",
+    "file": "resources__yosemite-transportation.html"
+  },
+  {
+    "path": "/sequoia-national-park-guide-service",
+    "title": "Sequoia Guide Service: Backpacking & Youth Camps",
+    "description": "Sequoia guide service for backpacking trips and youth summer camps in Sequoia and Kings Canyon, including the Rae Lakes Loop and a 10-day teen trip.",
+    "file": "sequoia-national-park-guide-service.html"
+  },
+  {
+    "path": "/tioga-road-yosemite-day-hikes",
+    "title": "Tioga Road Day Hike: 14.5-Mile Yosemite High Country",
+    "description": "A guided 14.5-mile Tioga Road day hike to Porcupine Creek, a hidden-gem trail in Yosemite's high country recommended for fit, experienced hikers.",
+    "file": "tioga-road-yosemite-day-hikes.html"
+  },
+  {
+    "path": "/womens-adventures",
+    "title": "Women's Adventures: All-Female Guided Trips",
+    "description": "Women's adventures led by female guides, with all-female backpacking and hiking itineraries at customizable difficulty across Yosemite and beyond.",
+    "file": "womens-adventures.html"
+  },
+  {
+    "path": "/yosemite-backpacking-adventures",
+    "title": "Yosemite Backpacking Adventures: Guided Trips",
+    "description": "Yosemite backpacking adventures across the park, including Half Dome, Hidden Yosemite, Glacier Point, and Tuolumne Meadows trips at every fitness level.",
+    "file": "yosemite-backpacking-adventures.html"
+  },
+  {
+    "path": "/yosemite-half-dome-backpacking-trips",
+    "title": "Half Dome Backpacking Trips: Multi-Day Yosemite",
+    "description": "Multi-day Half Dome backpacking trips from Glacier Point, Cathedral Lakes and Clouds Rest, and Tuolumne, with all gear, meals, and permits included.",
+    "file": "yosemite-half-dome-backpacking-trips.html"
+  },
+  {
+    "path": "/yosemite-landmarks/el-capitan",
+    "title": "El Capitan: Yosemite's Iconic Granite Monolith",
+    "description": "An overview of El Capitan, Yosemite's tallest exposed granite face at 3,000 feet, a global rock climbing destination with renowned sunrise views.",
+    "file": "yosemite-landmarks__el-capitan.html"
+  },
+  {
+    "path": "/yosemite-landmarks/giant-sequoia-groves",
+    "title": "Yosemite's Giant Sequoia Groves: Where to Visit",
+    "description": "Yosemite's three giant sequoia groves, including Mariposa Grove and the Grizzly Giant, with guided day hike and snowshoe tour options each season.",
+    "file": "yosemite-landmarks__giant-sequoia-groves.html"
+  },
+  {
+    "path": "/yosemite-landmarks/glacier-point",
+    "title": "Glacier Point: Panoramic Yosemite Viewpoint",
+    "description": "Glacier Point offers panoramic views of Half Dome and Yosemite's waterfalls, plus access via the Four Mile Trail, Sentinel Dome, and Taft Point trails.",
+    "file": "yosemite-landmarks__glacier-point.html"
+  },
+  {
+    "path": "/yosemite-landmarks/grand-canyon-of-the-tuolumne",
+    "title": "Grand Canyon of the Tuolumne: 3,000-ft Yosemite Gorge",
+    "description": "The Grand Canyon of the Tuolumne is a 3,000-foot glacier-carved gorge in Yosemite's backcountry, accessed via the Tuolumne Meadows to Glen Aulin trail.",
+    "file": "yosemite-landmarks__grand-canyon-of-the-tuolumne.html"
+  },
+  {
+    "path": "/yosemite-landmarks/yosemite-falls",
+    "title": "Yosemite Falls: North America's Tallest Waterfall",
+    "description": "Yosemite Falls is a 2,425-foot three-tier waterfall, with a 7.2-mile round-trip hike that gains 2,700 feet to the top for panoramic Valley views.",
+    "file": "yosemite-landmarks__yosemite-falls.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/corporate-retreats-group-adventures",
+    "title": "Corporate Retreats & Group Adventures in Yosemite",
+    "description": "Customized corporate retreats and team-building wilderness adventures in Yosemite, with expert guides trained in backcountry cooking and first aid.",
+    "file": "yosemite-national-park-guide-service__corporate-retreats-group-adventures.html"
+  },
+  {
+    "path": "/yosemite-valley-day-hikes",
+    "title": "Yosemite Valley Day Hikes: Guided Iconic Trails",
+    "description": "Guided Yosemite Valley day hikes to Half Dome, the Mist Trail and Nevada Fall, the Four Mile Trail, and Yosemite Falls, customizable by group fitness.",
+    "file": "yosemite-valley-day-hikes.html"
+  },
+  {
+    "path": "/young-womens-summer-camps",
+    "title": "Young Women's Summer Camp: All-Girls Backpacking",
+    "description": "An all-girls young women's summer camp in Yosemite and Olympic for ages 13-17, with female guides, leadership focus, and 6-day or 13-day trip options.",
+    "file": "young-womens-summer-camps.html"
+  },
+  {
+    "path": "/5-day-guided-backpacking-trip-giveaway",
+    "title": "5-Day Guided Backpacking Trip Giveaway",
+    "description": "Enter the 5-day guided backpacking trip giveaway for a chance to win a free Lasting Adventures trip and get a 15% off coupon code just for entering.",
+    "file": "5-day-guided-backpacking-trip-giveaway.html"
+  },
+  {
+    "path": "/olympic-trips",
+    "title": "Olympic Guided Trips: Backpacking, Day Hikes, Camps",
+    "description": "Olympic guided trips across the national park, including 3-5 day backpacking through the Hoh Rainforest, Seven Lakes Basin, and the Ozette Coast.",
+    "file": "olympic-trips.html"
+  },
+  {
+    "path": "/yosemite-trips",
+    "title": "Yosemite Guided Trips: Backpacking, Day Hikes, Camps",
+    "description": "Yosemite guided trips since 1997, including 3-7 day backpacking on the John Muir Trail and Half Dome, day hikes, family trips, and youth summer camps.",
+    "file": "yosemite-trips.html"
+  },
+  {
+    "path": "/resources/covid-19-and-traveling-with-lasting-adventures",
+    "title": "COVID-19 Travel Policy & Safety Protocols",
+    "description": "Our COVID-19 travel policy for guided trips, including vaccination or negative PCR for multi-day trips, daily health screenings, and private trip options.",
+    "file": "resources__covid-19-and-traveling-with-lasting-adventures.html"
+  },
+  {
+    "path": "/resources/forms",
+    "title": "Forms - Lasting Adventures | Top-Rated Guide Services",
+    "description": "Signing up for Hiking in Yosemite, Adventure Summer Camps, or One of our Guided National Park Backpacking Trips? Find all the Forms you need & more!",
+    "file": "resources__forms.html"
+  },
+  {
+    "path": "/about-lasting-adventures/lasting-adventures-employment",
+    "title": "Backpacking Guide Jobs & Hiring",
+    "description": "Open backpacking guide jobs at Lasting Adventures \u2014 we hire exceptional, professional individuals who share a passion for the outdoors and teaching others.",
+    "file": "about-lasting-adventures__lasting-adventures-employment.html"
+  },
+  {
+    "path": "/resources/olympic-transportation",
+    "title": "Olympic Transportation: Guide to the National Park",
+    "description": "An Olympic transportation guide covering airports, rental cars, shuttles, and getting around the park's roads, ferries, and remote trailheads.",
+    "file": "resources__olympic-transportation.html"
+  },
+  {
+    "path": "/resources/terms-conditions",
+    "title": "Terms & Conditions for Camps and Guided Trips",
+    "description": "Lasting Adventures' terms & conditions for summer camps and guided hiking and backpacking trips, including booking, cancellation, and transfer policies.",
+    "file": "resources__terms-conditions.html"
+  },
+  {
+    "path": "/about-lasting-adventures/contact",
+    "title": "Contact Us | Yosemite Tour Guides & Camps",
+    "description": "Contact us at Lasting Adventures \u2014 guiding backpacking trips, hikes, and youth summer camps in Yosemite National Park since 1992. Get in touch today.",
+    "file": "about-lasting-adventures__contact.html"
+  },
+  {
+    "path": "/guided-backpacking-trips",
+    "title": "Guided Backpacking Trips: Yosemite, Olympic & Beyond",
+    "description": "Top-rated guided backpacking trips in Yosemite, Olympic, Sequoia, Joshua Tree, and Lassen, with 1,000+ 5-star TripAdvisor reviews since 1997.",
+    "file": "guided-backpacking-trips.html"
+  },
+  {
+    "path": "/resources/equipment-lists",
+    "title": "Equipment Lists & Packing Guides for Guided Trips",
+    "description": "Comprehensive equipment lists for our guided trips, including backpacking, day hikes, youth summer camps, classic camping, and lodging packages.",
+    "file": "resources__equipment-lists.html"
+  },
+  {
+    "path": "/resources/lassen-national-park-transportation",
+    "title": "Lassen Volcanic Transportation: How to Get There",
+    "description": "A Lassen Volcanic transportation guide covering the best time to visit, airport access via Reno-Tahoe, rental cars, and getting around the park.",
+    "file": "resources__lassen-national-park-transportation.html"
+  },
+  {
+    "path": "/resources/waitlist-instructions",
+    "title": "Waitlist Instructions for Camps & Guided Trips",
+    "description": "Follow these waitlist instructions to get on the list for a Lasting Adventures summer camp, guided hike, or backpacking trip that's already booked up.",
+    "file": "resources__waitlist-instructions.html"
+  },
+  {
+    "path": "/resources/yosemite-weather",
+    "title": "Yosemite Weather: Current Forecasts & Conditions",
+    "description": "A Yosemite weather page with current forecasts and conditions for the Yosemite Valley and high country, helpful when planning a visit or guided trip.",
+    "file": "resources__yosemite-weather.html"
+  },
+  {
+    "path": "/virtual-open-house-and-10-day-summer-camp-giveaway",
+    "title": "Virtual Open House & Summer Camp Giveaway",
+    "description": "Join our summer camp virtual open house and enter the 10-day summer camp giveaway for a chance to win a guided youth backpacking trip in Yosemite.",
+    "file": "virtual-open-house-and-10-day-summer-camp-giveaway.html"
+  },
+  {
+    "path": "/about-lasting-adventures",
+    "title": "About Lasting Adventures: Our Mission & Guiding Principles",
+    "description": "Lasting Adventures is a 501(c)(3) non-profit dedicated to environmental stewardship and personal growth through wilderness experiences.",
+    "file": "about-lasting-adventures.html"
+  },
+  {
+    "path": "/about-lasting-adventures/meet-our-team",
+    "title": "Lasting Adventures Backpacking Guides Staff & Admin Team",
+    "description": "Our backpacking guides and outdoor educators are the key ingredient to our success at Lasting Adventures! Meet the Lasting Adventures Guide Staff",
+    "file": "about-lasting-adventures__meet-our-team.html"
+  },
+  {
+    "path": "/resources/yosemite-adventure-shuttle",
+    "title": "Yosemite Shuttle: SFO to Yosemite Service",
+    "description": "The Yosemite shuttle runs from San Francisco International Airport for $135 one-way or $250 round-trip, with a food stop in Oakdale along the route.",
+    "file": "resources__yosemite-adventure-shuttle.html"
+  },
+  {
+    "path": "/resources/olympic-adventure-shuttle",
+    "title": "Olympic Shuttle: Sea-Tac Airport to the Park",
+    "description": "The Olympic shuttle picks up at Sea-Tac International Airport beyond Carousel 2 and drives youth campers to Olympic National Park backpacking programs.",
+    "file": "resources__olympic-adventure-shuttle.html"
+  },
+  {
+    "path": "/adventure-deals",
+    "title": "Adventure Deals: Discounts on Guided Trips",
+    "description": "Current adventure deals on Lasting Adventures guided trips, including 25% off 2026 trips and 15% off Joshua Tree spring adventures, one offer per booking.",
+    "file": "adventure-deals.html"
+  },
+  {
+    "path": "/guided-day-hikes",
+    "title": "Guided Day Hikes in Yosemite, Olympic & Lassen",
+    "description": "Guided day hiking tours in Yosemite, Olympic, and Lassen National Parks, with private and custom trip options for every skill level.",
+    "file": "guided-day-hikes.html"
+  },
+  {
+    "path": "/lassen-volcanic-national-park-guide-service",
+    "title": "Lassen Volcanic National Park Guide Service",
+    "description": "Discover Lassen Volcanic National Park with our guide service, offering multi-day trips for every skill level and adventure style.",
+    "file": "lassen-volcanic-national-park-guide-service.html"
+  },
+  {
+    "path": "/lassen-volcanic-national-park-guide-service/backpacking-trips",
+    "title": "Lassen Backpacking Trips | #1 Rated Volcanic Tours",
+    "description": "A guided Lassen backpacking trip is a great alternative to camping alone in Lassen Volcanic National Park. Highly rated on TripAdvisor.",
+    "file": "lassen-volcanic-national-park-guide-service__backpacking-trips.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service",
+    "title": "Olympic National Park Guide Service | Top-Rated",
+    "description": "Lasting Adventures provides Olympic National Park guide services for backpackers, day hikers, and youth summer camp guests.",
+    "file": "olympic-national-park-guide-service.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/backpacking-trips",
+    "title": "Olympic National Park Backpacking Trips | #1 Rated",
+    "description": "Interested in Olympic National Park backpacking trips? Our guided tours are highly rated and reviewed on TripAdvisor.",
+    "file": "olympic-national-park-guide-service__backpacking-trips.html"
+  },
+  {
+    "path": "/olympic-national-park-guide-service/day-hikes",
+    "title": "Olympic Hiking Tours | Top-Rated Day Hike Guides",
+    "description": "Looking for the best Olympic hiking tours? Our guided day hikes in Olympic National Park are the perfect choice for your trip.",
+    "file": "olympic-national-park-guide-service__day-hikes.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service",
+    "title": "Yosemite National Park Guides | Top-Rated Tours",
+    "description": "Our top-rated Yosemite National Park guides lead once-in-a-lifetime backpacking trips, day hikes, and youth programs.",
+    "file": "yosemite-national-park-guide-service.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/private-backpacking-trips",
+    "title": "Private Backpacking Trips | Yosemite & Olympic",
+    "description": "Planning a private backpacking trip to Yosemite, Olympic, or Lassen? We've guided since 1998 and are highly rated by past guests.",
+    "file": "yosemite-national-park-guide-service__private-backpacking-trips.html"
+  },
+  {
+    "path": "/about-lasting-adventures/our-mission",
+    "title": "Our Mission | Lasting Adventures Non-Profit",
+    "description": "Lasting Adventures is a 501(c)(3) non-profit focused on environmental stewardship and personal growth through wilderness experiences.",
+    "file": "about-lasting-adventures__our-mission.html"
+  },
+  {
+    "path": "/resources/yosemite-lodging",
+    "title": "Yosemite Lodging Guide",
+    "description": "Planning to book Yosemite lodging? Our Yosemite lodging guide covers where to stay and how to secure reservations near the park.",
+    "file": "resources__yosemite-lodging.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/winter-adventures",
+    "title": "Yosemite Winter Hikes | Guided Snowshoe Adventures",
+    "description": "Winter is one of the best times to visit Yosemite, with guided winter hikes and snowshoeing adventures available this season.",
+    "file": "yosemite-national-park-guide-service__winter-adventures.html"
+  },
+  {
+    "path": "/yosemite-national-park-guide-service/backpacking-trips",
+    "title": "Yosemite Backpacking Trips | Guiding Since 1998",
+    "description": "Planning Yosemite backpacking trips doesn't have to be a hassle. Leave the permit worries to our expert guides since 1998.",
+    "file": "yosemite-national-park-guide-service__backpacking-trips.html"
+  }
+]

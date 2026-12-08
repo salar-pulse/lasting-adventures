@@ -1,0 +1,537 @@
+import "server-only";
+
+import { isStoredBlogPost, type BlogPost } from "@/lib/blog-format";
+import { emptyGoogleReviews, normalizeGoogleReviews, type GoogleReviewRecord } from "@/lib/google-review-types";
+import type { KnowledgeSource } from "@/lib/guide-types";
+import { isHomepageSettings, type HomepageSettings } from "@/lib/homepage";
+import { siteKind } from "@/lib/site-mode";
+import { parseTheme, type Theme } from "@/lib/theme";
+import type { SiteKind } from "@/lib/site-host";
+import type { Audience, Block, BookingMode, DestinationId, Difficulty, Trip, TripStatus, TripType } from "@/lib/types";
+import { cache } from "react";
+import fs from "fs";
+import path from "path";
+
+export type OfficePatch = Partial<{
+  phoneDisplay: string;
+  phoneTel: string;
+  email: string;
+  street: string;
+  locality: string;
+  region: string;
+  postalCode: string;
+  reviews: string;
+  heroImage: string;
+  permitLine: string;
+  xolaSeller: string;
+}>;
+
+export type ContentPatch = {
+  title: string;
+  seoTitle: string;
+  description: string;
+  kicker?: string;
+  paragraphs?: string[];
+  blocks?: Block[];
+  created?: boolean;
+};
+
+export type Placement = {
+  sitemap?: boolean;
+  order?: number;
+  hidden?: boolean;
+  parent?: string;
+  /** Canonical IA section for lastingadventures.com. */
+  section?: string;
+  /** Menu item / filter label within that section. */
+  sub?: string;
+};
+
+export type MediaFolder = {
+  id: string;
+  name: string;
+  parentId: string | null;
+};
+
+export type MediaCatalog = {
+  folders: MediaFolder[];
+  files: Record<string, string>;
+};
+
+export type CmsStore = {
+  trips: Record<string, Trip>;
+  org: OfficePatch;
+  pages: Record<string, ContentPatch>;
+  articles: Record<string, string>;
+  placement: Record<string, Placement>;
+  knowledge: { excluded: string[]; sources: KnowledgeSource[] };
+  media: MediaCatalog;
+  posts: Record<string, BlogPost>;
+  googleReviews: GoogleReviewRecord;
+  homepage: HomepageSettings | null;
+  tripLayouts: Record<string, unknown>;
+  theme: Theme | null;
+};
+
+const destinationIds = new Set<DestinationId>(["yosemite", "olympic", "joshua-tree", "sequoia", "lassen"]);
+const typeIds = new Set<TripType>(["backpacking", "day-hike", "youth-camp", "camping", "lodging", "winter"]);
+const bookingModes = new Set<BookingMode>(["scheduled", "private", "request"]);
+const statuses = new Set<TripStatus>(["published", "draft"]);
+
+function dataRoot() {
+  return process.env.CMS_DATA_DIR?.trim() || path.join(process.cwd(), "data");
+}
+
+/** Main site edits live in cms.json. Nonprofit page edits live in cms.org.json. Trips, office, and pictures stay in cms.json. */
+export function storeFile(site: SiteKind = siteKind()) {
+  return path.join(dataRoot(), site === "org" ? "cms.org.json" : "cms.json");
+}
+
+export function storeLabel() {
+  const root = process.env.CMS_DATA_DIR?.trim() ? process.env.CMS_DATA_DIR.trim() : "data";
+  return siteKind() === "org" ? `${root}/cms.org.json` : `${root}/cms.json`;
+}
+
+function emptyKnowledge(): CmsStore["knowledge"] {
+  return { excluded: [], sources: [] };
+}
+
+function readKnowledge(value: unknown): CmsStore["knowledge"] {
+  if (!value || typeof value !== "object") return emptyKnowledge();
+  const record = value as { excluded?: unknown; sources?: unknown };
+  const excluded = Array.isArray(record.excluded) ? record.excluded.filter((item): item is string => typeof item === "string") : [];
+  const sources = Array.isArray(record.sources) ? record.sources.filter(isKnowledgeSource) : [];
+  return { excluded, sources };
+}
+
+function isKnowledgeSource(value: unknown): value is KnowledgeSource {
+  if (!value || typeof value !== "object") return false;
+  const source = value as KnowledgeSource;
+  return (
+    typeof source.id === "string" &&
+    (source.kind === "document" || source.kind === "link") &&
+    typeof source.title === "string" &&
+    typeof source.url === "string" &&
+    typeof source.body === "string" &&
+    typeof source.included === "boolean"
+  );
+}
+
+function emptyMedia(): MediaCatalog {
+  return { folders: [], files: {} };
+}
+
+function isMediaFolder(value: unknown): value is MediaFolder {
+  if (!value || typeof value !== "object") return false;
+  const folder = value as MediaFolder;
+  return typeof folder.id === "string" && folder.id.length > 0 && typeof folder.name === "string" && (folder.parentId === null || typeof folder.parentId === "string");
+}
+
+function readMedia(value: unknown): MediaCatalog {
+  if (!value || typeof value !== "object") return emptyMedia();
+  const record = value as { folders?: unknown; files?: unknown };
+  const folders = Array.isArray(record.folders) ? record.folders.filter(isMediaFolder) : [];
+  const files: Record<string, string> = {};
+  if (record.files && typeof record.files === "object") {
+    for (const [url, id] of Object.entries(record.files)) {
+      if (typeof id === "string") files[url] = id;
+    }
+  }
+  return { folders, files };
+}
+
+function readPosts(value: unknown) {
+  const posts: Record<string, BlogPost> = {};
+  if (!value || typeof value !== "object") return posts;
+  for (const [slug, post] of Object.entries(value)) {
+    if (isStoredBlogPost(post) && post.slug === slug) posts[slug] = post;
+  }
+  return posts;
+}
+
+function emptyStore(): CmsStore {
+  return { trips: {}, org: {}, pages: {}, articles: {}, placement: {}, knowledge: emptyKnowledge(), media: emptyMedia(), posts: {}, googleReviews: emptyGoogleReviews(), homepage: null, tripLayouts: {}, theme: null };
+}
+
+function readParsed(file: string): CmsStore {
+  if (!fs.existsSync(file)) return emptyStore();
+  const parsed = JSON.parse(fs.readFileSync(file, "utf8")) as Partial<CmsStore>;
+  return {
+    trips: parsed.trips && typeof parsed.trips === "object" ? parsed.trips : {},
+    org: parsed.org && typeof parsed.org === "object" ? parsed.org : {},
+    pages: parsed.pages && typeof parsed.pages === "object" ? parsed.pages : {},
+    articles: parsed.articles && typeof parsed.articles === "object" ? parsed.articles : {},
+    placement: parsed.placement && typeof parsed.placement === "object" ? parsed.placement : {},
+    knowledge: readKnowledge(parsed.knowledge),
+    media: readMedia(parsed.media),
+    posts: readPosts(parsed.posts),
+    googleReviews: normalizeGoogleReviews(parsed.googleReviews),
+    homepage: isHomepageSettings(parsed.homepage) ? parsed.homepage : null,
+    tripLayouts: readTripLayouts(parsed.tripLayouts),
+    theme: parseTheme(parsed.theme),
+  };
+}
+
+function readTripLayouts(value: unknown) {
+  const layouts: Record<string, unknown> = {};
+  if (!value || typeof value !== "object") return layouts;
+  for (const [id, layout] of Object.entries(value)) {
+    if (layout && typeof layout === "object") layouts[id] = layout;
+  }
+  return layouts;
+}
+
+function readStoreFor(site: SiteKind): CmsStore {
+  const shared = readParsed(storeFile("com"));
+  if (site === "com") return shared;
+  const nonprofit = readParsed(storeFile("org"));
+  return {
+    trips: shared.trips,
+    org: shared.org,
+    media: shared.media,
+    googleReviews: shared.googleReviews,
+    homepage: shared.homepage,
+    tripLayouts: shared.tripLayouts,
+    theme: shared.theme,
+    pages: nonprofit.pages,
+    articles: nonprofit.articles,
+    placement: nonprofit.placement,
+    knowledge: nonprofit.knowledge,
+    posts: nonprofit.posts,
+  };
+}
+
+export const readStore = cache((): CmsStore => readStoreFor(siteKind()));
+
+export function studioActivity(site: SiteKind) {
+  const file = storeFile(site);
+  if (!fs.existsSync(file)) return { pages: 0, updatedAt: null as number | null };
+  return { pages: Object.keys(readParsed(file).pages).length, updatedAt: fs.statSync(file).mtimeMs };
+}
+
+function writeJson(file: string, store: CmsStore) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const temporary = `${file}.tmp`;
+  fs.writeFileSync(temporary, `${JSON.stringify(store, null, 2)}\n`);
+  fs.renameSync(temporary, file);
+}
+
+function sameJson(left: unknown, right: unknown) {
+  return JSON.stringify(left) === JSON.stringify(right);
+}
+
+function writeStore(store: CmsStore) {
+  if (siteKind() === "com") {
+    writeJson(storeFile("com"), store);
+    return;
+  }
+  const sharedFile = storeFile("com");
+  const shared = readParsed(sharedFile);
+  const nextShared = { ...shared, trips: store.trips, org: store.org, media: store.media, googleReviews: store.googleReviews };
+  const sharedFields = { trips: shared.trips, org: shared.org, media: shared.media, googleReviews: shared.googleReviews };
+  const nextFields = { trips: store.trips, org: store.org, media: store.media, googleReviews: store.googleReviews };
+  if (!sameJson(sharedFields, nextFields)) {
+    writeJson(sharedFile, nextShared);
+  }
+  const nonprofit = readParsed(storeFile("org"));
+  const nextPages = { pages: store.pages, articles: store.articles, placement: store.placement, knowledge: store.knowledge, posts: store.posts };
+  const previousPages = {
+    pages: nonprofit.pages,
+    articles: nonprofit.articles,
+    placement: nonprofit.placement,
+    knowledge: nonprofit.knowledge,
+    posts: nonprofit.posts,
+  };
+  if (!sameJson(previousPages, nextPages)) {
+    writeJson(storeFile("org"), { ...emptyStore(), ...nextPages });
+  }
+}
+
+export function isStoredTrip(value: unknown): value is Trip {
+  if (!value || typeof value !== "object") return false;
+  const trip = value as Trip;
+  return (
+    typeof trip.id === "string" &&
+    trip.id.length > 0 &&
+    typeof trip.path === "string" &&
+    trip.path.startsWith("/") &&
+    typeof trip.name === "string" &&
+    typeof trip.summary === "string" &&
+    typeof trip.seoTitle === "string" &&
+    typeof trip.seoDescription === "string" &&
+    destinationIds.has(trip.destination) &&
+    typeIds.has(trip.type) &&
+    statuses.has(trip.status) &&
+    bookingModes.has(trip.booking) &&
+    typeof trip.durationDays === "number" &&
+    typeof trip.halfDome === "boolean" &&
+    typeof trip.featured === "boolean" &&
+    Array.isArray(trip.audience)
+  );
+}
+
+export function upsertTrip(trip: Trip, homepage?: HomepageSettings, article?: { path: string; html: string } | null, layout?: unknown) {
+  const current = readStore();
+  const articles = { ...current.articles };
+  if (article) {
+    if (article.html) articles[article.path] = article.html;
+    else delete articles[article.path];
+  }
+  writeStore({
+    ...current,
+    trips: { ...current.trips, [trip.id]: trip },
+    ...(article ? { articles } : {}),
+    ...(homepage ? { homepage } : {}),
+    ...(layout ? { tripLayouts: { ...current.tripLayouts, [trip.id]: layout } } : {}),
+  });
+}
+
+export function saveHomepage(settings: HomepageSettings, trips: Trip[]) {
+  const current = readStore();
+  const wanted = new Set(settings.featuredTripIds);
+  const nextTrips = { ...current.trips };
+  for (const trip of trips) {
+    const featured = wanted.has(trip.id);
+    if (trip.featured === featured) continue;
+    nextTrips[trip.id] = { ...trip, featured };
+  }
+  writeStore({ ...current, homepage: settings, trips: nextTrips });
+}
+
+export function saveArticle(path: string, article: string) {
+  const current = readStore();
+  const articles = { ...current.articles };
+  if (article) articles[path] = article;
+  else delete articles[path];
+  writeStore({ ...current, articles });
+}
+
+export function saveTheme(theme: Theme) {
+  const current = readStore();
+  writeStore({ ...current, theme });
+}
+
+export function saveOffice(patch: OfficePatch) {
+  const current = readStore();
+  writeStore({ ...current, org: { ...current.org, ...patch } });
+}
+
+export function readGoogleReviews() {
+  return readStore().googleReviews;
+}
+
+export function saveGoogleReviews(record: GoogleReviewRecord) {
+  const current = readStore();
+  writeStore({ ...current, googleReviews: normalizeGoogleReviews(record) });
+}
+
+export function saveContent(path: string, patch: ContentPatch, article?: string | null) {
+  const current = readStore();
+  const previous = current.pages[path];
+  const next: ContentPatch = {
+    ...(previous ?? patch),
+    title: patch.title,
+    seoTitle: patch.seoTitle,
+    description: patch.description,
+    kicker: patch.kicker,
+  };
+  if (previous?.created) next.created = true;
+  if (patch.paragraphs) next.paragraphs = patch.paragraphs;
+  else if (previous?.paragraphs) next.paragraphs = previous.paragraphs;
+  if (patch.blocks) next.blocks = patch.blocks;
+  else if (previous?.blocks) next.blocks = previous.blocks;
+  const pages = { ...current.pages, [path]: next };
+  const articles = { ...current.articles };
+  if (article == null) {
+    /* leave the stored article alone */
+  } else if (article.length === 0) {
+    delete articles[path];
+  } else {
+    articles[path] = article;
+  }
+  writeStore({ ...current, pages, articles });
+}
+
+export function createPage(path: string, patch: ContentPatch, sitemap: boolean, html?: string, ia?: { section?: string; sub?: string }) {
+  const current = readStore();
+  const articles = { ...current.articles };
+  if (html?.trim()) articles[path] = html;
+  writeStore({
+    ...current,
+    pages: { ...current.pages, [path]: { ...patch, created: true } },
+    articles,
+    placement: {
+      ...current.placement,
+      [path]: {
+        sitemap,
+        order: 0,
+        hidden: false,
+        ...(ia?.section ? { section: ia.section } : {}),
+        ...(ia?.sub ? { sub: ia.sub } : {}),
+      },
+    },
+  });
+}
+
+export function deleteCreatedPage(path: string) {
+  const current = readStore();
+  const pages = { ...current.pages };
+  const articles = { ...current.articles };
+  const placement = { ...current.placement };
+  delete pages[path];
+  delete articles[path];
+  delete placement[path];
+  writeStore({ ...current, pages, articles, placement });
+}
+
+export function hidePath(path: string) {
+  const current = readStore();
+  writeStore({
+    ...current,
+    placement: { ...current.placement, [path]: { ...current.placement[path], hidden: true, sitemap: false } },
+  });
+}
+
+export function restorePath(path: string) {
+  const current = readStore();
+  writeStore({
+    ...current,
+    placement: { ...current.placement, [path]: { ...current.placement[path], hidden: false, sitemap: true } },
+  });
+}
+
+export function writeBlogPost(post: BlogPost, placement: Placement, previousSlug?: string) {
+  const current = readStore();
+  const posts = { ...current.posts };
+  const nextPlacement = { ...current.placement };
+  if (previousSlug && previousSlug !== post.slug) {
+    delete posts[previousSlug];
+    delete nextPlacement[`/blog/${previousSlug}`];
+  }
+  posts[post.slug] = post;
+  nextPlacement[`/blog/${post.slug}`] = { ...nextPlacement[`/blog/${post.slug}`], ...placement };
+  writeStore({ ...current, posts, placement: nextPlacement });
+}
+
+export function removeBlogPost(slug: string, path: string) {
+  const current = readStore();
+  const posts = { ...current.posts };
+  const placement = { ...current.placement };
+  const articles = { ...current.articles };
+  delete posts[slug];
+  delete placement[path];
+  delete articles[path];
+  writeStore({ ...current, posts, placement, articles });
+}
+
+export function writeMediaCatalog(media: MediaCatalog) {
+  const current = readStore();
+  writeStore({ ...current, media });
+}
+
+function replaceUrl(store: CmsStore, oldUrl: string, newUrl: string) {
+  const json = JSON.stringify(store);
+  if (!json.includes(oldUrl)) return store;
+  return JSON.parse(json.split(oldUrl).join(newUrl)) as CmsStore;
+}
+
+const libraryUrl = /^\/media\/[^/]+\.(?:jpg|jpeg|png|gif|webp)$/i;
+
+/** Point saved pages, trips, and folders at a renamed library picture. */
+export function rewriteSharedMediaUrl(oldUrl: string, newUrl: string) {
+  if (!libraryUrl.test(oldUrl) || !libraryUrl.test(newUrl) || oldUrl === newUrl) return;
+  const comFile = storeFile("com");
+  const com = readParsed(comFile);
+  const nextCom = replaceUrl(com, oldUrl, newUrl);
+  if (!sameJson(com, nextCom)) writeJson(comFile, nextCom);
+  const orgFile = storeFile("org");
+  if (!fs.existsSync(orgFile)) return;
+  const org = readParsed(orgFile);
+  const nextOrg = replaceUrl(org, oldUrl, newUrl);
+  if (!sameJson(org, nextOrg)) writeJson(orgFile, nextOrg);
+}
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** Swap a published picture address for its library file, including resized copies. */
+export function replacePictureText(text: string, oldUrl: string, newUrl: string) {
+  const pathOnly = oldUrl.split("?")[0] ?? oldUrl;
+  const match = /^(.*?)(\.(?:jpe?g|png|gif|webp))$/i.exec(pathOnly);
+  let next = text.split(oldUrl).join(newUrl);
+  if (!match) return next;
+  const sized = new RegExp(`${escapeRegExp(match[1])}-\\d+x\\d+${escapeRegExp(match[2])}(?:\\?[^"'\\\\\\s]*)?`, "g");
+  return next.replace(sized, newUrl);
+}
+
+export function mentionsPicture(text: string, oldUrl: string) {
+  return replacePictureText(text, oldUrl, "\u0000") !== text;
+}
+
+/**
+ * Point both sites at a library copy of a picture that was already published.
+ * Seeded articles gain an overlay only where the page has not already been edited.
+ */
+export function rewritePictureUrl(
+  oldUrl: string,
+  newUrl: string,
+  extras: { articles: Record<string, string>; trips: Trip[]; heroImage?: string },
+) {
+  if (!oldUrl || oldUrl === newUrl || oldUrl.length < 8 || /["\\\u0000-\u001f]/.test(oldUrl)) return { error: "That picture address cannot be updated." };
+  if (!libraryUrl.test(newUrl)) return { error: "That picture address cannot be updated." };
+  try {
+    const comFile = storeFile("com");
+    const com = readParsed(comFile);
+    let nextCom = JSON.parse(replacePictureText(JSON.stringify(com), oldUrl, newUrl)) as CmsStore;
+    if (extras.heroImage) nextCom = { ...nextCom, org: { ...nextCom.org, heroImage: extras.heroImage } };
+    if (extras.trips.length > 0) {
+      const trips = { ...nextCom.trips };
+      for (const trip of extras.trips) {
+        if (isStoredTrip(trip)) trips[trip.id] = trip;
+      }
+      nextCom = { ...nextCom, trips };
+    }
+    nextCom = applySeedArticles(nextCom, extras.articles);
+    if (!sameJson(com, nextCom)) writeJson(comFile, nextCom);
+
+    const orgFile = storeFile("org");
+    const org = fs.existsSync(orgFile) ? readParsed(orgFile) : emptyStore();
+    let nextOrg = JSON.parse(replacePictureText(JSON.stringify(org), oldUrl, newUrl)) as CmsStore;
+    nextOrg = applySeedArticles(nextOrg, extras.articles);
+    if (!sameJson(org, nextOrg) && (fs.existsSync(orgFile) || Object.keys(nextOrg.articles).length > 0)) writeJson(orgFile, nextOrg);
+  } catch {
+    return { error: "The picture was copied, but the site could not be updated." };
+  }
+  return {};
+}
+
+function applySeedArticles(store: CmsStore, articles: Record<string, string>) {
+  let next = store.articles;
+  let changed = false;
+  for (const [articlePath, html] of Object.entries(articles)) {
+    const current = next[articlePath];
+    if (typeof current === "string" && current.trim()) continue;
+    if (!changed) next = { ...next };
+    next[articlePath] = html;
+    changed = true;
+  }
+  return changed ? { ...store, articles: next } : store;
+}
+
+export function saveKnowledge(knowledge: CmsStore["knowledge"]) {
+  const current = readStore();
+  writeStore({ ...current, knowledge });
+}
+
+export function savePlacement(entries: Record<string, Placement>) {
+  const current = readStore();
+  const placement = { ...current.placement };
+  for (const [path, entry] of Object.entries(entries)) {
+    placement[path] = { ...placement[path], ...entry };
+  }
+  writeStore({ ...current, placement });
+}
+
+export const audiences: Audience[] = ["adults", "youth", "teens", "families", "women", "groups"];
+export const difficulties: Difficulty[] = ["easy", "easy-moderate", "moderate", "moderate-strenuous", "strenuous"];

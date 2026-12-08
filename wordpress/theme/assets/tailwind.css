@@ -1,0 +1,368 @@
+@import "tailwindcss";
+@source "../**/*.php";
+@source "./*.js";
+
+@theme inline {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Kumbh Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #1c241f;
+  --color-forest: #17352a;
+  --color-pine: #24543f;
+  --color-moss: #3f6d54;
+  --color-sage: #e4f0e4;
+  --color-gold: #e2a423;
+  --color-gold-deep: #8a6412;
+  --color-paper: #f3f0e8;
+  --color-card: #fffcf8;
+  --color-line: #e3dcd0;
+  --color-clay: #8d4630;
+  --color-muted: #5c665f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-feature-settings: "ss01" on;
+}
+
+@media (max-width: 1023px) {
+  html[data-guide="open"] .site-main {
+    display: none;
+  }
+}
+
+::selection {
+  background: #e7d7a4;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pine);
+  outline-offset: 3px;
+}
+
+.prose-measure {
+  max-width: 68ch;
+}
+
+.longform {
+  min-width: 0;
+  max-width: 72ch;
+  overflow-wrap: break-word;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.longform h2,
+.longform h3,
+.longform h4 {
+  font-family: var(--font-serif);
+  color: var(--color-forest);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.longform h2 {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 1.45rem;
+}
+
+@media (min-width: 640px) {
+  .longform h2 {
+    font-size: 1.85rem;
+  }
+}
+
+.longform > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.longform .dek {
+  margin-top: 0;
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-forest);
+}
+
+.longform .highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.longform .highlights li {
+  margin: 0;
+  border-radius: 999px;
+  background: var(--color-sage);
+  padding: 0.32rem 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--color-forest);
+}
+
+.longform .spec {
+  display: grid;
+  gap: 0.85rem 1.25rem;
+  margin-top: 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background: var(--color-card);
+  padding: 1rem 1.1rem;
+}
+
+@media (min-width: 640px) {
+  .longform .spec {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.longform .spec dt {
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.longform .spec dd {
+  margin-top: 0.15rem;
+  font-weight: 650;
+  color: var(--color-forest);
+}
+
+.longform .spec .per {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.longform .spec .spec-note {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.longform .mileage {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--color-muted);
+}
+
+#trip-story,
+#trip-dates,
+#trip-days,
+#trip-questions,
+#reviews {
+  scroll-margin-top: 12rem;
+}
+
+details[open] > summary .chevron {
+  transform: rotate(180deg);
+}
+
+.longform h3 {
+  margin-top: 1.75rem;
+  font-size: 1.35rem;
+}
+
+.longform h4 {
+  margin-top: 1.25rem;
+  font-size: 1.1rem;
+}
+
+.longform .spec + .policy {
+  margin-top: 1.35rem;
+}
+
+.longform .note {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+.longform .policy {
+  margin-top: 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-card);
+  padding: 0.9rem 1rem 1rem;
+}
+
+.longform .policy h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.longform .policy p {
+  margin-top: 0.35rem;
+}
+
+.longform .meet {
+  border-left: 3px solid var(--color-sage);
+  padding-left: 0.85rem;
+  font-size: 0.98rem;
+}
+
+.longform p,
+.longform ul,
+.longform ol,
+.longform blockquote,
+.longform table,
+.longform .gallery {
+  margin-top: 0.8rem;
+}
+
+.longform a {
+  color: var(--color-pine);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.longform ul,
+.longform ol {
+  padding-left: 1.25rem;
+}
+
+.longform ul {
+  list-style: disc;
+}
+
+.longform ol {
+  list-style: decimal;
+}
+
+.longform li + li {
+  margin-top: 0.35rem;
+}
+
+.longform strong {
+  font-weight: 650;
+}
+
+.longform blockquote {
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-gold);
+  border-radius: 1rem;
+  background: var(--color-card);
+  padding: 0.9rem 1rem 1rem;
+  color: var(--color-ink);
+}
+
+.longform blockquote p:first-child {
+  margin-top: 0;
+}
+
+.longform blockquote .title {
+  margin-top: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.35;
+  color: var(--color-forest);
+}
+
+.longform blockquote .who {
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.longform img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+
+.longform .gallery {
+  display: grid;
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.longform .gallery:has(img + img) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .longform .gallery:has(img + img + img) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.longform .gallery img {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+}
+
+.longform .gallery:not(:has(img + img)) img {
+  aspect-ratio: 16 / 8;
+}
+
+.longform table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.longform th,
+.longform td {
+  border: 1px solid var(--color-line);
+  padding: 0.45rem 0.6rem;
+  vertical-align: top;
+  text-align: left;
+}
+
+.longform th {
+  background: var(--color-sage);
+}
+
+.longform .cta a {
+  display: inline-flex;
+  border-radius: 999px;
+  background: var(--color-gold);
+  padding: 0.7rem 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.longform .cta a:hover {
+  background: var(--color-gold-deep);
+  color: var(--color-paper);
+}
+
+.longform .offer {
+  margin-top: 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background: var(--color-card);
+  padding: 1.15rem 1.25rem 1.25rem;
+}
+
+.longform .offer h3 {
+  margin-top: 0;
+}
+
+.longform .offer .spec {
+  margin-top: 0.9rem;
+}
+
