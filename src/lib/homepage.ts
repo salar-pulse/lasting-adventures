@@ -35,6 +35,22 @@ export type HomeStory = {
   linkLabel: string;
 };
 
+export type HomeSearch = {
+  seoTitle: string;
+  seoDescription: string;
+  shareImage: string;
+  shareImageAlt: string;
+  keywords: string[];
+  llmSummary: string;
+  indexed: boolean;
+};
+
+export const homeSearchDefaults = {
+  seoTitle: "Yosemite Backpacking Guides and Youth Summer Camps",
+  seoDescription:
+    "Guided Yosemite backpacking trips, Olympic and Joshua Tree adventures, day hikes, and youth summer camps. Nonprofit national park guide service since 1997.",
+};
+
 export type HomepageSettings = {
   /** Empty until the homepage screen saves an order. Until then the trips marked featured are used. */
   featuredTripIds: string[];
@@ -43,6 +59,7 @@ export type HomepageSettings = {
   story: HomeStory;
   /** Ordered homepage blocks. Absent on older saves; the page then uses the fields above. */
   sections?: unknown;
+  search?: HomeSearch;
 };
 
 const olympicFeature: HomeFeature = {
@@ -192,6 +209,22 @@ export function isHomepageSettings(value: unknown): value is HomepageSettings {
   if (new Set(record.featuredTripIds).size !== record.featuredTripIds.length) return false;
   if (!Array.isArray(record.tiles) || record.tiles.length < 1 || record.tiles.length > 12 || record.tiles.some((tile) => !readTile(tile))) return false;
   return Boolean(readFeature(record.feature) && readStory(record.story));
+}
+
+export function readHomeSearch(value: unknown): HomeSearch | null {
+  if (!value || typeof value !== "object" || !("search" in value)) return null;
+  const search = (value as { search?: unknown }).search;
+  if (!search || typeof search !== "object") return null;
+  const record = search as Partial<HomeSearch>;
+  return {
+    seoTitle: typeof record.seoTitle === "string" ? record.seoTitle : "",
+    seoDescription: typeof record.seoDescription === "string" ? record.seoDescription : "",
+    shareImage: typeof record.shareImage === "string" ? record.shareImage : "",
+    shareImageAlt: typeof record.shareImageAlt === "string" ? record.shareImageAlt : "",
+    keywords: Array.isArray(record.keywords) ? record.keywords.filter((item): item is string => typeof item === "string" && item.trim().length > 0) : [],
+    llmSummary: typeof record.llmSummary === "string" ? record.llmSummary : "",
+    indexed: record.indexed !== false,
+  };
 }
 
 export function resolveHomepage(stored: unknown): HomepageSettings {

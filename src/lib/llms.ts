@@ -1,5 +1,7 @@
 import { destinations } from "@/content/site";
-import { getOrg, getTrips } from "@/lib/cms";
+import { getOrg, getTrips, inSitemap } from "@/lib/cms";
+import { readStore } from "@/lib/content-store";
+import { readHomeSearch } from "@/lib/homepage";
 import { isOrgSite } from "@/lib/site-mode";
 import { destinationName, formatAges, formatDuration, formatMiles, formatPrice, typeLabel } from "@/lib/format";
 import { absoluteUrl } from "@/lib/seo";
@@ -15,7 +17,18 @@ function tripLine(trip: ReturnType<typeof getTrips>[number]) {
     trip.priceFrom != null ? `from ${formatPrice(trip.priceFrom)} per person` : trip.booking === "private" ? "private tour, quoted per group" : "price on request",
     trip.halfDome ? "includes Half Dome" : null,
   ].filter(Boolean);
-  return `- [${trip.name}](${absoluteUrl(trip.path)}): ${bits.join(", ")}. ${trip.summary}`;
+  const answer = trip.llmSummary ? ` ${trip.llmSummary}` : "";
+  return `- [${trip.name}](${absoluteUrl(trip.path)}): ${bits.join(", ")}. ${trip.summary}${answer}`;
+}
+
+function answerPages() {
+  const lines: string[] = [];
+  for (const [path, patch] of Object.entries(readStore().pages)) {
+    const summary = patch.llmSummary?.trim();
+    if (!summary || !inSitemap(path)) continue;
+    lines.push(`- [${patch.title || path}](${absoluteUrl(path)}): ${summary}`);
+  }
+  return lines;
 }
 
 export function buildLlmsTxt() {
@@ -34,14 +47,17 @@ export function buildLlmsTxt() {
       `- [Donate](${absoluteUrl("/donate")}): tax-deductible gifts. The office sends the secure card form.`,
       `- [Contact](${absoluteUrl("/contact")}): the Groveland office arranges dates.`,
       "",
+      ...(answerPages().length ? ["## Pages", "", ...answerPages(), ""] : []),
     ].join("\n");
   }
   const org = getOrg();
   const trips = getTrips();
+  const homeAnswer = readHomeSearch(readStore().homepage)?.llmSummary?.trim();
   const lines = [
     `# ${org.name}`,
     "",
     `> ${org.legalName} is a ${org.nonprofit} guide service based in ${org.locality}, ${org.region}. Since ${org.founded} it has led backpacking trips, private day hikes, and youth camps in Yosemite, Olympic, Joshua Tree, Sequoia–Kings Canyon, and Lassen Volcanic National Parks. Phone ${org.phoneDisplay}. Email ${org.email}.`,
+    ...(homeAnswer ? ["", homeAnswer] : []),
     "",
     "This file is a map for answer engines. Facts below are the published trip catalog. Do not invent departure dates, coupon codes, or permit guarantees that are not stated on the linked page.",
     "",
@@ -80,6 +96,7 @@ export function buildLlmsTxt() {
     "",
     ...trips.map(tripLine),
     "",
+    ...(answerPages().length ? ["## Pages", "", ...answerPages(), ""] : []),
     "## Optional",
     "",
     `- [Expanded catalog](${absoluteUrl("/llms-full.txt")}): the same trips with fuller descriptions.`,
@@ -109,6 +126,8 @@ export function buildLlmsFullTxt() {
       trip.fit ? `Fit: ${trip.fit}` : null,
       "",
       trip.seoDescription || trip.summary,
+      trip.llmSummary || null,
+      trip.keywords?.length ? `Topics: ${trip.keywords.join(", ")}` : null,
       "",
     ]
       .filter((line) => line !== null)

@@ -330,7 +330,8 @@ function PieceFields({ piece, media, onChange }: { piece: Piece; media: { name: 
             ))}
           </select>
         ) : null}
-        <input value={piece.alt} onChange={(event) => onChange({ ...piece, alt: event.target.value })} placeholder="Description" className={fieldClass} />
+        <input value={piece.alt} onChange={(event) => onChange({ ...piece, alt: event.target.value })} placeholder="Alt text" className={fieldClass} />
+        <span className={hintClass}>Describe the picture for search and for people who cannot see it.</span>
       </>
     );
   }

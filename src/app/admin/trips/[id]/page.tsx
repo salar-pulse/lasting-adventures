@@ -2,6 +2,7 @@ import { Notice } from "@/components/admin/ui";
 import { TripForm } from "@/components/admin/forms";
 import { requireAdmin } from "@/lib/admin-auth";
 import { getAllTrips, getTripLayout } from "@/lib/cms";
+import { readStore } from "@/lib/content-store";
 import { formatTripBody } from "@/lib/format-body";
 import { getLongformHtml } from "@/lib/longform";
 import { listLibrary } from "@/lib/media";
@@ -34,7 +35,7 @@ export default async function EditTripPage({
   return (
     <div>
       {saved ? <Notice>Trip updated.</Notice> : null}
-      <TripForm trip={trip} media={listLibrary()} layout={layout} />
+      <TripForm trip={trip} media={listLibrary()} layout={layout} indexed={readStore().placement[trip.path]?.sitemap !== false} />
     </div>
   );
 }

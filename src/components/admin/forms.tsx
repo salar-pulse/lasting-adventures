@@ -2,9 +2,11 @@
 
 import { saveOfficeAction, saveTripAction, type FormState } from "@/app/admin/actions";
 import { ErrorNote, DockSave, fieldClass, hintClass, linkClass, panelBody, panelClass, panelHeading, primaryButton, titleField } from "@/components/admin/ui";
+import { SearchExtras } from "@/components/admin/search-fields";
 import { TripSections } from "@/components/admin/trip-sections";
 import type { TripLayout } from "@/lib/trip-layout";
 import { audienceLabel, destinationName, difficultyLabel, typeLabel } from "@/lib/format";
+import { keywordLine } from "@/lib/search-meta";
 import type { Area, Audience, DestinationId, Difficulty, Trip, TripType } from "@/lib/types";
 import Link from "next/link";
 import { useActionState, type ReactNode } from "react";
@@ -62,10 +64,12 @@ export function TripForm({
   trip,
   media,
   layout,
+  indexed = true,
 }: {
   trip?: Trip;
   media: { name: string; url: string }[];
   layout: TripLayout;
+  indexed?: boolean;
 }) {
   const [state, action, pending] = useActionState(saveTripAction, {} as FormState);
   const creating = !trip;
@@ -186,7 +190,8 @@ export function TripForm({
           <TripField label="Line under the title" name="fit" defaultValue={trip?.fit} rows={3} hint="Leave blank if the trip does not have one." />
         </MetaBox>
         <MetaBox title="Featured image">
-          <TripField label="Image address" name="image" defaultValue={trip?.image ?? ""} hint="Copy an address from Media. Leave blank only when this trip has no photo yet." />
+          <TripField label="Image address" name="image" defaultValue={trip?.image ?? ""} hint="Copy an address from Pictures. Leave blank only when this trip has no photo yet." />
+          <TripField label="Image alt text" name="shareImageAlt" defaultValue={trip?.imageAlt ?? ""} hint="A short description of that picture, for search and for people who cannot see it." />
         </MetaBox>
         <MetaBox title="Booking">
           <TripField label="Xola experience id" name="xolaId" defaultValue={trip?.xolaId} hint="Leave the current id in place unless the Xola listing was replaced. Blank means the page asks for a call instead of opening checkout." />
@@ -197,7 +202,8 @@ export function TripForm({
         <MetaBox title="Search">
           <TripField label="Card summary" name="summary" defaultValue={trip?.summary} rows={4} required hint="The short description on cards and in search." />
           <TripField label="Search title" name="seoTitle" defaultValue={trip?.seoTitle} required />
-          <TripField label="Search description" name="seoDescription" defaultValue={trip?.seoDescription} rows={4} required />
+          <TripField label="Search description" name="seoDescription" defaultValue={trip?.seoDescription} rows={4} required hint="The short summary search engines show under the title." />
+          <SearchExtras indexed={indexed} keywords={keywordLine(trip?.keywords)} llmSummary={trip?.llmSummary ?? ""} showImage={false} showAlt={false} />
         </MetaBox>
       </aside>
       <DockSave>

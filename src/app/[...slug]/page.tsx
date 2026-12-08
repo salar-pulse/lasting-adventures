@@ -6,7 +6,7 @@ import { TripView } from "@/components/trip-view";
 import { collections } from "@/content/site";
 import { getBlogPostByPath } from "@/lib/blog";
 import { activePages } from "@/lib/pages";
-import { getLongformIndex, getTrips, redirectTarget, resolvePath } from "@/lib/cms";
+import { getLongformIndex, getTrips, inSitemap, pageSearch, redirectTarget, resolvePath } from "@/lib/cms";
 import { getLongformHtml, leadImage } from "@/lib/longform";
 import { articleJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -52,14 +52,22 @@ export async function generateMetadata({
       description: entry.trip.seoDescription || entry.trip.summary,
       path: entry.trip.path,
       image: entry.trip.image,
+      imageAlt: entry.trip.imageAlt,
+      keywords: entry.trip.keywords,
+      noIndex: !inSitemap(entry.trip.path),
     });
   }
+  const search = pageSearch(path);
+  const image = search.shareImage || (entry.kind === "longform" ? leadImage(entry.article.path) : entry.kind === "collection" ? entry.trips[0]?.image : null);
   if (entry.kind === "collection") {
     return pageMetadata({
       title: entry.collection.seoTitle,
       description: entry.collection.description,
       path: entry.collection.path,
-      image: entry.trips[0]?.image,
+      image,
+      imageAlt: search.shareImageAlt,
+      keywords: search.keywords,
+      noIndex: search.noIndex,
     });
   }
   if (entry.kind === "longform") {
@@ -68,7 +76,10 @@ export async function generateMetadata({
       title: entry.article.seoTitle || entry.article.title,
       description: entry.article.description || entry.article.title,
       path: entry.article.path,
-      keywords: post?.keywords,
+      image,
+      imageAlt: search.shareImageAlt,
+      keywords: search.keywords.length ? search.keywords : post?.keywords,
+      noIndex: search.noIndex,
       article: entry.article.path.startsWith("/blog/") ? { publishedAt: entry.article.publishedAt } : undefined,
     });
   }
@@ -76,6 +87,10 @@ export async function generateMetadata({
     title: entry.page.seoTitle,
     description: entry.page.description,
     path: entry.page.path,
+    image,
+    imageAlt: search.shareImageAlt,
+    keywords: search.keywords,
+    noIndex: search.noIndex,
   });
 }
 
@@ -109,8 +124,8 @@ export default async function ContentPage({
               path: entry.article.path,
               publishedAt: entry.article.publishedAt,
               updatedAt: post?.updatedAt,
-              image: leadImage(entry.article.path),
-              keywords: post?.keywords,
+              image: pageSearch(entry.article.path).shareImage || leadImage(entry.article.path),
+              keywords: pageSearch(entry.article.path).keywords.length ? pageSearch(entry.article.path).keywords : post?.keywords,
             })}
           />
         ) : null}

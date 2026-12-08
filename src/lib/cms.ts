@@ -129,6 +129,18 @@ export function contentPatch(path: string) {
   return readStore().pages[normalizePath(path)] ?? null;
 }
 
+export function pageSearch(path: string) {
+  const key = normalizePath(path);
+  const patch = contentPatch(key);
+  return {
+    shareImage: patch?.shareImage || "",
+    shareImageAlt: patch?.shareImageAlt || "",
+    keywords: patch?.keywords ?? [],
+    llmSummary: patch?.llmSummary || "",
+    noIndex: !inSitemap(key),
+  };
+}
+
 export function getLongformMeta(path: string) {
   const key = normalizePath(path);
   const entry = longform.find((item) => item.path === key) ?? null;

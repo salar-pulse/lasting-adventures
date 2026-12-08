@@ -11,7 +11,8 @@ import { cookies } from "next/headers";
 import { getBlogPost } from "@/lib/blog";
 import type { BlogPost } from "@/lib/blog-format";
 import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getPage, normalizePath, publicPaths } from "@/lib/cms";
-import { audiences, createPage, deleteCreatedPage, difficulties, hidePath, readStore, restorePath, saveContent, saveKnowledge, saveOffice, savePlacement, saveStoryPage, saveTheme, upsertTrip, type ContentPatch, type OfficePatch, type Placement } from "@/lib/content-store";
+import { audiences, createPage, deleteCreatedPage, difficulties, hidePath, readStore, restorePath, saveContent, saveKnowledge, saveOffice, savePlacement, saveStoryPage, saveTheme, setIndexed, upsertTrip, type ContentPatch, type OfficePatch, type Placement } from "@/lib/content-store";
+import { readSearchFields } from "@/lib/search-meta";
 import type { KnowledgeSource } from "@/lib/guide-types";
 import { defaultIaForPath, iaFromParentPath, resolvePageIa } from "@/lib/ia";
 import { defaultOrgIaForPath, orgIaFromParentPath, resolveOrgPageIa } from "@/lib/org-ia";
@@ -194,6 +195,8 @@ export async function saveTripAction(_state: FormState, formData: FormData): Pro
 
   if (!slug.test(id)) return { error: "The id is a short slug, like glacier-point-to-half-dome." };
   if (!pathPattern.test(path)) return { error: "The public address needs lowercase words separated by hyphens, starting with /." };
+  const search = readSearchFields(formData);
+  if ("error" in search) return search;
   if (!name || !seoTitle || !seoDescription || !summary) return { error: "Name, summary, and both SEO fields are required." };
   if (!destinations.has(destination) || !types.has(type) || !bookings.has(booking) || !statuses.has(status)) {
     return { error: "Park, type, booking, and status need a listed value." };
@@ -253,6 +256,12 @@ export async function saveTripAction(_state: FormState, formData: FormData): Pro
   else delete trip.xolaId;
   if (fit) trip.fit = fit;
   else delete trip.fit;
+  if (search.search.shareImageAlt) trip.imageAlt = search.search.shareImageAlt;
+  else delete trip.imageAlt;
+  if (search.search.llmSummary) trip.llmSummary = search.search.llmSummary;
+  else delete trip.llmSummary;
+  if (search.search.keywords.length) trip.keywords = search.search.keywords;
+  else delete trip.keywords;
   if (keptOptions?.length) trip.xolaOptions = keptOptions;
   else delete trip.xolaOptions;
 
@@ -312,6 +321,7 @@ export async function saveTripAction(_state: FormState, formData: FormData): Pro
   }
 
   upsertTrip(trip, homepage, articleHtml === undefined ? null : { path, html: articleHtml }, layout);
+  setIndexed(path, search.search.indexed, existing?.path);
   revalidatePath("/", "layout");
   redirect(`/admin/trips/${trip.id}/?saved=1`);
 }
@@ -405,6 +415,8 @@ export async function saveStoryAction(_state: FormState, formData: FormData): Pr
   const seoTitle = text(formData, "seoTitle");
   const description = text(formData, "description");
   const kicker = text(formData, "kicker");
+  const search = readSearchFields(formData);
+  if ("error" in search) return search;
   if (!title || !seoTitle || !description) return { error: "Title, search title, and description are required." };
   if (!pathPattern.test(to) || to === "/trip-finder" || to === "/admin" || to.startsWith("/admin/")) {
     return { error: "The address can use lowercase letters, numbers, and hyphens." };
@@ -445,9 +457,9 @@ export async function saveStoryAction(_state: FormState, formData: FormData): Pr
       title,
       seoTitle,
       description,
-      keywords: existing?.keywords ?? [],
+      keywords: search.search.keywords,
       topic: existing?.topic ?? "",
-      summary: existing?.summary ?? "",
+      summary: search.search.llmSummary,
       facts: existing?.facts ?? [],
       faqs: existing?.faqs ?? [],
       html: htmlHasContent(story) ? story : existing?.html || "<p></p>",
@@ -457,7 +469,24 @@ export async function saveStoryAction(_state: FormState, formData: FormData): Pr
     };
   }
 
-  saveStoryPage({ from, to, patch: { title, seoTitle, description, kicker }, article, layout, post });
+  saveStoryPage({
+    from,
+    to,
+    patch: {
+      title,
+      seoTitle,
+      description,
+      kicker,
+      shareImage: search.search.shareImage,
+      shareImageAlt: search.search.shareImageAlt,
+      llmSummary: search.search.llmSummary,
+      keywords: search.search.keywords,
+    },
+    article,
+    layout,
+    post,
+    indexed: search.search.indexed,
+  });
   revalidatePath("/", "layout");
   redirect(`${studioEditHref(to)}?saved=1`);
 }

@@ -11,6 +11,7 @@ import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getPage,
 import { readStore } from "@/lib/content-store";
 import { getLongformHtml, readSeedHtml } from "@/lib/longform";
 import { blocksToHtml, htmlHasWords, paragraphsToHtml } from "@/lib/rich-html";
+import { keywordLine } from "@/lib/search-meta";
 import { blogPostSlug } from "@/lib/studio-nav";
 import { storyHtml, storyLayout, type TripLayout } from "@/lib/trip-layout";
 import type { Block } from "@/lib/types";
@@ -193,7 +194,23 @@ export type StudioPage = {
   created: boolean;
   visualHtml: string;
   note: string | null;
+  indexed: boolean;
+  shareImage: string;
+  shareImageAlt: string;
+  keywords: string;
+  llmSummary: string;
 };
+
+function searchView(path: string, fallback?: { keywords?: string[]; summary?: string }) {
+  const patch = readStore().pages[path];
+  return {
+    indexed: readStore().placement[path]?.sitemap !== false,
+    shareImage: patch?.shareImage ?? "",
+    shareImageAlt: patch?.shareImageAlt ?? "",
+    keywords: keywordLine(patch?.keywords?.length ? patch.keywords : fallback?.keywords),
+    llmSummary: patch?.llmSummary || fallback?.summary || "",
+  };
+}
 
 function blockFields(blocks: Block[]) {
   const fields: StudioPage["blocks"] = [];
@@ -247,6 +264,7 @@ export function studioPage(path: string): StudioPage | null {
     removed: isHidden(key),
     created: readStore().pages[key]?.created === true,
     visualHtml: visualBody(key),
+    ...searchView(key),
     note: key === "/"
       ? "The program grid stays on the homepage. This is the headline, the introduction, the story, and the quotes. Write a quote as its own note: the words, a space, an em dash, and the speaker."
       : templateNote(collection ? "Guide" : page?.template),
@@ -321,10 +339,11 @@ export function storyEditor(path: string) {
     created: true,
     visualHtml: post?.html || "<p></p>",
     note: null,
+    ...searchView(key, post ? { keywords: post.keywords, summary: post.summary } : undefined),
   };
   const status: "draft" | "published" = page?.removed || post?.status === "draft" ? "draft" : "published";
   return {
-    page: view,
+    page: { ...view, ...searchView(key, post ? { keywords: post.keywords, summary: post.summary } : undefined) },
     layout: editorLayout(key),
     journal: Boolean(slug),
     status,

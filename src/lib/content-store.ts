@@ -35,6 +35,10 @@ export type ContentPatch = {
   paragraphs?: string[];
   blocks?: Block[];
   created?: boolean;
+  shareImage?: string;
+  shareImageAlt?: string;
+  llmSummary?: string;
+  keywords?: string[];
 };
 
 export type Placement = {
@@ -351,7 +355,9 @@ export function saveHomepage(settings: HomepageSettings, trips: Trip[]) {
     if (trip.featured === featured) continue;
     nextTrips[trip.id] = { ...trip, featured };
   }
-  writeStore({ ...current, homepage: settings, trips: nextTrips });
+  const placement = { ...current.placement };
+  if (settings.search) placement["/"] = { ...(placement["/"] ?? {}), sitemap: settings.search.indexed };
+  writeStore({ ...current, homepage: settings, trips: nextTrips, placement });
 }
 
 export function saveArticle(path: string, article: string) {
@@ -384,13 +390,17 @@ export function saveGoogleReviews(record: GoogleReviewRecord) {
 export function saveContent(path: string, patch: ContentPatch, article?: string | null) {
   const current = readStore();
   const previous = current.pages[path];
-  const next: ContentPatch = {
-    ...(previous ?? patch),
-    title: patch.title,
-    seoTitle: patch.seoTitle,
-    description: patch.description,
-    kicker: patch.kicker,
-  };
+  const next: ContentPatch = applySearch(
+    {
+      ...(previous ?? patch),
+      title: patch.title,
+      seoTitle: patch.seoTitle,
+      description: patch.description,
+      kicker: patch.kicker,
+    },
+    patch,
+    previous,
+  );
   if (previous?.created) next.created = true;
   if (patch.paragraphs) next.paragraphs = patch.paragraphs;
   else if (previous?.paragraphs) next.paragraphs = previous.paragraphs;
@@ -534,6 +544,30 @@ function moveStory(store: CmsStore, from: string, to: string): CmsStore {
   return { ...store, pages, articles, placement, pageLayouts, posts, redirects };
 }
 
+function applySearch(next: ContentPatch, patch: ContentPatch, previous?: ContentPatch) {
+  const shareImage = "shareImage" in patch ? patch.shareImage : previous?.shareImage;
+  const shareImageAlt = "shareImageAlt" in patch ? patch.shareImageAlt : previous?.shareImageAlt;
+  const llmSummary = "llmSummary" in patch ? patch.llmSummary : previous?.llmSummary;
+  const keywords = "keywords" in patch ? patch.keywords : previous?.keywords;
+  if (shareImage) next.shareImage = shareImage;
+  else delete next.shareImage;
+  if (shareImageAlt) next.shareImageAlt = shareImageAlt;
+  else delete next.shareImageAlt;
+  if (llmSummary) next.llmSummary = llmSummary;
+  else delete next.llmSummary;
+  if (keywords?.length) next.keywords = keywords;
+  else delete next.keywords;
+  return next;
+}
+
+export function setIndexed(path: string, indexed: boolean, previousPath?: string) {
+  const current = readStore();
+  const placement = { ...current.placement };
+  placement[path] = { ...(placement[path] ?? {}), sitemap: indexed };
+  if (previousPath && previousPath !== path) placement[previousPath] = { ...(placement[previousPath] ?? {}), sitemap: false };
+  writeStore({ ...current, placement });
+}
+
 export function saveStoryPage(input: {
   from: string;
   to: string;
@@ -541,17 +575,21 @@ export function saveStoryPage(input: {
   article: string;
   layout: unknown;
   post: BlogPost | null;
+  indexed: boolean;
 }) {
   const current = input.from === input.to ? readStore() : moveStory(readStore(), input.from, input.to);
   const previous = current.pages[input.to];
   const blog = Boolean(journalSlug(input.to));
-  const next: ContentPatch = {
-    ...(previous ?? {}),
-    title: input.patch.title,
-    seoTitle: input.patch.seoTitle,
-    description: input.patch.description,
-    kicker: input.patch.kicker,
-  };
+  const next = applySearch(
+    {
+      ...(previous ?? {}),
+      title: input.patch.title,
+      seoTitle: input.patch.seoTitle,
+      description: input.patch.description,
+      kicker: input.patch.kicker,
+    },
+    input.patch,
+  );
   if (previous?.paragraphs) next.paragraphs = previous.paragraphs;
   if (previous?.blocks) next.blocks = previous.blocks;
   if (previous?.created || (input.from !== input.to && !blog)) next.created = true;
@@ -568,8 +606,10 @@ export function saveStoryPage(input: {
       ...(siteKind() === "org" ? { section: "journal", sub: "Blog" } : { section: "about", sub: "Field Guide" }),
       ...placement[input.to],
       hidden: input.post.status !== "published",
-      sitemap: input.post.status === "published",
+      sitemap: input.indexed,
     };
+  } else {
+    placement[input.to] = { ...(placement[input.to] ?? {}), sitemap: input.indexed };
   }
   writeStore({ ...current, pages, articles, pageLayouts, posts, placement });
 }

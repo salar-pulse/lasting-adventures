@@ -4,7 +4,11 @@ import type { FormState } from "@/app/admin/actions";
 import { saveHomepageAction } from "@/app/admin/home/actions";
 import { ControlButton } from "@/components/admin/control-icons";
 import { SectionDesk } from "@/components/admin/section-desk";
-import { DockSave, ErrorNote, fieldClass, hintClass, primaryButton } from "@/components/admin/ui";
+import { SearchExtras } from "@/components/admin/search-fields";
+import { DockSave, ErrorNote, fieldClass, hintClass, panelBody, panelClass, panelHeading, primaryButton } from "@/components/admin/ui";
+import type { HomeSearch } from "@/lib/homepage";
+import { homeSearchDefaults } from "@/lib/homepage";
+import { keywordLine } from "@/lib/search-meta";
 import { blankHeroSlide, blankHomeSection, heroVideoChoices, type HeroSlide, type HomeSection } from "@/lib/home-sections";
 import type { HomeFeature, HomeTile } from "@/lib/homepage";
 import { useActionState, useState, type ReactNode } from "react";
@@ -33,7 +37,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-export function HomepageEditor({ sections: initial, trips }: { sections: HomeSection[]; trips: TripChoice[] }) {
+export function HomepageEditor({ sections: initial, trips, search }: { sections: HomeSection[]; trips: TripChoice[]; search: HomeSearch | null }) {
   const [state, action, pending] = useActionState(saveHomepageAction, {} as FormState);
   const [sections, setSections] = useState(initial);
 
@@ -55,6 +59,25 @@ export function HomepageEditor({ sections: initial, trips }: { sections: HomeSec
       >
         {(section, update) => <SectionFields section={section} update={update} trips={trips} />}
       </SectionDesk>
+      <section className={panelClass}>
+        <h2 className={panelHeading}>Search</h2>
+        <div className={panelBody}>
+          <Field label="Search title">
+            <input name="seoTitle" defaultValue={search?.seoTitle || homeSearchDefaults.seoTitle} className={fieldClass} />
+          </Field>
+          <Field label="Search description">
+            <textarea name="seoDescription" defaultValue={search?.seoDescription || homeSearchDefaults.seoDescription} rows={4} className={fieldClass} />
+            <span className={hintClass}>The short summary search engines show under the title.</span>
+          </Field>
+          <SearchExtras
+            indexed={search?.indexed !== false}
+            shareImage={search?.shareImage ?? ""}
+            shareImageAlt={search?.shareImageAlt ?? ""}
+            keywords={keywordLine(search?.keywords)}
+            llmSummary={search?.llmSummary ?? ""}
+          />
+        </div>
+      </section>
       <DockSave>
         <span className="mr-auto text-sm text-muted">Saving publishes the homepage.</span>
         <button type="submit" disabled={pending} className={primaryButton}>

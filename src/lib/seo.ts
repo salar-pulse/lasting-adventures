@@ -20,6 +20,7 @@ export function pageMetadata({
   description,
   path,
   image,
+  imageAlt,
   noIndex = false,
   brand = true,
   keywords,
@@ -29,6 +30,7 @@ export function pageMetadata({
   description: string;
   path: string;
   image?: string | null;
+  imageAlt?: string;
   noIndex?: boolean;
   brand?: boolean;
   keywords?: string[];
@@ -41,14 +43,14 @@ export function pageMetadata({
     description,
     keywords: keywords?.length ? keywords : undefined,
     alternates: { canonical: url },
-    robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
+    robots: noIndex ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
       title: branded,
       description,
       url,
       siteName: getOrg().name,
       locale: "en_US",
-      images: image ? [{ url: image }] : undefined,
+      images: image ? [{ url: image, alt: imageAlt || undefined }] : undefined,
       ...(article ? { type: "article" as const, publishedTime: article.publishedAt } : { type: "website" as const }),
     },
     twitter: {

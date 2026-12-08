@@ -6,7 +6,7 @@ import { getAllTrips } from "@/lib/cms";
 import { readStore } from "@/lib/content-store";
 import { destinationShort, typeLabel } from "@/lib/format";
 import { readHomeSections } from "@/lib/home-sections";
-import { featuredTripIds, resolveHomepage } from "@/lib/homepage";
+import { featuredTripIds, readHomeSearch, resolveHomepage } from "@/lib/homepage";
 import { listLibrary } from "@/lib/media";
 import { isOrgSite } from "@/lib/site-mode";
 import { storyEditor } from "@/lib/studio-pages";
@@ -44,7 +44,7 @@ export default async function EditHomePage({ searchParams }: { searchParams: Pro
       <p className={ledeClass}>
         The homepage is a short list of sections: a hero, a search, three ways in, a few trips, the parks, and the story. Open a section to edit it. The + adds another. Hide turns one off without deleting it. Publishing puts the list live.
       </p>
-      <HomepageEditor sections={sections} trips={choices} />
+      <HomepageEditor sections={sections} trips={choices} search={readHomeSearch(stored)} />
     </div>
   );
 }

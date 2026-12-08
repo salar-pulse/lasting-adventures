@@ -196,8 +196,9 @@ function ModuleFields({ module, update, media }: { module: TripModule; update: (
                 ))}
               </select>
             ) : null}
-            <Field label="Description">
+            <Field label="Alt text">
               <input value={photo.alt} onChange={(event) => update({ ...module, photos: module.photos.map((item, itemIndex) => (itemIndex === index ? { ...item, alt: event.target.value } : item)) })} className={fieldClass} />
+              <span className={hintClass}>Describe the picture for search and for people who cannot see it.</span>
             </Field>
             <div className="flex justify-end">
               <ControlButton label="Remove photo" name="remove" onClick={() => update({ ...module, photos: module.photos.filter((_, itemIndex) => itemIndex !== index) })} />

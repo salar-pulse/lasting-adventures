@@ -3,6 +3,7 @@
 import { deleteBlogAction } from "@/app/admin/blog/actions";
 import { saveStoryAction, type FormState } from "@/app/admin/actions";
 import { PageActions } from "@/components/admin/page-actions";
+import { SearchExtras } from "@/components/admin/search-fields";
 import { TripSections } from "@/components/admin/trip-sections";
 import { DockSave, ErrorNote, dangerButton, fieldClass, hintClass, linkClass, panelBody, panelClass, panelHeading, primaryButton, titleField } from "@/components/admin/ui";
 import { publicPath, studioEditHref } from "@/lib/studio-nav";
@@ -135,8 +136,15 @@ export function StoryForm({
             <label className="block text-sm">
               <span>Search description</span>
               <textarea name="description" defaultValue={page.description} required rows={4} className={fieldClass} />
-              <span className={hintClass}>The short summary used by search engines.</span>
+              <span className={hintClass}>The short summary search engines show under the title.</span>
             </label>
+            <SearchExtras
+              indexed={page.indexed}
+              shareImage={page.shareImage}
+              shareImageAlt={page.shareImageAlt}
+              keywords={page.keywords}
+              llmSummary={page.llmSummary}
+            />
           </div>
         </section>
         {page.children.length > 0 ? (

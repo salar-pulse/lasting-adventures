@@ -50,6 +50,11 @@ export type Trip = {
   seoDescription: string;
   summary: string;
   image: string | null;
+  /** Alt text for the featured image. */
+  imageAlt?: string;
+  /** Plain facts for answer engines. Falls back to the search description when empty. */
+  llmSummary?: string;
+  keywords?: string[];
   destination: DestinationId;
   type: TripType;
   area?: Area;
