@@ -28,12 +28,20 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-export function TripSections({ initial, media }: { initial: TripLayout; media: { name: string; url: string }[] }) {
+export function TripSections({
+  initial,
+  media,
+  showMeeting = true,
+}: {
+  initial: TripLayout;
+  media: { name: string; url: string }[];
+  showMeeting?: boolean;
+}) {
   const [layout, setLayout] = useState(initial);
   return (
     <div className="mt-4 grid gap-4">
       <input type="hidden" name="layout" value={JSON.stringify(layout)} />
-      <section className="grid gap-3 rounded-3xl border border-line bg-card px-4 py-4">
+      {showMeeting ? <section className="grid gap-3 rounded-3xl border border-line bg-card px-4 py-4">
         <h2 className="font-serif text-2xl tracking-tight text-forest">Meeting and map</h2>
         <Field label="Where and when the group meets">
           <input value={layout.meeting} onChange={(event) => setLayout({ ...layout, meeting: event.target.value })} className={fieldClass} />
@@ -47,7 +55,7 @@ export function TripSections({ initial, media }: { initial: TripLayout; media: {
             <input value={layout.mapLabel} onChange={(event) => setLayout({ ...layout, mapLabel: event.target.value })} className={fieldClass} />
           </Field>
         </div>
-      </section>
+      </section> : null}
       <SectionDesk
         sections={layout.modules}
         onChange={(modules) => setLayout({ ...layout, modules })}

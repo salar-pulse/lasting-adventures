@@ -2,7 +2,9 @@ import { JsonLd } from "@/components/json-ld";
 import { Longform } from "@/components/longform";
 import { OverviewPage } from "@/components/overview-page";
 import { TripFinder } from "@/components/trip-finder";
-import { getOrg, getTrips } from "@/lib/cms";
+import { TripStory } from "@/components/trip-story";
+import { getOrg, getPageLayout, getTrips } from "@/lib/cms";
+import { layoutHasSections } from "@/lib/trip-layout";
 import { formatHubPage, fullSizeSrc } from "@/lib/format-hub";
 import { getLongformHtml } from "@/lib/longform";
 import { collectionScope } from "@/lib/query";
@@ -17,6 +19,8 @@ export function CollectionView({ collection, trips }: { collection: CollectionDe
   ];
   const body = getLongformHtml(collection.path);
   const formatted = body ? formatHubPage(body, collection.title) : { html: "", image: null };
+  const layout = getPageLayout(collection.path);
+  const structured = Boolean(layout && layoutHasSections(layout));
   const catalog = getTrips();
   const scope = collectionScope(trips, catalog);
   const tripPhoto = trips.find((trip) => trip.featured && trip.image) ?? trips.find((trip) => trip.image);
@@ -33,7 +37,9 @@ export function CollectionView({ collection, trips }: { collection: CollectionDe
         tripCount={trips.length}
         emptyNote={collection.empty}
       >
-        {formatted.html ? (
+        {structured && layout ? (
+          <TripStory layout={layout} tripName={collection.title} seller={getOrg().xolaSeller} />
+        ) : formatted.html ? (
           <Longform html={formatted.html} />
         ) : (
           <div className="max-w-3xl space-y-3 text-lg leading-relaxed text-ink">

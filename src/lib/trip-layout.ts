@@ -74,12 +74,29 @@ function datesModule(section: Extract<TripSection, { kind: "dates" }>, index: nu
 }
 
 export function emptyTripLayout(): TripLayout {
+  return storyLayout("<p></p>");
+}
+
+export function storyLayout(html: string): TripLayout {
   return {
     meeting: "",
     mapHref: "",
     mapLabel: "",
-    modules: [{ id: "story", hidden: false, type: "html", html: "<p></p>" }],
+    modules: [{ id: "story", hidden: false, type: "html", html: html.trim() || "<p></p>" }],
   };
+}
+
+export function storyHtml(layout: TripLayout) {
+  return layout.modules
+    .filter((module): module is Extract<TripModule, { type: "html" }> => module.type === "html" && !module.hidden)
+    .map((module) => module.html)
+    .join("");
+}
+
+export function layoutHasSections(layout: TripLayout) {
+  const visible = layout.modules.filter((module) => !module.hidden);
+  const stories = visible.filter((module) => module.type === "html");
+  return visible.length !== stories.length || stories.length > 1;
 }
 
 function clip(value: unknown, max: number) {
@@ -102,7 +119,7 @@ function readModule(value: unknown): TripModule | null {
   const type = clip(module.type, 20);
   if (!id || !moduleTypes.has(type) || typeof module.hidden !== "boolean") return null;
   const hidden = module.hidden;
-  if (type === "html" || type === "details") return { id, hidden, type, html: clip((value as { html?: unknown }).html, 20000) };
+  if (type === "html" || type === "details") return { id, hidden, type, html: clip((value as { html?: unknown }).html, 120000) };
   if (type === "note") {
     const title = clip((value as { title?: unknown }).title, 140);
     if (!title) return null;

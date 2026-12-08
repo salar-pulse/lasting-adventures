@@ -2,7 +2,8 @@ import { getBlogPostByPath } from "@/lib/blog";
 import { hostedPictureHtml } from "@/lib/hosted-picture";
 import { composeBlogHtml } from "@/lib/blog-format";
 import { readStore } from "@/lib/content-store";
-import { getLongformIndex, getLongformMeta, normalizePath } from "@/lib/cms";
+import { getLongformIndex, getLongformMeta, getPageLayout, normalizePath } from "@/lib/cms";
+import { layoutHasSections, storyHtml } from "@/lib/trip-layout";
 import fs from "fs";
 import path from "path";
 
@@ -21,11 +22,17 @@ export function readSeedHtml(urlPath: string) {
 
 export function getLongformHtml(urlPath: string) {
   const key = normalizePath(urlPath);
+  const layout = getPageLayout(key);
+  if (layout) {
+    const story = storyHtml(layout);
+    if (story.trim()) return hostedPictureHtml(story);
+    if (layoutHasSections(layout)) return hostedPictureHtml("<p></p>");
+  }
+  const overlay = readStore().articles[key];
+  if (typeof overlay === "string" && overlay.trim()) return hostedPictureHtml(overlay);
   const studio = getBlogPostByPath(key);
   const seeded = getLongformIndex().some((entry) => entry.path === key);
   if (studio?.status === "published" && !seeded) return hostedPictureHtml(composeBlogHtml(studio));
-  const overlay = readStore().articles[key];
-  if (typeof overlay === "string" && overlay.trim()) return hostedPictureHtml(overlay);
   const seed = readSeedHtml(key);
   return seed ? hostedPictureHtml(seed) : seed;
 }

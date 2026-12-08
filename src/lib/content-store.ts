@@ -71,6 +71,8 @@ export type CmsStore = {
   googleReviews: GoogleReviewRecord;
   homepage: HomepageSettings | null;
   tripLayouts: Record<string, unknown>;
+  pageLayouts: Record<string, unknown>;
+  redirects: Record<string, string>;
   theme: Theme | null;
 };
 
@@ -151,7 +153,7 @@ function readPosts(value: unknown) {
 }
 
 function emptyStore(): CmsStore {
-  return { trips: {}, org: {}, pages: {}, articles: {}, placement: {}, knowledge: emptyKnowledge(), media: emptyMedia(), posts: {}, googleReviews: emptyGoogleReviews(), homepage: null, tripLayouts: {}, theme: null };
+  return { trips: {}, org: {}, pages: {}, articles: {}, placement: {}, knowledge: emptyKnowledge(), media: emptyMedia(), posts: {}, googleReviews: emptyGoogleReviews(), homepage: null, tripLayouts: {}, pageLayouts: {}, redirects: {}, theme: null };
 }
 
 function storeSite(file: string): SiteKind {
@@ -174,6 +176,8 @@ function readParsed(file: string): CmsStore {
         googleReviews: normalizeGoogleReviews(loaded.googleReviews),
         homepage: isHomepageSettings(loaded.homepage) ? loaded.homepage : null,
         tripLayouts: readTripLayouts(loaded.tripLayouts),
+        pageLayouts: readTripLayouts(loaded.pageLayouts),
+        redirects: readRedirects(loaded.redirects),
         theme: parseTheme(loaded.theme),
       };
     }
@@ -192,8 +196,19 @@ function readParsed(file: string): CmsStore {
     googleReviews: normalizeGoogleReviews(parsed.googleReviews),
     homepage: isHomepageSettings(parsed.homepage) ? parsed.homepage : null,
     tripLayouts: readTripLayouts(parsed.tripLayouts),
+    pageLayouts: readTripLayouts(parsed.pageLayouts),
+    redirects: readRedirects(parsed.redirects),
     theme: parseTheme(parsed.theme),
   };
+}
+
+function readRedirects(value: unknown) {
+  const redirects: Record<string, string> = {};
+  if (!value || typeof value !== "object") return redirects;
+  for (const [from, to] of Object.entries(value)) {
+    if (typeof to === "string" && to.startsWith("/")) redirects[from] = to;
+  }
+  return redirects;
 }
 
 function readTripLayouts(value: unknown) {
@@ -222,6 +237,8 @@ function readStoreFor(site: SiteKind): CmsStore {
     placement: nonprofit.placement,
     knowledge: nonprofit.knowledge,
     posts: nonprofit.posts,
+    pageLayouts: nonprofit.pageLayouts,
+    redirects: nonprofit.redirects,
   };
 }
 
@@ -263,13 +280,23 @@ function writeStore(store: CmsStore) {
     writeJson(sharedFile, nextShared);
   }
   const nonprofit = readParsed(storeFile("org"));
-  const nextPages = { pages: store.pages, articles: store.articles, placement: store.placement, knowledge: store.knowledge, posts: store.posts };
+  const nextPages = {
+    pages: store.pages,
+    articles: store.articles,
+    placement: store.placement,
+    knowledge: store.knowledge,
+    posts: store.posts,
+    pageLayouts: store.pageLayouts,
+    redirects: store.redirects,
+  };
   const previousPages = {
     pages: nonprofit.pages,
     articles: nonprofit.articles,
     placement: nonprofit.placement,
     knowledge: nonprofit.knowledge,
     posts: nonprofit.posts,
+    pageLayouts: nonprofit.pageLayouts,
+    redirects: nonprofit.redirects,
   };
   if (!sameJson(previousPages, nextPages)) {
     writeJson(storeFile("org"), { ...emptyStore(), ...nextPages });
@@ -403,7 +430,7 @@ export function createPage(path: string, patch: ContentPatch, sitemap: boolean, 
 }
 
 export function deleteCreatedPage(path: string) {
-  const current = readStore();
+  const current = dropStory(readStore(), path);
   const pages = { ...current.pages };
   const articles = { ...current.articles };
   const placement = { ...current.placement };
@@ -443,7 +470,7 @@ export function writeBlogPost(post: BlogPost, placement: Placement, previousSlug
 }
 
 export function removeBlogPost(slug: string, path: string) {
-  const current = readStore();
+  const current = dropStory(readStore(), path);
   const posts = { ...current.posts };
   const placement = { ...current.placement };
   const articles = { ...current.articles };
@@ -451,6 +478,100 @@ export function removeBlogPost(slug: string, path: string) {
   delete placement[path];
   delete articles[path];
   writeStore({ ...current, posts, placement, articles });
+}
+
+function journalSlug(path: string) {
+  if (!path.startsWith("/blog/")) return null;
+  const slug = path.slice("/blog/".length);
+  if (!slug || slug.includes("/")) return null;
+  return slug;
+}
+
+function dropStory(store: CmsStore, path: string): CmsStore {
+  const pageLayouts = { ...store.pageLayouts };
+  const redirects = { ...store.redirects };
+  delete pageLayouts[path];
+  delete redirects[path];
+  for (const [source, dest] of Object.entries(redirects)) {
+    if (dest === path) delete redirects[source];
+  }
+  return { ...store, pageLayouts, redirects };
+}
+
+function moveStory(store: CmsStore, from: string, to: string): CmsStore {
+  const pages = { ...store.pages };
+  const articles = { ...store.articles };
+  const placement = { ...store.placement };
+  const pageLayouts = { ...store.pageLayouts };
+  const posts = { ...store.posts };
+  const redirects = { ...store.redirects };
+  if (pages[from]) {
+    pages[to] = pages[from];
+    delete pages[from];
+  }
+  if (typeof articles[from] === "string") {
+    articles[to] = articles[from];
+    delete articles[from];
+  }
+  if (pageLayouts[from]) {
+    pageLayouts[to] = pageLayouts[from];
+    delete pageLayouts[from];
+  }
+  placement[to] = { ...(placement[from] ?? { hidden: false, sitemap: true }) };
+  placement[from] = { ...(placement[from] ?? {}), hidden: true, sitemap: false };
+  const fromSlug = journalSlug(from);
+  const toSlug = journalSlug(to);
+  if (fromSlug && posts[fromSlug]) {
+    const moved = { ...posts[fromSlug], slug: toSlug || fromSlug };
+    delete posts[fromSlug];
+    if (toSlug) posts[toSlug] = moved;
+  }
+  for (const [source, dest] of Object.entries(redirects)) {
+    if (dest === from) redirects[source] = to;
+  }
+  delete redirects[to];
+  redirects[from] = to;
+  return { ...store, pages, articles, placement, pageLayouts, posts, redirects };
+}
+
+export function saveStoryPage(input: {
+  from: string;
+  to: string;
+  patch: ContentPatch;
+  article: string;
+  layout: unknown;
+  post: BlogPost | null;
+}) {
+  const current = input.from === input.to ? readStore() : moveStory(readStore(), input.from, input.to);
+  const previous = current.pages[input.to];
+  const blog = Boolean(journalSlug(input.to));
+  const next: ContentPatch = {
+    ...(previous ?? {}),
+    title: input.patch.title,
+    seoTitle: input.patch.seoTitle,
+    description: input.patch.description,
+    kicker: input.patch.kicker,
+  };
+  if (previous?.paragraphs) next.paragraphs = previous.paragraphs;
+  if (previous?.blocks) next.blocks = previous.blocks;
+  if (previous?.created || (input.from !== input.to && !blog)) next.created = true;
+  const pages = { ...current.pages, [input.to]: next };
+  const articles = { ...current.articles };
+  if (input.article) articles[input.to] = input.article;
+  else delete articles[input.to];
+  const pageLayouts = { ...current.pageLayouts, [input.to]: input.layout };
+  const posts = { ...current.posts };
+  const placement = { ...current.placement };
+  if (input.post) {
+    posts[input.post.slug] = input.post;
+    placement[input.to] = {
+      ...(siteKind() === "org" ? { section: "journal", sub: "Blog" } : { section: "about", sub: "Field Guide" }),
+      ...placement[input.to],
+      hidden: input.post.status !== "published",
+      sitemap: input.post.status === "published",
+    };
+  }
+  writeStore({ ...current, pages, articles, pageLayouts, posts, placement });
 }
 
 export function writeMediaCatalog(media: MediaCatalog) {

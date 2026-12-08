@@ -5,10 +5,14 @@ import { resolvePageIa, iaSitemapCatalog } from "@/lib/ia";
 import { resolveOrgPageIa, orgSitemapCatalog } from "@/lib/org-ia";
 import { activePages } from "@/lib/pages";
 import { isOrgSite } from "@/lib/site-mode";
-import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getPage, inSitemap, isHidden, normalizePath } from "@/lib/cms";
+import { getBlogPost } from "@/lib/blog";
+import { composeBlogHtml } from "@/lib/blog-format";
+import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getPage, getPageLayout, inSitemap, isHidden, normalizePath } from "@/lib/cms";
 import { readStore } from "@/lib/content-store";
 import { getLongformHtml, readSeedHtml } from "@/lib/longform";
 import { blocksToHtml, paragraphsToHtml } from "@/lib/rich-html";
+import { blogPostSlug } from "@/lib/studio-nav";
+import { storyLayout, type TripLayout } from "@/lib/trip-layout";
 import type { Block } from "@/lib/types";
 
 export type StudioItem = { path: string; title: string; kind: string; depth: number; removed: boolean; created: boolean };
@@ -259,6 +263,63 @@ export function visualBody(path: string) {
   const collection = getCollection(path);
   if (collection?.paragraphs.length) return paragraphsToHtml(collection.paragraphs);
   return "<p></p>";
+}
+
+export function addressLocked(path: string) {
+  const key = normalizePath(path);
+  if (key === "/" || key === "/blog") return true;
+  if (orgProgramPaths.has(key)) return true;
+  if (getCollection(key)) return true;
+  const page = activePages().find((item) => item.path === key);
+  return Boolean(page && page.template !== "article");
+}
+
+export function editorLayout(path: string): TripLayout {
+  const key = normalizePath(path);
+  const saved = getPageLayout(key);
+  if (saved) return saved;
+  const slug = blogPostSlug(key);
+  const post = slug ? getBlogPost(slug) : null;
+  const seeded = getLongformIndex().some((entry) => entry.path === key);
+  const html = post && !seeded ? composeBlogHtml(post) : visualBody(key);
+  return storyLayout(html);
+}
+
+export function storyEditor(path: string) {
+  const key = normalizePath(path);
+  const slug = blogPostSlug(key);
+  const post = slug ? getBlogPost(slug) : null;
+  const page = studioPage(key);
+  const seeded = getLongformIndex().some((entry) => entry.path === key);
+  if (!page && !post) return null;
+  const view: StudioPage = page ?? {
+    path: key,
+    title: post?.title ?? "",
+    seoTitle: post?.seoTitle || post?.title || "",
+    description: post?.description || post?.summary || "",
+    kicker: "",
+    kind: "Journal",
+    article: post?.html ?? null,
+    paragraphs: null,
+    blocks: null,
+    links: [],
+    parent: { path: "/blog", title: "Journal" },
+    children: [],
+    removed: post?.status !== "published",
+    created: true,
+    visualHtml: post?.html || "<p></p>",
+    note: null,
+  };
+  const status: "draft" | "published" = page?.removed || post?.status === "draft" ? "draft" : "published";
+  return {
+    page: view,
+    layout: editorLayout(key),
+    journal: Boolean(slug),
+    status,
+    addressLocked: addressLocked(key),
+    canDelete: Boolean(post && !seeded),
+    deleteSlug: post?.slug ?? "",
+  };
 }
 
 function templateNote(kind: string | undefined) {

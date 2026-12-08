@@ -36,6 +36,8 @@ function emptyStore() {
     googleReviews: { updatedAt: null, reviews: [] },
     homepage: null,
     tripLayouts: {},
+    pageLayouts: {},
+    redirects: {},
     theme: null,
   };
 }
@@ -149,6 +151,8 @@ async function saveStore(conn, site, store) {
     await replacePlacements(conn, site, store.placement);
     await replacePosts(conn, site, store.posts);
     await replaceSetting(conn, site, "knowledge", store.knowledge);
+    await replaceSetting(conn, site, "page_layouts", store.pageLayouts || {});
+    await replaceSetting(conn, site, "redirects", store.redirects || {});
     if (site === "com") {
       await replaceTrips(conn, store.trips, store.tripLayouts);
       await replaceSetting(conn, site, "org", store.org || {});
@@ -206,6 +210,8 @@ async function loadStore(conn, site) {
     if (row.name === "google_reviews") store.googleReviews = body;
     if (row.name === "homepage") store.homepage = body;
     if (row.name === "theme") store.theme = body;
+    if (row.name === "page_layouts" && body && typeof body === "object") store.pageLayouts = body;
+    if (row.name === "redirects" && body && typeof body === "object") store.redirects = body;
   }
   if (site === "com") {
     const [trips] = await conn.query("SELECT id, body FROM trips");

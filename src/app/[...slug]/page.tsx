@@ -6,11 +6,16 @@ import { TripView } from "@/components/trip-view";
 import { collections } from "@/content/site";
 import { getBlogPostByPath } from "@/lib/blog";
 import { activePages } from "@/lib/pages";
-import { getLongformIndex, getTrips, resolvePath } from "@/lib/cms";
+import { getLongformIndex, getTrips, redirectTarget, resolvePath } from "@/lib/cms";
 import { getLongformHtml, leadImage } from "@/lib/longform";
 import { articleJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+
+function followRedirect(path: string) {
+  const target = redirectTarget(path);
+  if (target) permanentRedirect(target === "/" ? "/" : `${target}/`);
+}
 
 export function generateStaticParams() {
   const paths = [
@@ -37,7 +42,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string[] }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const entry = resolvePath(`/${slug.join("/")}`);
+  const path = `/${slug.join("/")}`;
+  followRedirect(path);
+  const entry = resolvePath(path);
   if (!entry) return {};
   if (entry.kind === "trip") {
     return pageMetadata({
@@ -81,7 +88,9 @@ export default async function ContentPage({
 }) {
   const { slug } = await params;
   const query = await searchParams;
-  const entry = resolvePath(`/${slug.join("/")}`);
+  const path = `/${slug.join("/")}`;
+  followRedirect(path);
+  const entry = resolvePath(path);
   if (!entry) notFound();
   if (entry.kind === "trip") return <TripView trip={entry.trip} />;
   if (entry.kind === "collection") return <CollectionView collection={entry.collection} trips={entry.trips} />;

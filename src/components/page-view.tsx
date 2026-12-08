@@ -4,6 +4,7 @@ import { FaqStory } from "@/components/faq-story";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { Longform } from "@/components/longform";
+import { TripStory } from "@/components/trip-story";
 import { GearPage } from "@/components/gear-page";
 import { MeetingLocations } from "@/components/meeting-locations";
 import { PartnersPage } from "@/components/partners-page";
@@ -14,13 +15,14 @@ import { OrgProgramGrid, OrgProgramPhotos } from "@/components/org-programs";
 import { orgProgramByPath } from "@/content/org-site";
 import { RequestForm } from "@/components/request-form";
 import { difficultyCopy, pages, resourceLinks } from "@/content/site";
-import { getJournalPosts, getOrg, getTrips } from "@/lib/cms";
+import { getJournalPosts, getOrg, getPageLayout, getTrips } from "@/lib/cms";
 import { isOrgSite } from "@/lib/site-mode";
 import { formatHubBody } from "@/lib/format-hub";
 import { getLongformHtml, leadImage } from "@/lib/longform";
 import { JournalBrowser } from "@/components/journal-browser";
 import { difficultyLabel, difficultyRank } from "@/lib/format";
 import { faqJsonLd } from "@/lib/seo";
+import { layoutHasSections } from "@/lib/trip-layout";
 import type { PageDef } from "@/lib/types";
 import Link from "next/link";
 
@@ -39,6 +41,11 @@ export function PageView({ page, initialTripId }: { page: PageDef; initialTripId
   ];
   const body = getLongformHtml(page.path);
   const story = body && !aboutHome && page.template !== "faq" ? formatHubBody(body, page.title) : body;
+  const layout = getPageLayout(page.path);
+  const gearPage = page.path === "/resources/equipment-lists" || page.path === "/resources/guide-approved-backpacking-gear";
+  const teamPage = page.path === "/about-lasting-adventures/meet-our-team";
+  const partnersPage = page.path === "/about-lasting-adventures/partners-in-adventure-sponsors";
+  const structured = Boolean(layout && layoutHasSections(layout) && !gearPage && !teamPage && page.template !== "faq" && !meeting && !partnersPage);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 lg:px-6">
@@ -55,15 +62,17 @@ export function PageView({ page, initialTripId }: { page: PageDef; initialTripId
       <div className={wide ? "mt-8" : "mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]"}>
         <div className={aboutHome ? "about-story" : undefined}>
           {aboutHome ? <AboutIntro /> : null}
-          {page.path === "/resources/equipment-lists" || page.path === "/resources/guide-approved-backpacking-gear" ? (
+          {structured && layout ? (
+            <TripStory layout={layout} tripName={page.title} seller={org.xolaSeller} />
+          ) : gearPage ? (
             <GearPage initial={page.path.includes("guide-approved") ? "gear" : "lists"} />
-          ) : page.path === "/about-lasting-adventures/meet-our-team" && body ? (
+          ) : teamPage && body ? (
             <TeamPage html={body} />
           ) : page.template === "faq" && body ? (
             <FaqStory html={body} />
           ) : meeting && body ? (
             <MeetingLocations html={body} />
-          ) : page.path === "/about-lasting-adventures/partners-in-adventure-sponsors" ? (
+          ) : partnersPage ? (
             <PartnersPage />
           ) : story ? (
             <Longform html={story} />

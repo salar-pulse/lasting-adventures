@@ -1,5 +1,5 @@
 import { HomepageEditor } from "@/components/admin/homepage-editor";
-import { ContentForm } from "@/components/admin/content-form";
+import { StoryForm } from "@/components/admin/story-form";
 import { AdminHeading, Notice, ledeClass, linkClass } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/admin-auth";
 import { getAllTrips } from "@/lib/cms";
@@ -9,7 +9,7 @@ import { readHomeSections } from "@/lib/home-sections";
 import { featuredTripIds, resolveHomepage } from "@/lib/homepage";
 import { listLibrary } from "@/lib/media";
 import { isOrgSite } from "@/lib/site-mode";
-import { studioPage } from "@/lib/studio-pages";
+import { storyEditor } from "@/lib/studio-pages";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -50,12 +50,21 @@ export default async function EditHomePage({ searchParams }: { searchParams: Pro
 }
 
 function OrgHomepage({ saved }: { saved?: string }) {
-  const page = studioPage("/");
-  if (!page) notFound();
+  const editor = storyEditor("/");
+  if (!editor) notFound();
   return (
     <div>
       {saved ? <Notice>Homepage updated.</Notice> : null}
-      <ContentForm page={page} media={listLibrary()} />
+      <StoryForm
+        page={editor.page}
+        media={listLibrary()}
+        layout={editor.layout}
+        journal={editor.journal}
+        status={editor.status}
+        addressLocked={editor.addressLocked}
+        canDelete={editor.canDelete}
+        deleteSlug={editor.deleteSlug}
+      />
     </div>
   );
 }

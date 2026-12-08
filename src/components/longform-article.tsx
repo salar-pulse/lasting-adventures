@@ -1,7 +1,9 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Longform } from "@/components/longform";
+import { TripStory } from "@/components/trip-story";
 import { formatHubBody } from "@/lib/format-hub";
-import { getCollection, getLongformIndex, getOrg, getPage, type LongformMeta } from "@/lib/cms";
+import { getCollection, getLongformIndex, getOrg, getPage, getPageLayout, type LongformMeta } from "@/lib/cms";
+import { layoutHasSections } from "@/lib/trip-layout";
 import { isOrgSite } from "@/lib/site-mode";
 import Link from "next/link";
 
@@ -12,6 +14,8 @@ function ancestorLabel(path: string) {
 export function LongformArticle({ article, html }: { article: LongformMeta; html: string }) {
   const journal = article.path.startsWith("/blog/");
   const org = journal ? null : getOrg();
+  const layout = getPageLayout(article.path);
+  const structured = Boolean(layout && layoutHasSections(layout));
   const crumbs = [{ href: "/", label: "Home" }];
   const parts = article.path.split("/").filter(Boolean);
   let built = "";
@@ -27,7 +31,7 @@ export function LongformArticle({ article, html }: { article: LongformMeta; html
       <Breadcrumbs crumbs={crumbs} />
       <h1 className="mt-6 max-w-3xl font-serif text-4xl tracking-tight text-forest sm:text-5xl">{article.title}</h1>
       <div className={journal ? "mt-8" : "mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]"}>
-        <Longform html={formatHubBody(html, article.title)} />
+        {structured && layout ? <TripStory layout={layout} tripName={article.title} seller={getOrg().xolaSeller} /> : <Longform html={formatHubBody(html, article.title)} />}
         {org ? (
           <aside className="z-10 h-fit rounded-3xl bg-forest p-5 text-paper lg:sticky lg:top-[calc(var(--site-header,6.5rem)+1rem)]">
             <p className="text-xs uppercase tracking-[0.16em] text-gold">Office</p>

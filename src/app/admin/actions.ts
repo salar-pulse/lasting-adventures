@@ -8,8 +8,10 @@ import { endAdminSession, hasAdminSession, passwordsMatch, adminPassword, startS
 import { ENV_ADMIN_ID, authenticateStudioUser, studioHasAdmin, studioUserCount } from "@/lib/studio-users";
 import { STUDIO_SITE_COOKIE, type SiteKind } from "@/lib/site-host";
 import { cookies } from "next/headers";
+import { getBlogPost } from "@/lib/blog";
+import type { BlogPost } from "@/lib/blog-format";
 import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getPage, normalizePath, publicPaths } from "@/lib/cms";
-import { audiences, createPage, deleteCreatedPage, difficulties, hidePath, readStore, restorePath, saveContent, saveKnowledge, saveOffice, savePlacement, saveTheme, upsertTrip, type ContentPatch, type OfficePatch, type Placement } from "@/lib/content-store";
+import { audiences, createPage, deleteCreatedPage, difficulties, hidePath, readStore, restorePath, saveContent, saveKnowledge, saveOffice, savePlacement, saveStoryPage, saveTheme, upsertTrip, type ContentPatch, type OfficePatch, type Placement } from "@/lib/content-store";
 import type { KnowledgeSource } from "@/lib/guide-types";
 import { defaultIaForPath, iaFromParentPath, resolvePageIa } from "@/lib/ia";
 import { defaultOrgIaForPath, orgIaFromParentPath, resolveOrgPageIa } from "@/lib/org-ia";
@@ -18,10 +20,11 @@ import { readSeedHtml } from "@/lib/longform";
 import { comparableHtml, htmlHasContent, sanitizeHtml } from "@/lib/rich-html";
 import { parseHomeSections } from "@/lib/home-sections";
 import type { HomepageSettings } from "@/lib/homepage";
-import { parseTripLayout, type TripLayout, type TripModule } from "@/lib/trip-layout";
+import { layoutHasSections, parseTripLayout, storyHtml, type TripLayout, type TripModule } from "@/lib/trip-layout";
 import { isOrgSite } from "@/lib/site-mode";
 import { bodyFonts, bodySizes, colorTokens, defaultTheme, headingFonts, headingScales, type Theme } from "@/lib/theme";
-import { visualBody } from "@/lib/studio-pages";
+import { addressLocked, studioPage, visualBody } from "@/lib/studio-pages";
+import { blogPostSlug, studioEditHref } from "@/lib/studio-nav";
 import type { Area, Audience, BookingMode, DestinationId, Difficulty, Trip, TripStatus, TripType, XolaOption } from "@/lib/types";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -367,6 +370,96 @@ export async function saveContentAction(_state: FormState, formData: FormData): 
   revalidatePath("/", "layout");
   const blogSlug = path.startsWith("/blog/") ? path.slice("/blog/".length) : "";
   redirect(path === "/" ? "/admin/home/?saved=1" : blogSlug && !blogSlug.includes("/") ? `/admin/blog/${blogSlug}/?saved=1` : `/admin/pages${path}/?saved=1`);
+}
+
+function pacificDay() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+
+function layoutHasVisibleContent(layout: TripLayout) {
+  return layout.modules.some((module) => {
+    if (module.hidden) return false;
+    if (module.type === "html" || module.type === "details" || module.type === "note" || module.type === "permits") return htmlHasContent(module.html);
+    if (module.type === "days") return module.days.length > 0 || htmlHasContent(module.note);
+    if (module.type === "dates") return module.months.some((month) => month.label.trim().length > 0);
+    if (module.type === "prepare" || module.type === "faqs") return module.items.some((item) => item.question.trim() || htmlHasContent(item.answer));
+    if (module.type === "photos") return module.photos.length > 0;
+    return module.reviews.length > 0;
+  });
+}
+
+function addressTaken(path: string, except: string) {
+  if (path === except) return false;
+  if (getAllTrips().some((trip) => trip.path === path)) return true;
+  if (publicPaths().includes(path)) return true;
+  const slug = blogPostSlug(path);
+  const owner = blogPostSlug(except);
+  return Boolean(slug && slug !== owner && getBlogPost(slug));
+}
+
+export async function saveStoryAction(_state: FormState, formData: FormData): Promise<FormState> {
+  if (!(await hasAdminSession())) return { error: "Sign in again." };
+  const from = normalizePath(text(formData, "current"));
+  const to = normalizePath(text(formData, "path") || from);
+  const title = text(formData, "title");
+  const seoTitle = text(formData, "seoTitle");
+  const description = text(formData, "description");
+  const kicker = text(formData, "kicker");
+  if (!title || !seoTitle || !description) return { error: "Title, search title, and description are required." };
+  if (!pathPattern.test(to) || to === "/trip-finder" || to === "/admin" || to.startsWith("/admin/")) {
+    return { error: "The address can use lowercase letters, numbers, and hyphens." };
+  }
+  const fromJournal = Boolean(blogPostSlug(from));
+  const toJournal = Boolean(blogPostSlug(to));
+  if (fromJournal !== toJournal) return { error: "Journal posts stay under /blog/." };
+  if (to !== from && addressLocked(from)) return { error: "This page's address stays put. The story and search fields can still be changed." };
+  if (addressTaken(to, from)) return { error: "That address already belongs to another page." };
+
+  const currentSlug = blogPostSlug(from);
+  const known = studioPage(from) || (currentSlug ? getBlogPost(currentSlug) : null);
+  if (!known) return { error: "That page is not in the studio." };
+  if (getAllTrips().some((trip) => trip.path === from)) return { error: "Open this trip from the trip list." };
+
+  let raw: unknown;
+  try {
+    raw = JSON.parse(String(formData.get("layout") ?? ""));
+  } catch {
+    return { error: "The sections could not be read. Try again." };
+  }
+  const parsed = parseTripLayout(raw);
+  if ("error" in parsed) return parsed;
+  const layout = sanitizeLayout(parsed.layout);
+  if (!layoutHasVisibleContent(layout)) return { error: "The page needs some text or a picture." };
+
+  const story = storyHtml(layout);
+  const seed = readSeedHtml(to);
+  const article = !htmlHasContent(story) || (seed && !layoutHasSections(layout) && comparableHtml(story) === comparableHtml(seed)) ? "" : story;
+
+  let post: BlogPost | null = null;
+  const slug = blogPostSlug(to);
+  if (slug) {
+    const existing = currentSlug ? getBlogPost(currentSlug) : null;
+    const status = text(formData, "status") === "draft" ? "draft" : "published";
+    post = {
+      slug,
+      title,
+      seoTitle,
+      description,
+      keywords: existing?.keywords ?? [],
+      topic: existing?.topic ?? "",
+      summary: existing?.summary ?? "",
+      facts: existing?.facts ?? [],
+      faqs: existing?.faqs ?? [],
+      html: htmlHasContent(story) ? story : existing?.html || "<p></p>",
+      status,
+      publishedAt: status === "published" ? existing?.publishedAt || getLongformMeta(from)?.publishedAt || pacificDay() : existing?.publishedAt ?? null,
+      updatedAt: new Date().toISOString(),
+    };
+  }
+
+  saveStoryPage({ from, to, patch: { title, seoTitle, description, kicker }, article, layout, post });
+  revalidatePath("/", "layout");
+  redirect(`${studioEditHref(to)}?saved=1`);
 }
 
 function isSeedContent(path: string) {

@@ -373,6 +373,31 @@ export function normalizePath(path: string) {
   return withSlash.replace(/\/+$/, "");
 }
 
+export function redirectTarget(path: string) {
+  const redirects = readStore().redirects;
+  const seen = new Set<string>();
+  let current = normalizePath(path);
+  let destination: string | null = null;
+  while (seen.size < 6) {
+    if (seen.has(current)) return destination;
+    seen.add(current);
+    const next = redirects[current];
+    if (typeof next !== "string") return destination;
+    const normalized = normalizePath(next);
+    if (!normalized || normalized === current) return destination;
+    destination = normalized;
+    current = normalized;
+  }
+  return destination;
+}
+
+export function getPageLayout(path: string): TripLayout | null {
+  const raw = readStore().pageLayouts[normalizePath(path)];
+  if (!raw) return null;
+  const parsed = parseTripLayout(raw);
+  return "layout" in parsed ? parsed.layout : null;
+}
+
 export type RouteEntry =
   | { kind: "trip"; trip: Trip }
   | { kind: "collection"; collection: CollectionDef; trips: Trip[] }
