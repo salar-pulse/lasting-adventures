@@ -1,7 +1,8 @@
 "use client";
 
+import { ControlButton } from "@/components/admin/control-icons";
 import { fieldClass, hintClass, secondaryButton } from "@/components/admin/ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Mark = { phrase: string; href: string; bold: boolean };
 type ListItem = { text: string; href: string; phrase: string };
@@ -169,21 +170,27 @@ export function ArticleField({ html, media }: { html: string; media: { name: str
 }
 
 export function PieceEditor({ html, media, onChange }: { html: string; media: { name: string; url: string }[]; onChange: (html: string) => void }) {
-  const [pieces, setPieces] = useState(() => htmlToPieces(html));
+  const [pieces, setPieces] = useState<Piece[] | null>(null);
+  useEffect(() => {
+    setPieces(htmlToPieces(html));
+  }, []);
 
   function commit(next: Piece[]) {
     setPieces(next);
     onChange(piecesToHtml(next));
   }
 
+  if (!pieces) return <div className="grid gap-3" />;
+  const items = pieces;
+
   function update(id: string, piece: Piece) {
-    commit(pieces.map((item) => (item.id === id ? piece : item)));
+    commit(items.map((item) => (item.id === id ? piece : item)));
   }
 
   function move(index: number, direction: -1 | 1) {
     const target = index + direction;
-    if (target < 0 || target >= pieces.length) return;
-    const next = [...pieces];
+    if (target < 0 || target >= items.length) return;
+    const next = [...items];
     const current = next[index];
     const other = next[target];
     if (!current || !other) return;
@@ -198,15 +205,9 @@ export function PieceEditor({ html, media, onChange }: { html: string; media: { 
         <article key={piece.id} className="grid gap-2 rounded-2xl border border-line bg-paper p-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="mr-auto text-xs font-semibold uppercase tracking-[0.12em] text-moss">{label(piece)}</span>
-            <button type="button" className="text-sm text-forest" onClick={() => move(index, -1)} disabled={index === 0}>
-              Up
-            </button>
-            <button type="button" className="text-sm text-forest" onClick={() => move(index, 1)} disabled={index === pieces.length - 1}>
-              Down
-            </button>
-            <button type="button" className="text-sm text-clay" onClick={() => commit(pieces.filter((item) => item.id !== piece.id))}>
-              Remove
-            </button>
+            <ControlButton label="Move up" name="up" disabled={index === 0} onClick={() => move(index, -1)} />
+            <ControlButton label="Move down" name="down" disabled={index === pieces.length - 1} onClick={() => move(index, 1)} />
+            <ControlButton label="Remove" name="remove" onClick={() => commit(pieces.filter((item) => item.id !== piece.id))} />
           </div>
           <PieceFields piece={piece} media={media} onChange={(next) => update(piece.id, next)} />
         </article>
@@ -257,9 +258,7 @@ function PieceFields({ piece, media, onChange }: { piece: Piece; media: { name: 
               />
               Bold
             </label>
-            <button type="button" className="text-sm text-clay" onClick={() => onChange({ ...piece, marks: piece.marks.filter((_, itemIndex) => itemIndex !== index) })}>
-              Remove
-            </button>
+            <ControlButton label="Remove" name="remove" onClick={() => onChange({ ...piece, marks: piece.marks.filter((_, itemIndex) => itemIndex !== index) })} />
           </div>
         ))}
         <button type="button" className="text-sm font-semibold text-pine" onClick={() => onChange({ ...piece, marks: [...piece.marks, { phrase: "", href: "", bold: false }] })}>
@@ -308,9 +307,7 @@ function PieceFields({ piece, media, onChange }: { piece: Piece; media: { name: 
               placeholder="Link address, optional"
               className={fieldClass}
             />
-            <button type="button" className="text-sm text-clay" onClick={() => onChange({ ...piece, items: piece.items.filter((_, itemIndex) => itemIndex !== index) })}>
-              Remove
-            </button>
+            <ControlButton label="Remove" name="remove" onClick={() => onChange({ ...piece, items: piece.items.filter((_, itemIndex) => itemIndex !== index) })} />
           </div>
         ))}
         <button type="button" className="text-sm font-semibold text-pine" onClick={() => onChange({ ...piece, items: [...piece.items, { text: "", href: "", phrase: "" }] })}>

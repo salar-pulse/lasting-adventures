@@ -2,6 +2,7 @@
 
 import type { FormState } from "@/app/admin/actions";
 import { saveHomepageAction } from "@/app/admin/home/actions";
+import { ControlButton } from "@/components/admin/control-icons";
 import { SectionDesk } from "@/components/admin/section-desk";
 import { DockSave, ErrorNote, fieldClass, hintClass, primaryButton } from "@/components/admin/ui";
 import { blankHeroSlide, blankHomeSection, heroVideoChoices, type HeroSlide, type HomeSection } from "@/lib/home-sections";
@@ -137,9 +138,7 @@ function SectionFields({ section, update, trips }: { section: HomeSection; updat
                 </option>
               ))}
             </select>
-            <button type="button" className="text-sm text-clay" onClick={() => update({ ...section, tripIds: section.tripIds.filter((_, item) => item !== index) })}>
-              Remove
-            </button>
+            <ControlButton label="Remove" name="remove" onClick={() => update({ ...section, tripIds: section.tripIds.filter((_, item) => item !== index) })} />
           </div>
         ))}
         <button type="button" className="text-sm font-semibold text-pine" onClick={() => update({ ...section, tripIds: [...section.tripIds, ""] })}>
@@ -294,20 +293,9 @@ function HeroFields({ section, update }: { section: Extract<HomeSection, { type:
         <fieldset key={`${slide.title}-${index}`} className="grid gap-3 rounded-2xl border border-line p-3">
           <div className="flex flex-wrap items-center gap-2">
             <legend className="mr-auto text-sm font-medium text-forest">Message {index + 1}</legend>
-            <button type="button" className="text-sm text-forest" onClick={() => move(index, -1)} disabled={index === 0}>
-              Up
-            </button>
-            <button type="button" className="text-sm text-forest" onClick={() => move(index, 1)} disabled={index === section.slides.length - 1}>
-              Down
-            </button>
-            <button
-              type="button"
-              className="text-sm text-clay"
-              disabled={section.slides.length === 1}
-              onClick={() => setSlides(section.slides.filter((_, itemIndex) => itemIndex !== index))}
-            >
-              Remove
-            </button>
+            <ControlButton label="Move up" name="up" disabled={index === 0} onClick={() => move(index, -1)} />
+            <ControlButton label="Move down" name="down" disabled={index === section.slides.length - 1} onClick={() => move(index, 1)} />
+            <ControlButton label="Remove" name="remove" disabled={section.slides.length === 1} onClick={() => setSlides(section.slides.filter((_, itemIndex) => itemIndex !== index))} />
           </div>
           <Field label="Eyebrow">
             <input value={slide.eyebrow} onChange={(event) => setSlide(index, { ...slide, eyebrow: event.target.value })} className={fieldClass} />
@@ -328,9 +316,9 @@ function HeroFields({ section, update }: { section: Extract<HomeSection, { type:
                 src={src}
                 onChange={(next) => setSlide(index, { ...slide, videos: slide.videos.map((item, itemIndex) => (itemIndex === videoIndex ? next : item)) })}
               />
-              <button
-                type="button"
-                className="text-sm text-forest"
+              <ControlButton
+                label="Move up"
+                name="up"
                 disabled={videoIndex === 0}
                 onClick={() => {
                   const videos = [...slide.videos];
@@ -341,17 +329,13 @@ function HeroFields({ section, update }: { section: Extract<HomeSection, { type:
                   videos[videoIndex - 1] = current;
                   setSlide(index, { ...slide, videos });
                 }}
-              >
-                Up
-              </button>
-              <button
-                type="button"
-                className="text-sm text-clay"
+              />
+              <ControlButton
+                label="Remove"
+                name="remove"
                 disabled={slide.videos.length === 1}
                 onClick={() => setSlide(index, { ...slide, videos: slide.videos.filter((_, itemIndex) => itemIndex !== videoIndex) })}
-              >
-                Remove
-              </button>
+              />
             </div>
           ))}
           <button type="button" className="text-sm font-semibold text-pine" onClick={() => setSlide(index, { ...slide, videos: [...slide.videos, heroVideoChoices[1]?.src ?? heroVideoChoices[0].src] })}>
@@ -388,9 +372,7 @@ function TileFields({ tile, onChange, onRemove }: { tile: HomeTile; onChange: (t
     <fieldset className="grid gap-3 rounded-2xl border border-line p-4">
       <div className="flex items-center justify-between">
         <legend className="text-sm font-medium text-forest">{tile.title || "Tile"}</legend>
-        <button type="button" className="text-sm text-clay" onClick={onRemove}>
-          Remove
-        </button>
+        <ControlButton label="Remove" name="remove" onClick={onRemove} />
       </div>
       <Field label="Eyebrow">
         <input value={tile.eyebrow} onChange={(event) => onChange({ ...tile, eyebrow: event.target.value })} className={fieldClass} />
@@ -447,9 +429,7 @@ function FeatureFields({ feature, onChange }: { feature: HomeFeature; onChange: 
               className={fieldClass}
             />
           </Field>
-          <button type="button" className="pb-2 text-sm text-clay" onClick={() => onChange({ ...feature, links: feature.links.filter((_, itemIndex) => itemIndex !== index) })}>
-            Remove
-          </button>
+          <ControlButton label="Remove" name="remove" onClick={() => onChange({ ...feature, links: feature.links.filter((_, itemIndex) => itemIndex !== index) })} />
         </div>
       ))}
       <button type="button" className="text-sm font-semibold text-pine" onClick={() => onChange({ ...feature, links: [...feature.links, { label: "Learn more", href: "/trip-finder/" }] })}>

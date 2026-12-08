@@ -1,5 +1,6 @@
 "use client";
 
+import { ControlButton } from "@/components/admin/control-icons";
 import { PieceEditor } from "@/components/admin/piece-editor";
 import { SectionDesk } from "@/components/admin/section-desk";
 import { fieldClass, hintClass } from "@/components/admin/ui";
@@ -117,9 +118,7 @@ function ModuleFields({ module, update, media }: { module: TripModule; update: (
                   className={fieldClass}
                 />
               </Field>
-              <button type="button" className="text-sm text-clay" onClick={() => update({ ...module, months: module.months.filter((_, itemIndex) => itemIndex !== index) })}>
-                Remove month
-              </button>
+              <ControlButton label="Remove month" name="remove" onClick={() => update({ ...module, months: module.months.filter((_, itemIndex) => itemIndex !== index) })} />
             </div>
             <Field label="Departures, one per line">
               <textarea
@@ -151,9 +150,7 @@ function ModuleFields({ module, update, media }: { module: TripModule; update: (
         {module.days.map((day, index) => (
           <fieldset key={`${day.title}-${index}`} className="grid gap-2 rounded-2xl border border-line p-3">
             <div className="flex justify-end">
-              <button type="button" className="text-sm text-clay" onClick={() => update({ ...module, days: module.days.filter((_, itemIndex) => itemIndex !== index) })}>
-                Remove day
-              </button>
+              <ControlButton label="Remove day" name="remove" onClick={() => update({ ...module, days: module.days.filter((_, itemIndex) => itemIndex !== index) })} />
             </div>
             <Field label="Day">
               <input value={day.title} onChange={(event) => update({ ...module, days: module.days.map((item, itemIndex) => (itemIndex === index ? { ...item, title: event.target.value } : item)) })} className={fieldClass} />
@@ -202,9 +199,9 @@ function ModuleFields({ module, update, media }: { module: TripModule; update: (
             <Field label="Description">
               <input value={photo.alt} onChange={(event) => update({ ...module, photos: module.photos.map((item, itemIndex) => (itemIndex === index ? { ...item, alt: event.target.value } : item)) })} className={fieldClass} />
             </Field>
-            <button type="button" className="text-sm text-clay" onClick={() => update({ ...module, photos: module.photos.filter((_, itemIndex) => itemIndex !== index) })}>
-              Remove photo
-            </button>
+            <div className="flex justify-end">
+              <ControlButton label="Remove photo" name="remove" onClick={() => update({ ...module, photos: module.photos.filter((_, itemIndex) => itemIndex !== index) })} />
+            </div>
           </div>
         ))}
         <button type="button" className="text-sm font-semibold text-pine" onClick={() => update({ ...module, photos: [...module.photos, { src: "", alt: "" }] })}>
@@ -226,9 +223,9 @@ function ModuleFields({ module, update, media }: { module: TripModule; update: (
           <Field label="Name">
             <input value={review.who} onChange={(event) => update({ ...module, reviews: module.reviews.map((item, itemIndex) => (itemIndex === index ? { ...item, who: event.target.value } : item)) })} className={fieldClass} />
           </Field>
-          <button type="button" className="text-sm text-clay" onClick={() => update({ ...module, reviews: module.reviews.filter((_, itemIndex) => itemIndex !== index) })}>
-            Remove review
-          </button>
+          <div className="flex justify-end">
+            <ControlButton label="Remove review" name="remove" onClick={() => update({ ...module, reviews: module.reviews.filter((_, itemIndex) => itemIndex !== index) })} />
+          </div>
         </fieldset>
       ))}
       <button type="button" className="text-sm font-semibold text-pine" onClick={() => update({ ...module, reviews: [...module.reviews, { title: "", quote: "", who: "" }] })}>
@@ -248,9 +245,9 @@ function Questions({ items, media, onChange }: { items: TripQa[]; media: { name:
           </Field>
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-moss">Answer</p>
           <PieceEditor html={item.answer} media={media} onChange={(answer) => onChange(items.map((entry, itemIndex) => (itemIndex === index ? { ...entry, answer } : entry)))} />
-          <button type="button" className="text-sm text-clay" onClick={() => onChange(items.filter((_, itemIndex) => itemIndex !== index))}>
-            Remove
-          </button>
+          <div className="flex justify-end">
+            <ControlButton label="Remove" name="remove" onClick={() => onChange(items.filter((_, itemIndex) => itemIndex !== index))} />
+          </div>
         </fieldset>
       ))}
       <button type="button" className="text-sm font-semibold text-pine" onClick={() => onChange([...items, { question: "", answer: "" }])}>

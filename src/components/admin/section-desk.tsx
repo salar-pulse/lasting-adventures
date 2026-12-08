@@ -1,14 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-
-const pill = "inline-flex h-7 shrink-0 items-center justify-center rounded-full bg-paper px-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-moss disabled:opacity-40";
-
-function keepOpen(event: MouseEvent, run: () => void) {
-  event.preventDefault();
-  event.stopPropagation();
-  run();
-}
+import { ControlButton } from "@/components/admin/control-icons";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export function SectionDesk<T extends { id: string; hidden: boolean; type: string }>({
   sections,
@@ -50,20 +43,15 @@ export function SectionDesk<T extends { id: string; hidden: boolean; type: strin
               <span className="block font-serif text-xl tracking-tight text-forest">{nameFor(section)}</span>
               <span className="block truncate text-xs text-muted">{section.hidden ? "Hidden" : blurbFor(section)}</span>
             </span>
-            <span className="flex shrink-0 items-center gap-1.5">
-              <span className={pill}>{section.hidden ? "Off" : "On"}</span>
-              <button type="button" className={pill} disabled={index === 0} onClick={(event) => keepOpen(event, () => move(index, -1))}>
-                Move up
-              </button>
-              <button type="button" className={pill} disabled={index === sections.length - 1} onClick={(event) => keepOpen(event, () => move(index, 1))}>
-                Move down
-              </button>
-              <button type="button" className={pill} onClick={(event) => keepOpen(event, () => updateAt(section.id, { ...section, hidden: !section.hidden }))}>
-                {section.hidden ? "Show" : "Hide"}
-              </button>
-              <button type="button" className={`${pill} text-clay`} onClick={(event) => keepOpen(event, () => onChange(sections.filter((item) => item.id !== section.id)))}>
-                Remove
-              </button>
+            <span className="flex shrink-0 items-center gap-0.5">
+              <ControlButton label="Move up" name="up" disabled={index === 0} onClick={() => move(index, -1)} />
+              <ControlButton label="Move down" name="down" disabled={index === sections.length - 1} onClick={() => move(index, 1)} />
+              <ControlButton
+                label={section.hidden ? "Show" : "Hide"}
+                name={section.hidden ? "show" : "hide"}
+                onClick={() => updateAt(section.id, { ...section, hidden: !section.hidden })}
+              />
+              <ControlButton label="Remove" name="remove" onClick={() => onChange(sections.filter((item) => item.id !== section.id))} />
             </span>
           </summary>
           <div className="grid gap-3 border-t border-line px-4 py-4">{children(section, (next) => updateAt(section.id, next))}</div>
