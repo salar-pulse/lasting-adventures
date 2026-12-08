@@ -1,5 +1,6 @@
 import { getBlogPostByPath } from "@/lib/blog";
 import { hostedPictureHtml } from "@/lib/hosted-picture";
+import { htmlHasWords } from "@/lib/rich-html";
 import { composeBlogHtml } from "@/lib/blog-format";
 import { readStore } from "@/lib/content-store";
 import { getLongformIndex, getLongformMeta, getPageLayout, normalizePath } from "@/lib/cms";
@@ -25,15 +26,24 @@ export function getLongformHtml(urlPath: string) {
   const layout = getPageLayout(key);
   if (layout) {
     const story = storyHtml(layout);
+    if (htmlHasWords(story)) return hostedPictureHtml(story);
+    if (layoutHasSections(layout) && story.trim()) return hostedPictureHtml(story);
+  }
+  const overlay = readStore().articles[key];
+  if (typeof overlay === "string" && htmlHasWords(overlay)) return hostedPictureHtml(overlay);
+  const studio = getBlogPostByPath(key);
+  const seeded = getLongformIndex().some((entry) => entry.path === key);
+  const composed = studio && !seeded ? composeBlogHtml(studio) : "";
+  if (studio?.status === "published" && composed && htmlHasWords(composed)) return hostedPictureHtml(composed);
+  const seed = readSeedHtml(key);
+  if (seed && htmlHasWords(seed)) return hostedPictureHtml(seed);
+  if (layout) {
+    const story = storyHtml(layout);
     if (story.trim()) return hostedPictureHtml(story);
     if (layoutHasSections(layout)) return hostedPictureHtml("<p></p>");
   }
-  const overlay = readStore().articles[key];
   if (typeof overlay === "string" && overlay.trim()) return hostedPictureHtml(overlay);
-  const studio = getBlogPostByPath(key);
-  const seeded = getLongformIndex().some((entry) => entry.path === key);
-  if (studio?.status === "published" && !seeded) return hostedPictureHtml(composeBlogHtml(studio));
-  const seed = readSeedHtml(key);
+  if (studio?.status === "published" && composed) return hostedPictureHtml(composed);
   return seed ? hostedPictureHtml(seed) : seed;
 }
 

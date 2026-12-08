@@ -74,5 +74,9 @@ export function sanitizeHtml(input: string) {
 }
 
 export function htmlHasContent(html: string) {
-  return /<img\b/i.test(html) || html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim().length > 0;
+  return /<img\b/i.test(html) || htmlHasWords(html);
+}
+
+export function htmlHasWords(html: string) {
+  return html.replace(/<[^>]+>/g, "").replace(/&nbsp;|&#160;/gi, " ").replace(/\s+/g, " ").trim().length > 0;
 }

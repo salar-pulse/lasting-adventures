@@ -10,9 +10,9 @@ import { composeBlogHtml } from "@/lib/blog-format";
 import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getPage, getPageLayout, inSitemap, isHidden, normalizePath } from "@/lib/cms";
 import { readStore } from "@/lib/content-store";
 import { getLongformHtml, readSeedHtml } from "@/lib/longform";
-import { blocksToHtml, paragraphsToHtml } from "@/lib/rich-html";
+import { blocksToHtml, htmlHasWords, paragraphsToHtml } from "@/lib/rich-html";
 import { blogPostSlug } from "@/lib/studio-nav";
-import { storyLayout, type TripLayout } from "@/lib/trip-layout";
+import { storyHtml, storyLayout, type TripLayout } from "@/lib/trip-layout";
 import type { Block } from "@/lib/types";
 
 export type StudioItem = { path: string; title: string; kind: string; depth: number; removed: boolean; created: boolean };
@@ -255,8 +255,10 @@ export function studioPage(path: string): StudioPage | null {
 
 export function visualBody(path: string) {
   const overlay = readStore().articles[path];
-  if (typeof overlay === "string" && overlay.trim()) return overlay;
   const seed = readSeedHtml(path);
+  if (typeof overlay === "string" && htmlHasWords(overlay)) return overlay;
+  if (seed && htmlHasWords(seed)) return seed;
+  if (typeof overlay === "string" && overlay.trim()) return overlay;
   if (seed) return seed;
   const page = getPage(path);
   if (page?.blocks.length) return blocksToHtml(page.blocks);
@@ -276,13 +278,23 @@ export function addressLocked(path: string) {
 
 export function editorLayout(path: string): TripLayout {
   const key = normalizePath(path);
-  const saved = getPageLayout(key);
-  if (saved) return saved;
   const slug = blogPostSlug(key);
   const post = slug ? getBlogPost(slug) : null;
   const seeded = getLongformIndex().some((entry) => entry.path === key);
   const html = post && !seeded ? composeBlogHtml(post) : visualBody(key);
-  return storyLayout(html);
+  const saved = getPageLayout(key);
+  if (!saved) return storyLayout(html);
+  if (htmlHasWords(html) && !htmlHasWords(storyHtml(saved))) {
+    let filled = false;
+    const modules = saved.modules.map((module) => {
+      if (filled || module.type !== "html") return module;
+      filled = true;
+      return { ...module, html };
+    });
+    if (!filled) modules.unshift({ id: "story", hidden: false, type: "html", html });
+    return { ...saved, modules };
+  }
+  return saved;
 }
 
 export function storyEditor(path: string) {
