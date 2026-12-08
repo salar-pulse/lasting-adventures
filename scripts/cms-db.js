@@ -48,6 +48,7 @@ async function connect() {
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     charset: "utf8mb4",
+    ssl: { minVersion: "TLSv1.2" },
   });
 }
 
