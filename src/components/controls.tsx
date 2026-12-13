@@ -1,5 +1,7 @@
 import { Icon, type IconName } from "@/components/icon";
 import { XolaBook } from "@/components/xola-book";
+import { datesYear, permitStatus } from "@/lib/departure-note";
+import type { TripDate } from "@/lib/trip-layout";
 import type { ReactNode } from "react";
 
 export { SectionNav } from "@/components/section-nav";
@@ -88,7 +90,7 @@ export function DateList({
 }: {
   id?: string;
   title: string;
-  months: { label: string; dates: string[] }[];
+  months: { label: string; dates: TripDate[] }[];
   bookHref?: string;
   experienceId?: string;
   seller?: string;
@@ -108,10 +110,11 @@ export function DateList({
               </p>
             </div>
             <ul>
-              {month.dates.map((date) => (
+              {month.dates.map((date, dateIndex) => (
                 <DateRow
-                  key={date}
-                  raw={date}
+                  key={`${date.when}-${dateIndex}`}
+                  raw={date.when}
+                  note={date.note}
                   bookHref={bookHref}
                   experienceId={experienceId}
                   seller={seller}
@@ -144,6 +147,7 @@ function monthHeading(label: string) {
 
 function DateRow({
   raw,
+  note,
   bookHref,
   experienceId,
   seller,
@@ -152,6 +156,7 @@ function DateRow({
   permittedThrough,
 }: {
   raw: string;
+  note: string | null;
   bookHref?: string;
   experienceId?: string;
   seller?: string;
@@ -162,7 +167,7 @@ function DateRow({
   const parsed = parseDeparture(raw);
   const soldOut = parsed?.soldOut ?? /sold out/i.test(raw);
   const label = parsed ? departureLabel(parsed) : raw.replace(/sorry,?\s*sold out/i, "").trim();
-  const notes = rowNotes(raw, monthLabel, year, permittedThrough, parsed);
+  const notes = rowNotes(raw, note, monthLabel, year, permittedThrough);
   const arrival = parsed && year ? isoDate(year, parsed.startMonth, parsed.startDay) : undefined;
   const bookClass = "shrink-0 rounded-full bg-gold px-4 py-1.5 text-sm font-semibold text-ink hover:bg-[#efb43a]";
   return (
@@ -206,43 +211,26 @@ function monthNumber(name: string) {
   return MONTHS[name.slice(0, 3).toLowerCase()] ?? 0;
 }
 
-function datesYear(title: string) {
-  const year = title.match(/\b(?:19|20)\d{2}\b/)?.[0];
-  return year ? Number(year) : null;
-}
-
 function isoDate(year: number, month: string, day: number) {
   const value = monthNumber(month);
   if (!value || !day) return undefined;
   return `${year}-${String(value).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
 
-function stamp(year: number, month: string, day: number) {
-  const value = monthNumber(month);
-  if (!value || !day) return null;
-  return Date.UTC(year, value - 1, day);
-}
-
-function parseLongDate(value: string) {
-  const match = /([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})/.exec(value);
-  if (!match) return null;
-  const month = monthNumber(match[1]);
-  if (!month) return null;
-  return Date.UTC(Number(match[3]), month - 1, Number(match[2]));
-}
-
 function rowNotes(
   raw: string,
+  note: string | null,
   monthLabel: string,
   year: number | null,
   permittedThrough: string | null | undefined,
-  parsed: ReturnType<typeof parseDeparture>,
 ) {
   const notes: string[] = [];
-  if (parsed && year && permittedThrough) {
-    const start = stamp(year, parsed.startMonth, parsed.startDay);
-    const limit = parseLongDate(permittedThrough);
-    if (start != null && limit != null) notes.push(start <= limit ? "Fully permitted" : "Permit pending");
+  if (note !== null) {
+    const custom = note.trim();
+    if (custom) notes.push(custom);
+  } else {
+    const status = permitStatus(raw, year, permittedThrough);
+    if (status) notes.push(status);
   }
   if (/\bcoastal\b/i.test(monthLabel)) notes.push("Coastal");
   else if (/\bmountain\b/i.test(monthLabel)) notes.push("Mountain");

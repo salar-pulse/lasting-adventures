@@ -4,7 +4,8 @@ import { ControlButton } from "@/components/admin/control-icons";
 import { PieceEditor } from "@/components/admin/piece-editor";
 import { SectionDesk } from "@/components/admin/section-desk";
 import { fieldClass, hintClass } from "@/components/admin/ui";
-import { blankTripModule, type TripLayout, type TripModule, type TripQa } from "@/lib/trip-layout";
+import { datesYear, permitStatus } from "@/lib/departure-note";
+import { blankTripModule, type TripDate, type TripLayout, type TripModule, type TripQa } from "@/lib/trip-layout";
 import { useState, type ReactNode } from "react";
 
 const names: Record<TripModule["type"], string> = {
@@ -68,7 +69,14 @@ export function TripSections({
           create: () => blankTripModule(type),
         }))}
       >
-        {(module, update) => <ModuleFields module={module} update={update} media={media} />}
+        {(module, update) => (
+          <ModuleFields
+            module={module}
+            update={update}
+            media={media}
+            permitThrough={permitThrough(layout)}
+          />
+        )}
       </SectionDesk>
     </div>
   );
@@ -84,7 +92,42 @@ function blurb(module: TripModule) {
   return module.title;
 }
 
-function ModuleFields({ module, update, media }: { module: TripModule; update: (next: TripModule) => void; media: { name: string; url: string }[] }) {
+function setDeparture(
+  module: Extract<TripModule, { type: "dates" }>,
+  update: (next: TripModule) => void,
+  monthIndex: number,
+  dateIndex: number,
+  patch: Partial<TripDate>,
+) {
+  update({
+    ...module,
+    months: module.months.map((item, itemIndex) =>
+      itemIndex === monthIndex
+        ? {
+            ...item,
+            dates: item.dates.map((date, departureIndex) => (departureIndex === dateIndex ? { ...date, ...patch } : date)),
+          }
+        : item,
+    ),
+  });
+}
+
+function permitThrough(layout: TripLayout) {
+  const permit = layout.modules.find((module) => module.type === "permits" && !module.hidden);
+  return permit?.type === "permits" ? permit.through : "";
+}
+
+function ModuleFields({
+  module,
+  update,
+  media,
+  permitThrough: through,
+}: {
+  module: TripModule;
+  update: (next: TripModule) => void;
+  media: { name: string; url: string }[];
+  permitThrough: string;
+}) {
   if (module.type === "html" || module.type === "details" || module.type === "note" || module.type === "permits") {
     return (
       <>
@@ -96,6 +139,7 @@ function ModuleFields({ module, update, media }: { module: TripModule; update: (
         {module.type === "permits" ? (
           <Field label="Fully permitted through">
             <input value={module.through} onChange={(event) => update({ ...module, through: event.target.value })} placeholder="May 8, 2027" className={fieldClass} />
+            <span className={hintClass}>Dates after this say Permit pending, until a departure has its own note.</span>
           </Field>
         ) : null}
         <PieceEditor html={module.html} media={media} onChange={(html) => update({ ...module, html })} />
@@ -120,20 +164,57 @@ function ModuleFields({ module, update, media }: { module: TripModule; update: (
               </Field>
               <ControlButton label="Remove month" name="remove" onClick={() => update({ ...module, months: module.months.filter((_, itemIndex) => itemIndex !== index) })} />
             </div>
-            <Field label="Departures, one per line">
-              <textarea
-                value={month.dates.join("\n")}
-                onChange={(event) =>
-                  update({
-                    ...module,
-                    months: module.months.map((item, itemIndex) => (itemIndex === index ? { ...item, dates: event.target.value.split("\n") } : item)),
-                  })
-                }
-                rows={Math.max(3, month.dates.length)}
-                className={fieldClass}
-              />
-              <span className={hintClass}>Keep the weekday and dates, for example Fri, May 28th – Mon, May 31st. Add “Sorry, Sold Out” on a full week.</span>
-            </Field>
+            <div className="grid gap-2">
+              {month.dates.map((date, dateIndex) => (
+                <div key={dateIndex} className="grid gap-2 rounded-xl bg-paper p-3 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto] sm:items-end">
+                  <Field label="Date">
+                    <input
+                      value={date.when}
+                      onChange={(event) => setDeparture(module, update, index, dateIndex, { when: event.target.value })}
+                      placeholder="Fri, May 28th – Mon, May 31st"
+                      className={fieldClass}
+                    />
+                  </Field>
+                  <Field label="Note">
+                    <input
+                      value={date.note ?? permitStatus(date.when, datesYear(module.title), through)}
+                      onChange={(event) => setDeparture(module, update, index, dateIndex, { note: event.target.value })}
+                      placeholder="Note for this date"
+                      className={fieldClass}
+                    />
+                  </Field>
+                  <ControlButton
+                    label="Remove departure"
+                    name="remove"
+                    onClick={() =>
+                      update({
+                        ...module,
+                        months: module.months.map((item, itemIndex) =>
+                          itemIndex === index ? { ...item, dates: item.dates.filter((_, departureIndex) => departureIndex !== dateIndex) } : item,
+                        ),
+                      })
+                    }
+                  />
+                </div>
+              ))}
+            </div>
+            <span className={hintClass}>
+              The note is the line under that date. It starts as Fully permitted or Permit pending. Change it, or clear it to remove the line. Add “Sorry, Sold Out” on the date when the week is full.
+            </span>
+            <button
+              type="button"
+              className="text-sm font-semibold text-pine"
+              onClick={() =>
+                update({
+                  ...module,
+                  months: module.months.map((item, itemIndex) =>
+                    itemIndex === index ? { ...item, dates: [...item.dates, { when: "", note: null }] } : item,
+                  ),
+                })
+              }
+            >
+              Add a departure
+            </button>
           </fieldset>
         ))}
         <button type="button" className="text-sm font-semibold text-pine" onClick={() => update({ ...module, months: [...module.months, { label: "New month", dates: [] }] })}>

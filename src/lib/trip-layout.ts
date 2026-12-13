@@ -2,7 +2,9 @@ import type { FormattedTrip, TripReview, TripSection } from "@/lib/format-body";
 
 export type TripQa = { question: string; answer: string };
 export type TripDay = { title: string; meta: string; html: string };
-export type TripMonth = { label: string; dates: string[] };
+/** `note: null` keeps the automatic permit line. A string replaces it, and "" removes it. */
+export type TripDate = { when: string; note: string | null };
+export type TripMonth = { label: string; dates: TripDate[] };
 
 export type TripModule =
   | { id: string; hidden: boolean; type: "html"; html: string }
@@ -70,7 +72,16 @@ export function layoutFromFormatted(formatted: FormattedTrip): TripLayout {
 }
 
 function datesModule(section: Extract<TripSection, { kind: "dates" }>, index: number, hidden: boolean): TripModule {
-  return { id: `dates-${index}`, hidden, type: "dates", title: section.title, months: section.months };
+  return {
+    id: `dates-${index}`,
+    hidden,
+    type: "dates",
+    title: section.title,
+    months: section.months.map((month) => ({
+      label: month.label,
+      dates: month.dates.map((when) => ({ when, note: null })),
+    })),
+  };
 }
 
 export function emptyTripLayout(): TripLayout {
@@ -101,6 +112,19 @@ export function layoutHasSections(layout: TripLayout) {
 
 function clip(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+function readDate(value: unknown): TripDate | null {
+  if (typeof value === "string") {
+    const when = clip(value, 180);
+    return when ? { when, note: null } : null;
+  }
+  if (!value || typeof value !== "object") return null;
+  const when = clip((value as { when?: unknown }).when, 180);
+  if (!when) return null;
+  const rawNote = (value as { note?: unknown }).note;
+  if (typeof rawNote !== "string") return { when, note: null };
+  return { when, note: clip(rawNote, 160) };
 }
 
 function readQa(value: unknown): TripQa | null {
@@ -134,7 +158,7 @@ function readModule(value: unknown): TripModule | null {
             if (!month || typeof month !== "object") return null;
             const label = clip((month as { label?: unknown }).label, 80);
             const dates = Array.isArray((month as { dates?: unknown }).dates)
-              ? (month as { dates: unknown[] }).dates.map((date) => clip(date, 180)).filter(Boolean).slice(0, 40)
+              ? (month as { dates: unknown[] }).dates.map(readDate).filter((date): date is TripDate => Boolean(date)).slice(0, 40)
               : [];
             if (!label) return null;
             return { label, dates };
