@@ -119,7 +119,17 @@ export function TripStory({
             </div>
           );
         }
-        if (module.type === "photos") return <PhotoGallery key={module.id} photos={module.photos} />;
+        if (module.type === "photos") {
+          if (module.photos.length === 0) return null;
+          return (
+            <div key={module.id}>
+              <SectionHeading id="trip-photos" icon="photo">
+                Photos
+              </SectionHeading>
+              <PhotoGallery photos={module.photos} />
+            </div>
+          );
+        }
         if (module.type === "reviews") return <ReviewRotator key={module.id} reviews={module.reviews} />;
         return (
           <div key={module.id}>
@@ -157,6 +167,7 @@ function navFor(modules: TripModule[]) {
   if (modules.some((module) => module.type === "days")) items.push({ href: "#trip-days", label: "Itinerary", icon: "route" });
   if (modules.some((module) => module.type === "details")) items.push({ href: "#trip-details", label: "Details", icon: "list" });
   if (modules.some((module) => module.type === "faqs")) items.push({ href: "#trip-questions", label: "FAQs", icon: "question" });
+  if (modules.some((module) => module.type === "photos" && module.photos.length > 0)) items.push({ href: "#trip-photos", label: "Photos", icon: "photo" });
   if (modules.some((module) => module.type === "reviews" && module.reviews.length > 0)) items.push({ href: "#reviews", label: "Reviews", icon: "quote" });
   return items;
 }

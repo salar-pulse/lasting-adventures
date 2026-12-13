@@ -16,6 +16,7 @@ export type IconName =
   | "people"
   | "pin"
   | "pack"
+  | "photo"
   | "search"
   | "expand";
 
@@ -102,6 +103,13 @@ const mark: Record<IconName, ReactNode> = {
       <path d="M8 8.5V7a4 4 0 0 1 8 0v1.5" />
       <path d="M6.5 8.5h11a1.5 1.5 0 0 1 1.5 1.5v7.2a2.3 2.3 0 0 1-2.3 2.3H7.3A2.3 2.3 0 0 1 5 17.2V10a1.5 1.5 0 0 1 1.5-1.5Z" />
       <path d="M5 13.5h14" />
+    </>
+  ),
+  photo: (
+    <>
+      <path d="M8.2 7.2 9.3 5.5h5.4l1.1 1.7" />
+      <rect x="3.5" y="7.2" width="17" height="11.3" rx="2" />
+      <circle cx="12" cy="12.8" r="2.6" />
     </>
   ),
   question: (

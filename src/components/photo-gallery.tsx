@@ -21,7 +21,7 @@ export function PhotoGallery({ photos }: { photos: { src: string; alt: string }[
   const current = open == null ? null : photos[open];
 
   return (
-    <section className="mt-12" aria-label="Photos">
+    <div className="mt-6">
       <div className={`grid gap-2 ${photos.length > 1 ? "grid-cols-2" : "grid-cols-1"} ${photos.length > 2 ? "sm:grid-cols-3" : ""}`}>
         {photos.map((photo, index) => (
           <button
@@ -95,6 +95,6 @@ export function PhotoGallery({ photos }: { photos: { src: string; alt: string }[
           </p>
         </div>
       ) : null}
-    </section>
+    </div>
   );
 }
