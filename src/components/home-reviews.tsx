@@ -1,7 +1,7 @@
 "use client";
 
 import type { HomeReviewBlock } from "@/lib/google-review-types";
-import { ReviewRotator } from "@/components/review-rotator";
+import { QuoteCarousel } from "@/components/quote-carousel";
 import { useState } from "react";
 
 export function HomeReviews({ block }: { block: HomeReviewBlock }) {
@@ -18,7 +18,7 @@ export function HomeReviews({ block }: { block: HomeReviewBlock }) {
         <ReviewSummary rating={block.rating} count={block.count} listingUrl={block.listingUrl} />
       </div>
       {block.reviews.length > 0 ? (
-        <ReviewRotator label="Google reviews">
+        <QuoteCarousel label="Google reviews">
           {block.reviews.map((review) => (
             <figure key={review.id} className="mx-auto flex max-w-3xl flex-col rounded-3xl border border-line bg-card p-6 sm:p-8">
               <Stars rating={review.rating} />
@@ -38,7 +38,7 @@ export function HomeReviews({ block }: { block: HomeReviewBlock }) {
               </figcaption>
             </figure>
           ))}
-        </ReviewRotator>
+        </QuoteCarousel>
       ) : null}
     </section>
   );

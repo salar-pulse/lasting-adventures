@@ -1,4 +1,4 @@
-import { ReviewRotator } from "@/components/review-rotator";
+import { QuoteCarousel } from "@/components/quote-carousel";
 import { TRIPADVISOR_LOGO, type TripadvisorHomeBlock, type TripadvisorHomeReview } from "@/lib/tripadvisor-review-types";
 
 export function TripadvisorReviews({ block, embedded = false }: { block: TripadvisorHomeBlock; embedded?: boolean }) {
@@ -29,13 +29,13 @@ export function TripadvisorReviews({ block, embedded = false }: { block: Tripadv
           ))}
         </ul>
       ) : (
-        <ReviewRotator label="Tripadvisor reviews">
+        <QuoteCarousel label="Tripadvisor reviews">
           {block.reviews.map((review) => (
             <div key={review.id} className="mx-auto max-w-3xl">
               <ReviewCard review={review} />
             </div>
           ))}
-        </ReviewRotator>
+        </QuoteCarousel>
       )}
       <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
         <a href={block.listingUrl} target="_blank" rel="noreferrer" className="text-forest underline-offset-2 hover:underline">
