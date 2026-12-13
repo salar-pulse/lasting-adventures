@@ -4,6 +4,7 @@ import { hasAdminSession } from "@/lib/admin-auth";
 import type { FormState } from "@/app/admin/actions";
 import { readTripadvisorReviews, saveTripadvisorReviews } from "@/lib/content-store";
 import { pullTripadvisorReviews } from "@/lib/tripadvisor-reviews";
+import { allowedReviewPages } from "@/lib/review-page-choices";
 import { orderReviews, parseReviewSettings } from "@/lib/tripadvisor-review-types";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -59,6 +60,18 @@ export async function pullTripadvisorReviewsAction(_state: FormState, formData: 
   if ("error" in result) return result;
   fresh();
   redirect(`/admin/reviews/?ta=${result.added}&updated=${result.updated}`);
+}
+
+export async function saveTripadvisorPagesAction(formData: FormData) {
+  if (!(await hasAdminSession())) redirect("/admin/login/");
+  const id = text(formData, "id");
+  const pages = allowedReviewPages(formData.getAll("page"));
+  const current = readTripadvisorReviews();
+  const items = current.items.map((item) => (item.id === id ? { ...item, pages } : item));
+  if (!items.some((item) => item.id === id)) redirect("/admin/reviews/?saved=1&place=ta");
+  saveTripadvisorReviews({ settings: current.settings, items });
+  fresh();
+  redirect("/admin/reviews/?saved=1&place=ta");
 }
 
 export async function toggleTripadvisorReviewAction(formData: FormData) {

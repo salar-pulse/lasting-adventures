@@ -1,3 +1,5 @@
+import { reviewPagePath, reviewPagePaths } from "@/lib/review-pages";
+
 export type GoogleReviewSource = "google" | "studio";
 
 export type GoogleReview = {
@@ -9,6 +11,7 @@ export type GoogleReview = {
   url: string;
   photo: string;
   featured: boolean;
+  pages: string[];
   source: GoogleReviewSource;
   googleId: string;
   order: number;
@@ -127,6 +130,32 @@ export function homepageReviews(record: GoogleReviewRecord): HomeReviewBlock | n
   };
 }
 
+export function pageAssignedReviews(record: GoogleReviewRecord, path: string): HomeReviewBlock | null {
+  const key = reviewPagePath(path);
+  if (!key) return null;
+  const reviews = record.items
+    .filter((item) => item.pages.includes(key))
+    .slice(0, 6)
+    .map((item) => ({
+      id: item.id,
+      author: item.author,
+      quote: item.quote,
+      rating: item.rating,
+      when: item.when,
+      url: item.url,
+      photo: item.photo,
+    }));
+  if (reviews.length === 0) return null;
+  return {
+    headline: record.settings.headline,
+    intro: record.settings.intro,
+    rating: record.settings.rating,
+    count: record.settings.count,
+    listingUrl: record.settings.listingUrl,
+    reviews,
+  };
+}
+
 export function mergePulledReviews(items: GoogleReview[], pulled: PulledReview[], createId: () => string) {
   const wasEmpty = items.length === 0;
   const next = items.map((item) => ({ ...item }));
@@ -159,6 +188,7 @@ export function mergePulledReviews(items: GoogleReview[], pulled: PulledReview[]
       url: review.url,
       photo: review.photo,
       featured: false,
+      pages: [],
       source: "google",
       googleId: review.googleId,
       order: next.length,
@@ -248,6 +278,7 @@ function normalizeReview(value: unknown): GoogleReview | null {
     url: profileHttps(review.url) || publicHttps(review.url),
     photo: photoHttps(review.photo),
     featured: review.featured === true,
+    pages: reviewPagePaths(review.pages),
     source,
     googleId: source === "google" ? plain(review.googleId, 400) : "",
     order: typeof review.order === "number" && Number.isFinite(review.order) ? review.order : 0,

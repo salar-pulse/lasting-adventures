@@ -1,4 +1,5 @@
 import { CollectionView } from "@/components/collection-view";
+import { PageReviewStrip } from "@/components/page-review-strip";
 import { JsonLd } from "@/components/json-ld";
 import { LongformArticle } from "@/components/longform-article";
 import { PageView } from "@/components/page-view";
@@ -107,8 +108,22 @@ export default async function ContentPage({
   followRedirect(path);
   const entry = resolvePath(path);
   if (!entry) notFound();
-  if (entry.kind === "trip") return <TripView trip={entry.trip} />;
-  if (entry.kind === "collection") return <CollectionView collection={entry.collection} trips={entry.trips} />;
+  if (entry.kind === "trip") {
+    return (
+      <>
+        <TripView trip={entry.trip} />
+        <PageReviewStrip path={entry.trip.path} />
+      </>
+    );
+  }
+  if (entry.kind === "collection") {
+    return (
+      <>
+        <CollectionView collection={entry.collection} trips={entry.trips} />
+        <PageReviewStrip path={entry.collection.path} />
+      </>
+    );
+  }
   if (entry.kind === "longform") {
     const html = getLongformHtml(entry.article.path);
     if (!html) notFound();
@@ -131,8 +146,14 @@ export default async function ContentPage({
         ) : null}
         {post && post.faqs.length > 0 ? <JsonLd data={faqJsonLd(post.faqs)} /> : null}
         <LongformArticle article={entry.article} html={html} />
+        <PageReviewStrip path={entry.article.path} />
       </>
     );
   }
-  return <PageView page={entry.page} initialTripId={one(query.trip)} />;
+  return (
+    <>
+      <PageView page={entry.page} initialTripId={one(query.trip)} />
+      <PageReviewStrip path={entry.page.path} />
+    </>
+  );
 }

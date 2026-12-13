@@ -5,12 +5,15 @@ import {
   pullGoogleReviewsAction,
   removeReviewAction,
   saveReviewAction,
+  saveReviewPagesAction,
   saveReviewSettingsAction,
   toggleReviewAction,
 } from "@/app/admin/reviews/actions";
 import type { FormState } from "@/app/admin/actions";
 import { ErrorNote, dangerButton, fieldClass, hintClass, panelBody, primaryButton, secondaryButton, searchField } from "@/components/admin/ui";
+import { ReviewPages } from "@/components/admin/review-pages";
 import { ReviewStatus, ReviewViewPicker, disclosureClass, matchesView, summaryClass, type ReviewView } from "@/components/admin/reviews-desk";
+import type { ReviewPageChoice } from "@/lib/review-page-choices";
 import type { GoogleReview, GoogleReviewSettings } from "@/lib/google-review-types";
 import Link from "next/link";
 import { useActionState, useState } from "react";
@@ -20,11 +23,13 @@ export function ReviewManager({
   items,
   canPull,
   editing,
+  pages,
 }: {
   settings: GoogleReviewSettings;
   items: GoogleReview[];
   canPull: boolean;
   editing: GoogleReview | null;
+  pages: ReviewPageChoice[];
 }) {
   const [view, setView] = useState<ReviewView>("all");
   const [query, setQuery] = useState("");
@@ -78,7 +83,10 @@ export function ReviewManager({
                       <span className={`mt-1 block text-sm leading-relaxed text-ink ${open ? "" : "line-clamp-2"}`}>“{item.quote}”</span>
                     </button>
                     <div className="flex shrink-0 flex-col items-end gap-2">
-                      <p className="text-xs uppercase tracking-[0.14em] text-moss">{placeLabel}</p>
+                      <p className="text-right text-xs uppercase tracking-[0.14em] text-moss">
+                        {placeLabel}
+                        {item.pages.length > 0 ? <span className="mt-1 block normal-case tracking-normal">{item.pages.length === 1 ? "Also on 1 page" : `Also on ${item.pages.length} pages`}</span> : null}
+                      </p>
                       <form action={toggleReviewAction}>
                         <input type="hidden" name="id" value={item.id} />
                         <button type="submit" className={item.featured ? secondaryButton : primaryButton}>
@@ -88,6 +96,7 @@ export function ReviewManager({
                     </div>
                   </div>
                   {open ? (
+                    <>
                     <div className="mt-3 flex flex-wrap items-center gap-2">
                       <p className="mr-auto text-xs text-muted">{item.source === "google" ? "Wording from Google" : "Added in the studio"}</p>
                       <form action={moveReviewAction}>
@@ -120,6 +129,14 @@ export function ReviewManager({
                         </button>
                       </form>
                     </div>
+                    <ReviewPages
+                      id={item.id}
+                      selected={item.pages}
+                      pages={pages}
+                      action={saveReviewPagesAction}
+                      note="Checked pages show this quote in their own rotation, even when it is hidden on the homepage."
+                    />
+                    </>
                   ) : null}
                 </li>
               );

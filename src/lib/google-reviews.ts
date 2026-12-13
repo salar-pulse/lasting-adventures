@@ -3,6 +3,7 @@ import "server-only";
 import { readGoogleReviews, saveGoogleReviews } from "@/lib/content-store";
 import {
   homepageReviews,
+  pageAssignedReviews,
   mergePulledReviews,
   photoHttps,
   plain,
@@ -27,6 +28,10 @@ export async function googleReviewBlock() {
   if (live.listingUrl && !settings.listingUrl) settings.listingUrl = live.listingUrl;
   const items = live.pulled.length ? mergePulledReviews(record.items, live.pulled, () => randomUUID()).items : record.items;
   return homepageReviews({ settings, items });
+}
+
+export function googleReviewsForPage(path: string) {
+  return pageAssignedReviews(readGoogleReviews(), path);
 }
 
 export function googleReviewFacts() {

@@ -1,4 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
+import { PageReviewStrip } from "@/components/page-review-strip";
 import { TripFinder } from "@/components/trip-finder";
 import { getOrg, getTrips } from "@/lib/cms";
 import { itemListJsonLd, pageMetadata } from "@/lib/seo";
@@ -53,6 +54,7 @@ export default async function TripFinderPage({
   const browse = one(params.view) === "advanced" || Boolean(initial.q || initial.destination || initial.type || initial.difficulty || initial.length || initial.audience || initial.halfDome);
 
   return (
+    <>
     <div className="mx-auto max-w-6xl px-4 py-8 lg:px-6">
       <JsonLd data={itemListJsonLd(trips.map((trip) => ({ name: trip.name, path: trip.path })))} />
       <p className="text-xs uppercase tracking-[0.16em] text-moss">Trip finder</p>
@@ -64,5 +66,7 @@ export default async function TripFinderPage({
         <TripFinder trips={trips} initial={initial} heading="Matching trips" experience={browse ? "filters" : "guide"} seller={getOrg().xolaSeller} />
       </div>
     </div>
+    <PageReviewStrip path="/trip-finder" />
+    </>
   );
 }

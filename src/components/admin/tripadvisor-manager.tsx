@@ -4,12 +4,15 @@ import {
   moveTripadvisorReviewAction,
   pullTripadvisorReviewsAction,
   removeTripadvisorReviewAction,
+  saveTripadvisorPagesAction,
   saveTripadvisorSettingsAction,
   toggleTripadvisorReviewAction,
 } from "@/app/admin/reviews/tripadvisor-actions";
 import type { FormState } from "@/app/admin/actions";
 import { ErrorNote, dangerButton, fieldClass, hintClass, panelBody, primaryButton, secondaryButton, searchField } from "@/components/admin/ui";
+import { ReviewPages } from "@/components/admin/review-pages";
 import { ReviewStatus, ReviewViewPicker, disclosureClass, matchesView, summaryClass, type ReviewView } from "@/components/admin/reviews-desk";
+import type { ReviewPageChoice } from "@/lib/review-page-choices";
 import { canQuote, type TripadvisorReview, type TripadvisorReviewSettings } from "@/lib/tripadvisor-review-types";
 import { useActionState, useState } from "react";
 
@@ -17,10 +20,12 @@ export function TripadvisorManager({
   settings,
   items,
   canPull,
+  pages,
 }: {
   settings: TripadvisorReviewSettings;
   items: TripadvisorReview[];
   canPull: boolean;
+  pages: ReviewPageChoice[];
 }) {
   const [view, setView] = useState<ReviewView>("all");
   const [query, setQuery] = useState("");
@@ -77,7 +82,10 @@ export function TripadvisorManager({
                       <span className={`mt-1 block text-sm leading-relaxed text-ink ${open ? "" : "line-clamp-2"}`}>“{item.quote}”</span>
                     </button>
                     <div className="flex shrink-0 flex-col items-end gap-2">
-                      <p className="text-right text-xs uppercase tracking-[0.14em] text-moss">{placeLabel}</p>
+                      <p className="text-right text-xs uppercase tracking-[0.14em] text-moss">
+                        {placeLabel}
+                        {item.pages.length > 0 ? <span className="mt-1 block normal-case tracking-normal">{item.pages.length === 1 ? "Also on 1 page" : `Also on ${item.pages.length} pages`}</span> : null}
+                      </p>
                       {quotable ? (
                         <form action={toggleTripadvisorReviewAction}>
                           <input type="hidden" name="id" value={item.id} />
@@ -89,6 +97,7 @@ export function TripadvisorManager({
                     </div>
                   </div>
                   {open ? (
+                    <>
                     <div className="mt-3 flex flex-wrap items-center gap-2">
                       <p className="mr-auto text-xs text-muted">{quotable ? "Wording from Tripadvisor" : "Tripadvisor quotes need 5 bubbles, a date, and a link."}</p>
                       <form action={moveTripadvisorReviewAction}>
@@ -117,6 +126,14 @@ export function TripadvisorManager({
                         </button>
                       </form>
                     </div>
+                    <ReviewPages
+                      id={item.id}
+                      selected={item.pages}
+                      pages={pages}
+                      action={saveTripadvisorPagesAction}
+                      note="Checked pages show this quote in their own rotation. It still has to be a 5-bubble review with a date and a Tripadvisor link, and the overall rating has to stay at 4.0 or higher."
+                    />
+                    </>
                   ) : null}
                 </li>
               );

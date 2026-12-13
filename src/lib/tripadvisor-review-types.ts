@@ -1,3 +1,5 @@
+import { reviewPagePath, reviewPagePaths } from "@/lib/review-pages";
+
 export const TRIPADVISOR_LOCATION_ID = "2148199";
 
 export const TRIPADVISOR_LISTING_URL =
@@ -16,6 +18,7 @@ export type TripadvisorReview = {
   url: string;
   bubbles: string;
   featured: boolean;
+  pages: string[];
   tripadvisorId: string;
   order: number;
 };
@@ -146,6 +149,36 @@ export function homepageTripadvisorReviews(record: TripadvisorReviewRecord): Tri
   return quotedTripadvisorReviews(record);
 }
 
+export function pageAssignedTripadvisorReviews(record: TripadvisorReviewRecord, path: string): TripadvisorHomeBlock | null {
+  if (record.settings.rating == null || record.settings.rating < 4 || !record.settings.listingUrl) return null;
+  const key = reviewPagePath(path);
+  if (!key) return null;
+  const reviews = record.items
+    .filter((item) => item.pages.includes(key) && item.rating === 5 && Boolean(item.when) && Boolean(item.url))
+    .slice(0, 6)
+    .map((item) => ({
+      id: item.id,
+      author: item.author,
+      title: item.title,
+      quote: item.quote,
+      when: item.when,
+      published: item.published,
+      url: item.url,
+      bubbles: item.bubbles,
+    }));
+  if (reviews.length === 0) return null;
+  return {
+    headline: record.settings.headline,
+    intro: record.settings.intro,
+    rating: record.settings.rating,
+    count: record.settings.count,
+    listingUrl: record.settings.listingUrl,
+    ratingIcon: record.settings.ratingIcon,
+    writeUrl: record.settings.writeUrl,
+    reviews,
+  };
+}
+
 export function canQuote(item: Pick<TripadvisorReview, "featured" | "rating" | "when" | "url">) {
   return item.featured && item.rating === 5 && Boolean(item.when) && Boolean(item.url);
 }
@@ -185,6 +218,7 @@ export function mergePulledReviews(items: TripadvisorReview[], pulled: PulledTri
       url: review.url,
       bubbles: review.bubbles,
       featured: false,
+      pages: [],
       tripadvisorId: review.tripadvisorId,
       order: next.length,
     });
@@ -313,6 +347,7 @@ function normalizeReview(value: unknown): TripadvisorReview | null {
     url: taPage(review.url),
     bubbles: taImage(review.bubbles),
     featured: review.featured === true,
+    pages: reviewPagePaths(review.pages),
     tripadvisorId,
     order: typeof review.order === "number" && Number.isFinite(review.order) ? review.order : 0,
   };

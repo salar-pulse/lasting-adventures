@@ -3,6 +3,7 @@ import "server-only";
 import { readTripadvisorReviews, saveTripadvisorReviews } from "@/lib/content-store";
 import {
   homepageTripadvisorReviews,
+  pageAssignedTripadvisorReviews,
   locationId,
   mergePulledReviews,
   quotedTripadvisorReviews,
@@ -22,6 +23,10 @@ export function tripadvisorReviewRecord() {
 
 export function tripadvisorReviewBlock() {
   return homepageTripadvisorReviews(readTripadvisorReviews());
+}
+
+export function tripadvisorReviewsForPage(path: string) {
+  return pageAssignedTripadvisorReviews(readTripadvisorReviews(), path);
 }
 
 export function tripadvisorPageQuotes() {

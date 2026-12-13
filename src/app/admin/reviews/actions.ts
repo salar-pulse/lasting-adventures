@@ -5,6 +5,7 @@ import type { FormState } from "@/app/admin/actions";
 import { readGoogleReviews, saveGoogleReviews } from "@/lib/content-store";
 import { pullGoogleReviews } from "@/lib/google-reviews";
 import { orderReviews, parseReviewSettings, parseStudioReview, type GoogleReview } from "@/lib/google-review-types";
+import { allowedReviewPages } from "@/lib/review-page-choices";
 import { randomUUID } from "crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -71,12 +72,25 @@ export async function saveReviewAction(_state: FormState, formData: FormData): P
     id: existing?.id ?? randomUUID(),
     ...parsed.review,
     photo: "",
+    pages: existing?.pages ?? [],
     source: "studio",
     googleId: "",
     order: existing?.order ?? current.items.length,
   };
   const items = existing ? current.items.map((item) => (item.id === existing.id ? review : item)) : [...current.items, review];
   saveGoogleReviews({ settings: current.settings, items: orderReviews(items) });
+  fresh();
+  redirect("/admin/reviews/?saved=1");
+}
+
+export async function saveReviewPagesAction(formData: FormData) {
+  if (!(await hasAdminSession())) redirect("/admin/login/");
+  const id = text(formData, "id");
+  const pages = allowedReviewPages(formData.getAll("page"));
+  const current = readGoogleReviews();
+  const items = current.items.map((item) => (item.id === id ? { ...item, pages } : item));
+  if (!items.some((item) => item.id === id)) redirect("/admin/reviews/?saved=1");
+  saveGoogleReviews({ settings: current.settings, items });
   fresh();
   redirect("/admin/reviews/?saved=1");
 }
