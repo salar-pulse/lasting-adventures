@@ -135,7 +135,7 @@ function SettingsForm({ settings, canPull }: { settings: GoogleReviewSettings; c
         <label className="text-sm text-forest">
           Google Place ID
           <input name="placeId" defaultValue={settings.placeId} placeholder="ChIJ…" className={fieldClass} />
-          <span className={hintClass}>From the Google Business listing. It usually starts with ChIJ.</span>
+          <span className={hintClass}>Lasting Adventures is already filled in. It is the id on the Google Business listing, and it starts with ChIJ.</span>
         </label>
         <label className="text-sm text-forest">
           Link to the Google listing
@@ -154,7 +154,7 @@ function SettingsForm({ settings, canPull }: { settings: GoogleReviewSettings; c
         {canPull ? (
           <p className={hintClass}>Google sends its latest reviews. New ones stay off the homepage until you turn them on. Wording that came from Google is kept as Google wrote it.</p>
         ) : (
-          <p className={hintClass}>To pull reviews, add GOOGLE_PLACES_API_KEY on the server and enable Places API (New). Until then, add reviews below.</p>
+          <p className={hintClass}>The listing is connected. To pull the review text, add GOOGLE_PLACES_API_KEY on the server and enable Places API (New). Being an admin on the Google listing does not replace that key. Until then, add reviews below.</p>
         )}
       </div>
       <DockSave>

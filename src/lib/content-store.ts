@@ -2,6 +2,7 @@ import "server-only";
 
 import { isStoredBlogPost, type BlogPost } from "@/lib/blog-format";
 import { emptyGoogleReviews, normalizeGoogleReviews, type GoogleReviewRecord } from "@/lib/google-review-types";
+import { emptyTripadvisorReviews, normalizeTripadvisorReviews, type TripadvisorReviewRecord } from "@/lib/tripadvisor-review-types";
 import type { KnowledgeSource } from "@/lib/guide-types";
 import { isHomepageSettings, type HomepageSettings } from "@/lib/homepage";
 import { siteKind } from "@/lib/site-mode";
@@ -73,6 +74,7 @@ export type CmsStore = {
   media: MediaCatalog;
   posts: Record<string, BlogPost>;
   googleReviews: GoogleReviewRecord;
+  tripadvisorReviews: TripadvisorReviewRecord;
   homepage: HomepageSettings | null;
   tripLayouts: Record<string, unknown>;
   pageLayouts: Record<string, unknown>;
@@ -157,7 +159,7 @@ function readPosts(value: unknown) {
 }
 
 function emptyStore(): CmsStore {
-  return { trips: {}, org: {}, pages: {}, articles: {}, placement: {}, knowledge: emptyKnowledge(), media: emptyMedia(), posts: {}, googleReviews: emptyGoogleReviews(), homepage: null, tripLayouts: {}, pageLayouts: {}, redirects: {}, theme: null };
+  return { trips: {}, org: {}, pages: {}, articles: {}, placement: {}, knowledge: emptyKnowledge(), media: emptyMedia(), posts: {}, googleReviews: emptyGoogleReviews(), tripadvisorReviews: emptyTripadvisorReviews(), homepage: null, tripLayouts: {}, pageLayouts: {}, redirects: {}, theme: null };
 }
 
 function storeSite(file: string): SiteKind {
@@ -178,6 +180,7 @@ function readParsed(file: string): CmsStore {
         media: readMedia(loaded.media),
         posts: readPosts(loaded.posts),
         googleReviews: normalizeGoogleReviews(loaded.googleReviews),
+        tripadvisorReviews: normalizeTripadvisorReviews(loaded.tripadvisorReviews),
         homepage: isHomepageSettings(loaded.homepage) ? loaded.homepage : null,
         tripLayouts: readTripLayouts(loaded.tripLayouts),
         pageLayouts: readTripLayouts(loaded.pageLayouts),
@@ -198,6 +201,7 @@ function readParsed(file: string): CmsStore {
     media: readMedia(parsed.media),
     posts: readPosts(parsed.posts),
     googleReviews: normalizeGoogleReviews(parsed.googleReviews),
+    tripadvisorReviews: normalizeTripadvisorReviews(parsed.tripadvisorReviews),
     homepage: isHomepageSettings(parsed.homepage) ? parsed.homepage : null,
     tripLayouts: readTripLayouts(parsed.tripLayouts),
     pageLayouts: readTripLayouts(parsed.pageLayouts),
@@ -233,6 +237,7 @@ function readStoreFor(site: SiteKind): CmsStore {
     org: shared.org,
     media: shared.media,
     googleReviews: shared.googleReviews,
+    tripadvisorReviews: shared.tripadvisorReviews,
     homepage: shared.homepage,
     tripLayouts: shared.tripLayouts,
     theme: shared.theme,
@@ -277,9 +282,9 @@ function writeStore(store: CmsStore) {
   }
   const sharedFile = storeFile("com");
   const shared = readParsed(sharedFile);
-  const nextShared = { ...shared, trips: store.trips, org: store.org, media: store.media, googleReviews: store.googleReviews };
-  const sharedFields = { trips: shared.trips, org: shared.org, media: shared.media, googleReviews: shared.googleReviews };
-  const nextFields = { trips: store.trips, org: store.org, media: store.media, googleReviews: store.googleReviews };
+  const nextShared = { ...shared, trips: store.trips, org: store.org, media: store.media, googleReviews: store.googleReviews, tripadvisorReviews: store.tripadvisorReviews };
+  const sharedFields = { trips: shared.trips, org: shared.org, media: shared.media, googleReviews: shared.googleReviews, tripadvisorReviews: shared.tripadvisorReviews };
+  const nextFields = { trips: store.trips, org: store.org, media: store.media, googleReviews: store.googleReviews, tripadvisorReviews: store.tripadvisorReviews };
   if (!sameJson(sharedFields, nextFields)) {
     writeJson(sharedFile, nextShared);
   }
@@ -385,6 +390,15 @@ export function readGoogleReviews() {
 export function saveGoogleReviews(record: GoogleReviewRecord) {
   const current = readStore();
   writeStore({ ...current, googleReviews: normalizeGoogleReviews(record) });
+}
+
+export function readTripadvisorReviews() {
+  return readStore().tripadvisorReviews;
+}
+
+export function saveTripadvisorReviews(record: TripadvisorReviewRecord) {
+  const current = readStore();
+  writeStore({ ...current, tripadvisorReviews: normalizeTripadvisorReviews(record) });
 }
 
 export function saveContent(path: string, patch: ContentPatch, article?: string | null) {

@@ -99,14 +99,14 @@ function blurb(section: HomeSection) {
   if (section.type === "feature") return section.feature.title;
   if (section.type === "parks") return section.title;
   if (section.type === "wizard") return section.title;
-  if (section.type === "reviews") return "Quotes from the Reviews screen";
+  if (section.type === "reviews") return "Google and Tripadvisor quotes";
   if (section.type === "story") return section.story.title;
   return section.title || "Text block";
 }
 
 function SectionFields({ section, update, trips }: { section: HomeSection; update: (next: HomeSection) => void; trips: TripChoice[] }) {
   if (section.type === "search") return <p className={hintClass}>The homepage search shows the live trip count in the field, quick search, and a link to find a trip. Hide this section to take it off the homepage.</p>;
-  if (section.type === "reviews") return <p className={hintClass}>The quotes themselves are edited on the Reviews screen. Hide this section to take them off the homepage.</p>;
+  if (section.type === "reviews") return <p className={hintClass}>The quotes themselves are edited on the Reviews screen. Google and Tripadvisor each have their own quotes. Hide this section to take them off the homepage.</p>;
   if (section.type === "hero") return <HeroFields section={section} update={update} />;
   if (section.type === "trips") {
     return (

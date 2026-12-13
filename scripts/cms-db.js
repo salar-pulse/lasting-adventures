@@ -34,6 +34,7 @@ function emptyStore() {
     media: { folders: [], files: {} },
     posts: {},
     googleReviews: { updatedAt: null, reviews: [] },
+    tripadvisorReviews: {},
     homepage: null,
     tripLayouts: {},
     pageLayouts: {},
@@ -158,6 +159,7 @@ async function saveStore(conn, site, store) {
       await replaceSetting(conn, site, "org", store.org || {});
       await replaceSetting(conn, site, "media", store.media || { folders: [], files: {} });
       await replaceSetting(conn, site, "google_reviews", store.googleReviews);
+      await replaceSetting(conn, site, "tripadvisor_reviews", store.tripadvisorReviews);
       await replaceSetting(conn, site, "homepage", store.homepage);
       await replaceSetting(conn, site, "theme", store.theme);
     }
@@ -208,6 +210,7 @@ async function loadStore(conn, site) {
     if (row.name === "org") store.org = body;
     if (row.name === "media") store.media = body;
     if (row.name === "google_reviews") store.googleReviews = body;
+    if (row.name === "tripadvisor_reviews") store.tripadvisorReviews = body;
     if (row.name === "homepage") store.homepage = body;
     if (row.name === "theme") store.theme = body;
     if (row.name === "page_layouts" && body && typeof body === "object") store.pageLayouts = body;

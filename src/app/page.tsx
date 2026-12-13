@@ -5,6 +5,7 @@ import { orgHeroImage } from "@/content/org-site";
 import { getHomeSections, getOrg, getPage, inSitemap, pageSearch, getTrips } from "@/lib/cms";
 import { readStore } from "@/lib/content-store";
 import { googleReviewBlock } from "@/lib/google-reviews";
+import { tripadvisorReviewBlock } from "@/lib/tripadvisor-reviews";
 import { homeSearchDefaults, readHomeSearch } from "@/lib/homepage";
 import { itemListJsonLd, pageMetadata } from "@/lib/seo";
 import { isOrgSite } from "@/lib/site-mode";
@@ -36,19 +37,20 @@ export function generateMetadata() {
   });
 }
 
-export default function HomePage() {
+export default async function HomePage() {
   if (isOrgSite()) return <OrgHome />;
   const trips = getTrips();
   const org = getOrg();
   const sections = getHomeSections();
-  const reviews = googleReviewBlock();
+  const reviews = await googleReviewBlock();
+  const tripadvisor = tripadvisorReviewBlock();
   const byId = new Map(trips.map((trip) => [trip.id, trip]));
   const featured = sections.flatMap((section) => (section.hidden || section.type !== "trips" ? [] : section.tripIds.map((id) => byId.get(id)).filter((trip) => Boolean(trip))));
 
   return (
     <>
       <JsonLd data={itemListJsonLd(featured.map((trip) => ({ name: trip!.name, path: trip!.path })))} />
-      <HomeBlocks sections={sections} trips={trips} org={org} reviews={reviews} />
+      <HomeBlocks sections={sections} trips={trips} org={org} reviews={reviews} tripadvisor={tripadvisor} />
     </>
   );
 }

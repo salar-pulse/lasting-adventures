@@ -41,7 +41,7 @@ export function studioCommands(role?: "admin" | "contributor"): StudioCommand[] 
     {
       href: "/admin/reviews/",
       label: "Reviews",
-      detail: "Quotes on the homepage",
+      detail: "Google and Tripadvisor quotes",
       group: "Places",
       live: nonprofit ? undefined : "/",
     },

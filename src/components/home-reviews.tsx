@@ -17,7 +17,7 @@ export function HomeReviews({ block }: { block: HomeReviewBlock }) {
         </div>
         <ReviewSummary rating={block.rating} count={block.count} listingUrl={block.listingUrl} />
       </div>
-      <ul className={`mt-6 grid gap-4 ${columns}`}>
+      {block.reviews.length > 0 ? <ul className={`mt-6 grid gap-4 ${columns}`}>
         {block.reviews.map((review) => (
           <li key={review.id}>
             <figure className="flex h-full flex-col rounded-3xl border border-line bg-card p-5">
@@ -39,7 +39,7 @@ export function HomeReviews({ block }: { block: HomeReviewBlock }) {
             </figure>
           </li>
         ))}
-      </ul>
+      </ul> : null}
     </section>
   );
 }

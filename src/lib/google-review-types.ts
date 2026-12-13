@@ -60,10 +60,16 @@ export type PulledReview = {
 
 const defaultHeadline = "What travelers say";
 
+/** Lasting Adventures on Google. Phone and website match the .com listing. */
+export const LASTING_ADVENTURES_PLACE_ID = "ChIJg1__G9_UkIARMtluFkVhuog";
+
+export const LASTING_ADVENTURES_LISTING_URL =
+  "https://www.google.com/maps/search/?api=1&query=Lasting%20Adventures&query_place_id=ChIJg1__G9_UkIARMtluFkVhuog";
+
 export function emptyGoogleReviewSettings(): GoogleReviewSettings {
   return {
-    placeId: "",
-    listingUrl: "",
+    placeId: LASTING_ADVENTURES_PLACE_ID,
+    listingUrl: LASTING_ADVENTURES_LISTING_URL,
     headline: defaultHeadline,
     intro: "",
     rating: null,
@@ -87,8 +93,8 @@ export function normalizeGoogleReviews(value: unknown): GoogleReviewRecord {
   }) : [];
   return {
     settings: {
-      placeId: placeId(settings.placeId),
-      listingUrl: publicHttps(settings.listingUrl),
+      placeId: placeId(settings.placeId) || empty.settings.placeId,
+      listingUrl: publicHttps(settings.listingUrl) || empty.settings.listingUrl,
       headline: plain(settings.headline, 120) || empty.settings.headline,
       intro: plain(settings.intro, 400),
       rating: overallRating(settings.rating),
@@ -110,7 +116,7 @@ export function homepageReviews(record: GoogleReviewRecord): HomeReviewBlock | n
     url: item.url,
     photo: item.photo,
   }));
-  if (reviews.length === 0) return null;
+  if (reviews.length === 0 && record.settings.rating == null && record.settings.count == null) return null;
   return {
     headline: record.settings.headline,
     intro: record.settings.intro,

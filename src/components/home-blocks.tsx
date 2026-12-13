@@ -1,12 +1,14 @@
 import { HeroRotator } from "@/components/hero-rotator";
 import { HeroSearch } from "@/components/hero-search";
 import { HomeReviews } from "@/components/home-reviews";
+import { TripadvisorReviews } from "@/components/tripadvisor-reviews";
 import { OpenGuide } from "@/components/open-guide";
 import { Photo } from "@/components/photo";
 import { TripCardList } from "@/components/trip-card-list";
 import { destinations } from "@/content/site";
 import type { HomeSection } from "@/lib/home-sections";
 import type { HomeReviewBlock } from "@/lib/google-review-types";
+import type { TripadvisorHomeBlock } from "@/lib/tripadvisor-review-types";
 import type { Trip } from "@/lib/types";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -31,11 +33,13 @@ export function HomeBlocks({
   trips,
   org,
   reviews,
+  tripadvisor,
 }: {
   sections: HomeSection[];
   trips: Trip[];
   org: { heroImage: string; xolaSeller: string };
   reviews: HomeReviewBlock | null;
+  tripadvisor: TripadvisorHomeBlock | null;
 }) {
   const byId = new Map(trips.map((trip) => [trip.id, trip]));
   const visible = sections.filter((section) => !section.hidden);
@@ -148,7 +152,15 @@ export function HomeBlocks({
             </section>
           );
         }
-        if (section.type === "reviews") return reviews ? <HomeReviews key={section.id} block={reviews} /> : null;
+        if (section.type === "reviews") {
+          if (!reviews && !tripadvisor) return null;
+          return (
+            <div key={section.id}>
+              {reviews ? <HomeReviews block={reviews} /> : null}
+              {tripadvisor ? <TripadvisorReviews block={tripadvisor} /> : null}
+            </div>
+          );
+        }
         if (section.type === "story") {
           const closing = index === visible.length - 1;
           return (

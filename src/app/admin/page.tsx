@@ -36,7 +36,7 @@ export default async function AdminHome() {
           <Tile href="/admin/pages/" title="Pages" text={`${pages.length} pages${hidden > 0 ? `, ${hidden} hidden` : ""}.`} />
           <Tile href="/admin/trips/" title="Trips" text={`${published} published${drafts > 0 ? `, ${drafts} drafts` : ""}.`} />
           <Tile href="/admin/blog/" title="Blog" text={posts.length === 0 ? "No posts yet." : `${postLive} published${postDrafts > 0 ? `, ${postDrafts} drafts` : ""}${postHidden > 0 ? `, ${postHidden} hidden` : ""}.`} />
-          <Tile href="/admin/reviews/" title="Reviews" text="Quotes on the homepage." />
+          <Tile href="/admin/reviews/" title="Reviews" text="Google and Tripadvisor quotes on the homepage." />
           <Tile href="/admin/media/" title="Pictures" text={`${pictures} pictures${folders > 0 ? ` in ${folders} folders` : ""}.`} />
         </div>
       </section>
