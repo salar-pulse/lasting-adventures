@@ -40,12 +40,10 @@ export async function saveReviewSettingsAction(_state: FormState, formData: Form
   redirect("/admin/reviews/?saved=1");
 }
 
-export async function pullGoogleReviewsAction(_state: FormState, formData: FormData): Promise<FormState> {
+export async function pullGoogleReviewsAction(_state: FormState, _formData: FormData): Promise<FormState> {
   if (!(await hasAdminSession())) return { error: "Sign in again." };
-  const parsed = settingsFromForm(formData);
-  if ("error" in parsed) return parsed;
   const current = readGoogleReviews();
-  const result = await pullGoogleReviews({ settings: parsed.settings, items: current.items });
+  const result = await pullGoogleReviews(current);
   if ("error" in result) return result;
   fresh();
   redirect(`/admin/reviews/?pulled=${result.added}&refreshed=${result.updated}`);

@@ -50,7 +50,7 @@ export function ReviewManager({
         count={settings.count == null ? null : `${settings.count.toLocaleString("en-US")} Google reviews`}
         showing={Math.min(showingIds.length, 6)}
         sectionOn={settings.showOnHome}
-        ready={canPull ? "Pull brings in Google’s latest wording. New quotes stay hidden until you turn them on." : "Add GOOGLE_PLACES_API_KEY on the server to pull new reviews. You can still turn the ones here on or off."}
+        ready={<GoogleSync canPull={canPull} />}
       />
       <section className={disclosureClass}>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
@@ -58,7 +58,7 @@ export function ReviewManager({
           <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search reviews" aria-label="Search reviews" className={`${searchField} max-w-xs`} />
         </div>
         {items.length === 0 ? (
-          <p className="px-5 py-5 text-sm leading-relaxed text-muted">No reviews yet. Open Listing and homepage to pull them, or add one of your own.</p>
+          <p className="px-5 py-5 text-sm leading-relaxed text-muted">No reviews yet. Sync from Google, or add one of your own.</p>
         ) : visible.length === 0 ? (
           <p className="px-5 py-5 text-sm leading-relaxed text-muted">Nothing matches this view.</p>
         ) : (
@@ -146,7 +146,7 @@ export function ReviewManager({
       </section>
       <p className="text-sm text-muted">The homepage shows one review at a time, in this order. Only the first six that are showing rotate.</p>
       {editing ? <ReviewForm editing={editing} /> : null}
-      <SettingsForm settings={settings} canPull={canPull} />
+      <SettingsForm settings={settings} />
       {editing ? null : (
         <details className={disclosureClass}>
           <summary className={summaryClass}>
@@ -160,10 +160,24 @@ export function ReviewManager({
   );
 }
 
-function SettingsForm({ settings, canPull }: { settings: GoogleReviewSettings; canPull: boolean }) {
-  const [state, saveAction, pending] = useActionState(saveReviewSettingsAction, {} as FormState);
+function GoogleSync({ canPull }: { canPull: boolean }) {
   const [pullState, pullAction, pulling] = useActionState(pullGoogleReviewsAction, {} as FormState);
-  const error = state.error || pullState.error;
+  if (!canPull) {
+    return <p className="max-w-xs text-sm leading-relaxed text-muted">Add GOOGLE_PLACES_API_KEY on the server to sync reviews. You can still turn the ones here on or off.</p>;
+  }
+  return (
+    <form action={pullAction} className="grid justify-items-end gap-2">
+      {pullState.error ? <ErrorNote>{pullState.error}</ErrorNote> : null}
+      <button type="submit" disabled={pulling} className={secondaryButton}>
+        {pulling ? "Syncing…" : "Sync from Google"}
+      </button>
+    </form>
+  );
+}
+
+function SettingsForm({ settings }: { settings: GoogleReviewSettings }) {
+  const [state, saveAction, pending] = useActionState(saveReviewSettingsAction, {} as FormState);
+  const error = state.error;
   const summary = [settings.headline, settings.showOnHome ? "Section on" : "Section off"].filter(Boolean).join(" · ");
   return (
     <form action={saveAction} className={disclosureClass}>
@@ -208,21 +222,9 @@ function SettingsForm({ settings, canPull }: { settings: GoogleReviewSettings; c
             Link to the Google listing
             <input name="listingUrl" type="url" defaultValue={settings.listingUrl} placeholder="https://maps.app.goo.gl/…" className={fieldClass} />
           </label>
-          <div className="flex flex-wrap gap-2">
-            <button type="submit" disabled={pending || pulling} className={primaryButton}>
-              {pending ? "Saving…" : "Save settings"}
-            </button>
-            {canPull ? (
-              <button type="submit" formAction={pullAction} disabled={pending || pulling} className={secondaryButton}>
-                {pulling ? "Bringing in reviews…" : "Bring in the latest from Google"}
-              </button>
-            ) : null}
-          </div>
-          <p className={hintClass}>
-            {canPull
-              ? "Pull uses the Place ID above and keeps Google’s wording. The score and count update even when Google sends no new quotes."
-              : "The Place ID is already Lasting Adventures. A server key is still required before pull can run."}
-          </p>
+          <button type="submit" disabled={pending} className={primaryButton}>
+            {pending ? "Saving…" : "Save settings"}
+          </button>
         </div>
       </details>
     </form>

@@ -56,7 +56,7 @@ export function ReviewStatus({
   count: string | null;
   showing: number;
   sectionOn: boolean;
-  ready: string;
+  ready: ReactNode;
 }) {
   const summary = [score, count].filter(Boolean).join(" · ");
   return (
@@ -68,7 +68,7 @@ export function ReviewStatus({
           {sectionOn ? "" : " · the homepage section is off"}
         </p>
       </div>
-      <p className="max-w-xs text-sm leading-relaxed text-muted">{ready}</p>
+      <div className="max-w-xs text-sm leading-relaxed text-muted">{ready}</div>
     </div>
   );
 }
