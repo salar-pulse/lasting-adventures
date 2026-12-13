@@ -151,6 +151,7 @@ function ModuleFields({
       <>
         <Field label="Heading">
           <input value={module.title} onChange={(event) => update({ ...module, title: event.target.value })} className={fieldClass} />
+          <span className={hintClass}>Include the year, such as 2027 departures, so these dates can match Xola.</span>
         </Field>
         {module.months.map((month, index) => (
           <fieldset key={`${month.label}-${index}`} className="grid gap-2 rounded-2xl border border-line p-3">
@@ -199,7 +200,7 @@ function ModuleFields({
               ))}
             </div>
             <span className={hintClass}>
-              The note is the line under that date. It starts as Fully permitted or Permit pending. Change it, or clear it to remove the line. Add “Sorry, Sold Out” on the date when the week is full.
+              The note stays on this date. It is not sent to Xola. It starts as Fully permitted or Permit pending. Change it, or clear it to remove the line. Open seats and sold out follow Xola when this trip is connected.
             </span>
             <button
               type="button"

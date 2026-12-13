@@ -10,7 +10,7 @@ import { STUDIO_SITE_COOKIE, type SiteKind } from "@/lib/site-host";
 import { cookies } from "next/headers";
 import { getBlogPost } from "@/lib/blog";
 import type { BlogPost } from "@/lib/blog-format";
-import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getPage, normalizePath, publicPaths } from "@/lib/cms";
+import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getOrg, getPage, getTripLayout, normalizePath, publicPaths } from "@/lib/cms";
 import { audiences, createPage, deleteCreatedPage, difficulties, hidePath, readStore, restorePath, saveContent, saveKnowledge, saveOffice, savePlacement, saveStoryPage, saveTheme, setIndexed, upsertTrip, type ContentPatch, type OfficePatch, type Placement } from "@/lib/content-store";
 import { readSearchFields } from "@/lib/search-meta";
 import type { KnowledgeSource } from "@/lib/guide-types";
@@ -27,6 +27,7 @@ import { bodyFonts, bodySizes, colorTokens, defaultTheme, headingFonts, headingS
 import { addressLocked, studioPage, visualBody } from "@/lib/studio-pages";
 import { blogPostSlug, studioEditHref } from "@/lib/studio-nav";
 import type { Area, Audience, BookingMode, DestinationId, Difficulty, Trip, TripStatus, TripType, XolaOption } from "@/lib/types";
+import { alignDepartures, createXolaExperience, xolaKey } from "@/lib/xola";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -252,8 +253,13 @@ export async function saveTripAction(_state: FormState, formData: FormData): Pro
   else delete trip.ageMax;
   if (areaText) trip.area = areaText as Area;
   else delete trip.area;
-  if (xolaId) trip.xolaId = xolaId;
-  else delete trip.xolaId;
+  if (xolaId) {
+    trip.xolaId = xolaId;
+    if (existing?.xolaScheduleId && existing.xolaId === xolaId) trip.xolaScheduleId = existing.xolaScheduleId;
+  } else {
+    delete trip.xolaId;
+    delete trip.xolaScheduleId;
+  }
   if (fit) trip.fit = fit;
   else delete trip.fit;
   if (search.search.shareImageAlt) trip.imageAlt = search.search.shareImageAlt;
@@ -320,10 +326,92 @@ export async function saveTripAction(_state: FormState, formData: FormData): Pro
     layout = sanitizeLayout(parsed.layout);
   }
 
+  let xolaFlag = "";
+  let xolaDetail = "";
+  let xolaAdded = 0;
+  if (trip.xolaId && layout && xolaKey()) {
+    const aligned = await alignDepartures({
+      experienceId: trip.xolaId,
+      sellerId: getOrg().xolaSeller,
+      previous: existing ? getTripLayout(existing.id) : null,
+      submitted: layout,
+      durationDays: trip.durationDays,
+      scheduleId: trip.xolaScheduleId,
+    });
+    if (aligned.scheduleId) trip.xolaScheduleId = aligned.scheduleId;
+    if (aligned.ok) {
+      layout = aligned.layout;
+      xolaAdded = aligned.added;
+      if (aligned.added > 0 && aligned.pushed) xolaFlag = "both";
+      else if (aligned.added > 0) xolaFlag = "added";
+      else if (aligned.pushed) xolaFlag = "sent";
+    } else {
+      xolaFlag = "error";
+      xolaDetail = aligned.error;
+    }
+  }
+
   upsertTrip(trip, homepage, articleHtml === undefined ? null : { path, html: articleHtml }, layout);
   setIndexed(path, search.search.indexed, existing?.path);
   revalidatePath("/", "layout");
-  redirect(`/admin/trips/${trip.id}/?saved=1`);
+  const params = new URLSearchParams({ saved: "1" });
+  if (xolaFlag) params.set("xola", xolaFlag);
+  if (xolaAdded) params.set("added", String(xolaAdded));
+  if (xolaDetail) params.set("detail", xolaDetail);
+  redirect(`/admin/trips/${trip.id}/?${params.toString()}`);
+}
+
+export async function createXolaListingAction(formData: FormData) {
+  if (!(await hasAdminSession())) redirect("/admin/login/");
+  const id = text(formData, "id");
+  const current = getAllTrips().find((item) => item.id === id);
+  if (!current) redirect("/admin/trips/");
+  if (current.xolaId) redirect(`/admin/trips/${current.id}/?saved=1`);
+
+  const created = await createXolaExperience({
+    sellerId: getOrg().xolaSeller,
+    name: current.name,
+    summary: current.summary,
+    description: current.seoDescription || current.summary,
+    price: current.priceFrom ?? 0,
+    durationDays: current.durationDays,
+  });
+  if (!created.ok) redirect(tripXolaHref(current.id, "error", { detail: created.error }));
+
+  const trip: Trip = { ...current, xolaId: created.id };
+  delete trip.xolaScheduleId;
+  const layout = getTripLayout(trip.id);
+  let flag = "created";
+  let detail = "";
+  let added = 0;
+  let layoutToSave = layout;
+  if (layout) {
+    const aligned = await alignDepartures({
+      experienceId: created.id,
+      sellerId: getOrg().xolaSeller,
+      previous: layout,
+      submitted: layout,
+      durationDays: trip.durationDays,
+    });
+    if (aligned.scheduleId) trip.xolaScheduleId = aligned.scheduleId;
+    if (aligned.ok) {
+      layoutToSave = aligned.layout;
+      added = aligned.added;
+    } else {
+      flag = "created-error";
+      detail = aligned.error;
+    }
+  }
+  upsertTrip(trip, undefined, null, layoutToSave ?? undefined);
+  revalidatePath("/", "layout");
+  redirect(tripXolaHref(trip.id, flag, { added, detail }));
+}
+
+function tripXolaHref(id: string, xola: string, extra?: { added?: number; detail?: string }) {
+  const params = new URLSearchParams({ saved: "1", xola });
+  if (extra?.added) params.set("added", String(extra.added));
+  if (extra?.detail) params.set("detail", extra.detail);
+  return `/admin/trips/${id}/?${params.toString()}`;
 }
 
 function sanitizeLayout(layout: TripLayout): TripLayout {

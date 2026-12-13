@@ -65,11 +65,13 @@ export function TripForm({
   media,
   layout,
   indexed = true,
+  canSyncXola = false,
 }: {
   trip?: Trip;
   media: { name: string; url: string }[];
   layout: TripLayout;
   indexed?: boolean;
+  canSyncXola?: boolean;
 }) {
   const [state, action, pending] = useActionState(saveTripAction, {} as FormState);
   const creating = !trip;
@@ -194,7 +196,16 @@ export function TripForm({
           <TripField label="Image alt text" name="shareImageAlt" defaultValue={trip?.imageAlt ?? ""} hint="A short description of that picture, for search and for people who cannot see it." />
         </MetaBox>
         <MetaBox title="Booking">
-          <TripField label="Xola experience id" name="xolaId" defaultValue={trip?.xolaId} hint="Leave the current id in place unless the Xola listing was replaced. Blank means the page asks for a call instead of opening checkout." />
+          <TripField
+            label="Xola experience id"
+            name="xolaId"
+            defaultValue={trip?.xolaId}
+            hint={
+              canSyncXola
+                ? "Saving adds these departures to that Xola listing and brings back any new dates for this season. Notes stay on each date. Blank means the page asks for a call instead of opening checkout."
+                : "The public page reads open seats from this listing. Add the API key on the server to send departures and bring new dates back. Notes stay on each date. Blank means the page asks for a call instead of opening checkout."
+            }
+          />
           {trip?.xolaOptions?.length ? (
             <p className="text-sm text-muted">This trip also sells {trip.xolaOptions.map((option) => option.label).join(", ")}. Those extra listings stay attached when you save.</p>
           ) : null}

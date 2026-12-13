@@ -2,6 +2,7 @@ import { Icon, type IconName } from "@/components/icon";
 import { XolaBook } from "@/components/xola-book";
 import { datesYear, permitStatus } from "@/lib/departure-note";
 import type { TripDate } from "@/lib/trip-layout";
+import { departureIso } from "@/lib/xola-departures";
 import type { ReactNode } from "react";
 
 export { SectionNav } from "@/components/section-nav";
@@ -87,6 +88,7 @@ export function DateList({
   experienceId,
   seller,
   permittedThrough,
+  seats,
 }: {
   id?: string;
   title: string;
@@ -95,6 +97,7 @@ export function DateList({
   experienceId?: string;
   seller?: string;
   permittedThrough?: string | null;
+  seats?: Readonly<Record<string, number>>;
 }) {
   const year = datesYear(title);
   return (
@@ -110,7 +113,10 @@ export function DateList({
               </p>
             </div>
             <ul>
-              {month.dates.map((date, dateIndex) => (
+              {month.dates.map((date, dateIndex) => {
+                const iso = departureIso(date.when, year);
+                const open = iso && seats && Object.prototype.hasOwnProperty.call(seats, iso) ? seats[iso] : undefined;
+                return (
                 <DateRow
                   key={`${date.when}-${dateIndex}`}
                   raw={date.when}
@@ -121,8 +127,10 @@ export function DateList({
                   year={year}
                   monthLabel={month.label}
                   permittedThrough={permittedThrough}
+                  seats={open}
                 />
-              ))}
+                );
+              })}
             </ul>
           </div>
         ))}
@@ -154,6 +162,7 @@ function DateRow({
   year,
   monthLabel,
   permittedThrough,
+  seats,
 }: {
   raw: string;
   note: string | null;
@@ -163,11 +172,12 @@ function DateRow({
   year: number | null;
   monthLabel: string;
   permittedThrough?: string | null;
+  seats?: number;
 }) {
   const parsed = parseDeparture(raw);
-  const soldOut = parsed?.soldOut ?? /sold out/i.test(raw);
+  const soldOut = typeof seats === "number" ? seats <= 0 : (parsed?.soldOut ?? /sold out/i.test(raw));
   const label = parsed ? departureLabel(parsed) : raw.replace(/sorry,?\s*sold out/i, "").trim();
-  const notes = rowNotes(raw, note, monthLabel, year, permittedThrough);
+  const notes = rowNotes(raw, note, monthLabel, year, permittedThrough, seats);
   const arrival = parsed && year ? isoDate(year, parsed.startMonth, parsed.startDay) : undefined;
   const bookClass = "shrink-0 rounded-full bg-gold px-4 py-1.5 text-sm font-semibold text-ink hover:bg-[#efb43a]";
   return (
@@ -223,6 +233,7 @@ function rowNotes(
   monthLabel: string,
   year: number | null,
   permittedThrough: string | null | undefined,
+  seats?: number,
 ) {
   const notes: string[] = [];
   if (note !== null) {
@@ -236,8 +247,9 @@ function rowNotes(
   else if (/\bmountain\b/i.test(monthLabel)) notes.push("Mountain");
   const extra = extraNote(raw);
   if (extra) notes.push(extra);
-  const spaces = remainingSpaces(raw);
-  if (spaces != null && spaces > 0) notes.push(`${spaces} ${spaces === 1 ? "space" : "spaces"} left`);
+  const spaces = typeof seats === "number" ? (seats > 0 ? seats : null) : remainingSpaces(raw);
+  const alreadyCounted = notes.some((item) => /\d+\s+(?:spaces?|spots?)\s+(?:left|remain)/i.test(item));
+  if (!alreadyCounted && spaces != null && spaces > 0) notes.push(`${spaces} ${spaces === 1 ? "space" : "spaces"} left`);
   return notes;
 }
 

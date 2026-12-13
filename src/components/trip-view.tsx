@@ -23,6 +23,7 @@ import {
 } from "@/lib/format";
 import { formatTripBody } from "@/lib/format-body";
 import { layoutFromFormatted } from "@/lib/trip-layout";
+import { loadDepartureSeats } from "@/lib/xola";
 import { getLongformHtml } from "@/lib/longform";
 import { breadcrumbJsonLd, faqJsonLd, tripJsonLd } from "@/lib/seo";
 import type { Trip } from "@/lib/types";
@@ -42,7 +43,7 @@ function tripFaqs(phone: string) {
 ];
 }
 
-export function TripView({ trip }: { trip: Trip }) {
+export async function TripView({ trip }: { trip: Trip }) {
   const org = getOrg();
   const faqs = tripFaqs(org.phoneDisplay);
   const crumbs = breadcrumbsForTrip(trip);
@@ -62,6 +63,7 @@ export function TripView({ trip }: { trip: Trip }) {
   ];
   const label = bookLabel(trip, "page");
   const experienceId = trip.xolaId ?? trip.xolaOptions?.[0]?.id;
+  const seats = layout && experienceId ? await loadDepartureSeats(experienceId, layout) : undefined;
 
   return (
     <article className="pb-28 lg:pb-0">
@@ -103,7 +105,7 @@ export function TripView({ trip }: { trip: Trip }) {
         <div className="contents lg:block">
           <div className="order-2 min-w-0 lg:order-none">
           {layout ? (
-            <TripStory layout={layout} tripName={trip.name} experienceId={experienceId} seller={org.xolaSeller} />
+            <TripStory layout={layout} tripName={trip.name} experienceId={experienceId} seller={org.xolaSeller} seats={seats} />
           ) : (
             <>
               <h2 className="mt-10 font-serif text-2xl tracking-tight text-ink">The trip</h2>

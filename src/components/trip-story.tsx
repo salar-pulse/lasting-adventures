@@ -11,11 +11,13 @@ export function TripStory({
   tripName,
   experienceId,
   seller,
+  seats,
 }: {
   layout: TripLayout;
   tripName: string;
   experienceId?: string;
   seller: string;
+  seats?: Readonly<Record<string, number>>;
 }) {
   const visible = layout.modules.filter((module) => !module.hidden);
   const permit = visible.find((module) => module.type === "permits");
@@ -37,6 +39,7 @@ export function TripStory({
                 seller={seller}
                 permittedThrough={through}
                 bookHref={experienceId ? undefined : "#book"}
+                seats={seats}
               />
             </div>
           );

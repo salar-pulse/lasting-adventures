@@ -66,6 +66,8 @@ export type Trip = {
   booking: BookingMode;
   /** Xola experience opened by See dates & book. Omitted when the trip is still booked with the office. */
   xolaId?: string;
+  /** The Xola schedule this site updates. Other schedules on that listing are left alone. */
+  xolaScheduleId?: string;
   /** A trip page that sells more than one Xola listing, such as room type or trip length. */
   xolaOptions?: XolaOption[];
   audience: Audience[];
