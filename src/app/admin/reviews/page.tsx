@@ -1,4 +1,5 @@
 import { ReviewManager } from "@/components/admin/review-manager";
+import { ReviewsDesk } from "@/components/admin/reviews-desk";
 import { TripadvisorManager } from "@/components/admin/tripadvisor-manager";
 import { AdminHeading, Notice, ledeClass } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/admin-auth";
@@ -23,11 +24,14 @@ export default async function ReviewsPage({
     <div>
       <AdminHeading title="Reviews" />
       <p className={ledeClass}>
-        Choose the reviews that appear on lastingadventures.com. Google and Tripadvisor stay separate. Tripadvisor quotes keep the date, the traveler’s member name, and a link back to Tripadvisor.
+        Turn a review on to include it in the homepage rotation. Google and Tripadvisor stay separate. Open a review for its full text, order, and link.
       </p>
       {notice ? <Notice>{notice}</Notice> : null}
-      <ReviewManager settings={record.settings} items={record.items} canPull={googlePlacesConfigured()} editing={editing} />
-      <TripadvisorManager settings={tripadvisor.settings} items={tripadvisor.items} canPull={tripadvisorConfigured()} />
+      <ReviewsDesk
+        initial={query.ta != null || query.updated != null ? "tripadvisor" : "google"}
+        google={<ReviewManager settings={record.settings} items={record.items} canPull={googlePlacesConfigured()} editing={editing} />}
+        tripadvisor={<TripadvisorManager settings={tripadvisor.settings} items={tripadvisor.items} canPull={tripadvisorConfigured()} />}
+      />
     </div>
   );
 }
