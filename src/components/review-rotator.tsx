@@ -1,81 +1,107 @@
 "use client";
 
-import { SectionMark } from "@/components/controls";
-import { Icon } from "@/components/icon";
-import type { TripReview } from "@/lib/format-body";
-import { useState } from "react";
+import { Children, useEffect, useState, type ReactNode } from "react";
 
-export function ReviewRotator({ reviews }: { reviews: TripReview[] }) {
+const intervalMs = 7000;
+
+export function ReviewRotator({ label, children }: { label: string; children: ReactNode }) {
+  const slides = Children.toArray(children);
+  const count = slides.length;
   const [index, setIndex] = useState(0);
-  if (reviews.length === 0) return null;
+  const [paused, setPaused] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
-  const review = reviews[index];
-  const move = (step: number) => setIndex((current) => (current + step + reviews.length) % reviews.length);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduceMotion(media.matches);
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    if (count < 2 || paused || reduceMotion) return;
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % count);
+    }, intervalMs);
+    return () => window.clearInterval(timer);
+  }, [count, paused, reduceMotion, index]);
+
+  if (count === 0) return null;
+  if (count === 1) return slides[0];
+
+  function show(next: number) {
+    setIndex((next + count) % count);
+  }
+
+  function hold() {
+    setPaused(true);
+  }
+
+  function release(event: { currentTarget: Node; relatedTarget: EventTarget | null }) {
+    if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+    setPaused(false);
+  }
 
   return (
-    <section
-      id="reviews"
-      className="mt-12 scroll-mt-44"
+    <div
+      className="mt-8"
+      role="region"
       aria-roledescription="carousel"
-      aria-label="What our clients say"
-      onKeyDown={(event) => {
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        event.preventDefault();
-        move(event.key === "ArrowLeft" ? -1 : 1);
-      }}
+      aria-label={label}
+      onMouseEnter={hold}
+      onMouseLeave={release}
+      onFocus={hold}
+      onBlur={release}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-3 font-serif text-2xl tracking-tight text-ink">
-          <SectionMark name="quote" />
-          What our clients say
-        </h2>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-forest"
-            aria-label="Previous review"
-            onClick={() => move(-1)}
-          >
-            <Icon name="chevron-left" className="h-4 w-4" />
-          </button>
-          <p className="min-w-14 text-center text-sm text-muted">
-            {index + 1} / {reviews.length}
-          </p>
-          <button
-            type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-forest"
-            aria-label="Next review"
-            onClick={() => move(1)}
-          >
-            <Icon name="chevron-right" className="h-4 w-4" />
-          </button>
+      <div className="overflow-hidden">
+        <div
+          className={`flex ${reduceMotion ? "" : "transition-transform duration-500 ease-out"}`}
+          style={{ transform: `translateX(-${index * 100}%)` }}
+        >
+          {slides.map((slide, slideIndex) => (
+            <div
+              key={slideIndex}
+              className="w-full shrink-0"
+              aria-hidden={slideIndex !== index}
+              inert={slideIndex === index ? undefined : true}
+            >
+              {slide}
+            </div>
+          ))}
         </div>
       </div>
-
-      <blockquote className="mt-4 rounded-3xl border border-line border-l-[3px] border-l-gold bg-card px-5 py-5" aria-live="polite">
-        {review.title ? (
-          <p className="font-serif text-xl leading-snug text-forest" dangerouslySetInnerHTML={{ __html: review.title }} />
-        ) : null}
-        <div
-          className={`leading-relaxed [&_p+p]:mt-3 ${review.title ? "mt-3" : ""}`}
-          dangerouslySetInnerHTML={{ __html: review.quote }}
-        />
-        {review.who ? <p className="mt-4 text-sm text-muted">{review.who}</p> : null}
-      </blockquote>
-
-      <div className="mt-4 flex flex-wrap gap-1.5" role="tablist" aria-label="Choose a review">
-        {reviews.map((item, itemIndex) => (
-          <button
-            key={`${item.who}-${itemIndex}`}
-            type="button"
-            role="tab"
-            aria-selected={itemIndex === index}
-            aria-label={`Review ${itemIndex + 1} of ${reviews.length}${item.who ? `, ${item.who}` : ""}`}
-            className={`h-2.5 rounded-full ${itemIndex === index ? "w-6 bg-forest" : "w-2.5 bg-line"}`}
-            onClick={() => setIndex(itemIndex)}
-          />
-        ))}
+      <div className="mt-5 flex items-center justify-center gap-4">
+        <button type="button" className={controlClass} aria-label="Previous review" onClick={() => show(index - 1)}>
+          <Arrow direction="previous" />
+        </button>
+        <div className="flex items-center gap-2" role="group" aria-label="Choose a review">
+          {slides.map((_, slideIndex) => (
+            <button
+              key={slideIndex}
+              type="button"
+              className={`h-2.5 w-2.5 rounded-full ${slideIndex === index ? "bg-forest" : "bg-line hover:bg-moss"}`}
+              aria-label={`Show review ${slideIndex + 1} of ${count}`}
+              aria-current={slideIndex === index ? "true" : undefined}
+              onClick={() => show(slideIndex)}
+            />
+          ))}
+        </div>
+        <button type="button" className={controlClass} aria-label="Next review" onClick={() => show(index + 1)}>
+          <Arrow direction="next" />
+        </button>
       </div>
-    </section>
+    </div>
+  );
+}
+
+const controlClass = "flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-forest hover:border-moss";
+
+function Arrow({ direction }: { direction: "previous" | "next" }) {
+  const path = direction === "previous" ? "M15 6 9 12l6 6" : "M9 6l6 6-6 6";
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+      <path d={path} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }

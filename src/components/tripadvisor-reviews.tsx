@@ -1,3 +1,4 @@
+import { ReviewRotator } from "@/components/review-rotator";
 import { TRIPADVISOR_LOGO, type TripadvisorHomeBlock, type TripadvisorHomeReview } from "@/lib/tripadvisor-review-types";
 
 export function TripadvisorReviews({ block, embedded = false }: { block: TripadvisorHomeBlock; embedded?: boolean }) {
@@ -19,13 +20,23 @@ export function TripadvisorReviews({ block, embedded = false }: { block: Tripadv
         </h2>
         {block.intro ? <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{block.intro}</p> : null}
       </div>
-      <ul className={`mt-6 grid gap-4 ${embedded || block.reviews.length === 1 ? "max-w-3xl" : "lg:grid-cols-3"}`}>
-        {block.reviews.map((review) => (
-          <li key={review.id}>
-            <ReviewCard review={review} />
-          </li>
-        ))}
-      </ul>
+      {embedded ? (
+        <ul className="mt-6 grid max-w-3xl gap-4">
+          {block.reviews.map((review) => (
+            <li key={review.id}>
+              <ReviewCard review={review} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ReviewRotator label="Tripadvisor reviews">
+          {block.reviews.map((review) => (
+            <div key={review.id} className="mx-auto max-w-3xl">
+              <ReviewCard review={review} />
+            </div>
+          ))}
+        </ReviewRotator>
+      )}
       <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
         <a href={block.listingUrl} target="_blank" rel="noreferrer" className="text-forest underline-offset-2 hover:underline">
           More on Tripadvisor

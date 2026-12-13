@@ -1,10 +1,10 @@
 "use client";
 
 import type { HomeReviewBlock } from "@/lib/google-review-types";
+import { ReviewRotator } from "@/components/review-rotator";
 import { useState } from "react";
 
 export function HomeReviews({ block }: { block: HomeReviewBlock }) {
-  const columns = block.reviews.length === 1 ? "max-w-xl" : block.reviews.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3";
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 lg:px-6" aria-labelledby="google-reviews-heading">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -17,13 +17,13 @@ export function HomeReviews({ block }: { block: HomeReviewBlock }) {
         </div>
         <ReviewSummary rating={block.rating} count={block.count} listingUrl={block.listingUrl} />
       </div>
-      {block.reviews.length > 0 ? <ul className={`mt-6 grid gap-4 ${columns}`}>
-        {block.reviews.map((review) => (
-          <li key={review.id}>
-            <figure className="flex h-full flex-col rounded-3xl border border-line bg-card p-5">
+      {block.reviews.length > 0 ? (
+        <ReviewRotator label="Google reviews">
+          {block.reviews.map((review) => (
+            <figure key={review.id} className="mx-auto flex max-w-3xl flex-col rounded-3xl border border-line bg-card p-6 sm:p-8">
               <Stars rating={review.rating} />
-              <blockquote className="mt-3 text-sm leading-relaxed">“{review.quote}”</blockquote>
-              <figcaption className="mt-4 flex items-center gap-3">
+              <blockquote className="mt-3 text-base leading-relaxed">“{review.quote}”</blockquote>
+              <figcaption className="mt-5 flex items-center gap-3">
                 <Avatar src={review.photo} name={review.author} />
                 <span>
                   {review.url ? (
@@ -37,9 +37,9 @@ export function HomeReviews({ block }: { block: HomeReviewBlock }) {
                 </span>
               </figcaption>
             </figure>
-          </li>
-        ))}
-      </ul> : null}
+          ))}
+        </ReviewRotator>
+      ) : null}
     </section>
   );
 }
