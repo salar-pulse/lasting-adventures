@@ -55,15 +55,30 @@ function experienceMatches(trip: Trip, experience: Filters["experience"]) {
   return true;
 }
 
-export function filterTrips(trips: Trip[], filters: Filters = {}) {
-  const tokens = (filters.q ?? "")
-    .toLowerCase()
-    .split(/\s+/)
-    .map((token) => token.trim())
-    .filter(Boolean);
+function queryTokens(query: string) {
+  return [...new Set(query.toLowerCase().split(/[^a-z0-9]+/).filter((token) => token.length > 1))];
+}
 
-  const list = trips.filter((trip) => {
-    if (trip.status !== "published") return false;
+/** Prefer trips that contain every word. When none do, keep the trips that share the most words. */
+function matchQuery(trips: Trip[], query: string) {
+  const tokens = queryTokens(query);
+  if (!tokens.length) return trips;
+  const scored = trips.map((trip) => {
+    const text = haystack(trip);
+    const score = tokens.reduce((count, token) => count + (text.includes(token) ? 1 : 0), 0);
+    return { trip, score };
+  });
+  const full = scored.filter((item) => item.score === tokens.length);
+  const pool = full.length > 0 ? full : scored.filter((item) => item.score > 0);
+  if (!pool.length) return [];
+  const best = Math.max(...pool.map((item) => item.score));
+  return pool.filter((item) => item.score === best).map((item) => item.trip);
+}
+
+export function filterTrips(trips: Trip[], filters: Filters = {}) {
+  const published = trips.filter((trip) => trip.status === "published");
+  const matched = matchQuery(published, filters.q ?? "");
+  const list = matched.filter((trip) => {
     if (filters.destination && trip.destination !== filters.destination) return false;
     if (filters.type && trip.type !== filters.type) return false;
     if (filters.difficulty && trip.difficulty !== filters.difficulty) return false;
@@ -72,7 +87,6 @@ export function filterTrips(trips: Trip[], filters: Filters = {}) {
     if (!lengthMatches(trip, filters.length)) return false;
     if (!gradeMatches(trip, filters.grade)) return false;
     if (!experienceMatches(trip, filters.experience)) return false;
-    if (tokens.length && !tokens.every((token) => haystack(trip).includes(token))) return false;
     return true;
   });
 

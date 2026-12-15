@@ -139,46 +139,51 @@ export function TripFacts({
   columns?: 2 | 4;
   className?: string;
 }) {
-  const wide = facts.some((fact) => fact.value.length > 24);
+  const compact = facts.filter((fact) => !fact.wide);
+  const roomy = facts.filter((fact) => fact.wide);
   const cardColumns =
     columns === 2
       ? "grid-cols-2"
-      : wide || facts.length >= 6
+      : compact.length >= 6
         ? "grid-cols-2 sm:grid-cols-3"
-        : facts.length > 4
+        : compact.length > 4
           ? "grid-cols-2 sm:grid-cols-5"
           : "grid-cols-2 sm:grid-cols-4";
+  const factCard = (fact: (typeof facts)[number]) => (
+    <div
+      key={fact.label}
+      className={
+        cards
+          ? `grid min-w-0 grid-cols-[2.25rem_1fr] items-center gap-3 rounded-2xl border border-line px-3.5 py-3.5 ${columns === 2 ? "bg-paper" : "bg-card"}`
+          : `flex min-w-0 items-start gap-3 ${fact.wide ? "col-span-2" : ""}`
+      }
+    >
+      <FactIcon name={fact.icon} large={cards} />
+      <div className="min-w-0">
+        <dt className="text-xs font-medium text-muted">{fact.label}</dt>
+        <dd className={`mt-0.5 flex flex-col gap-1 text-ink ${cards ? "font-serif text-lg leading-snug tracking-tight" : "text-[15px] font-semibold leading-snug"}`}>
+          {fact.label === "Level" && levelRank != null ? (
+            <LevelDots rank={levelRank} large />
+          ) : (
+            <span>{fact.value}</span>
+          )}
+          {fact.label === "Level" && levelRank != null ? (
+            <span className="font-sans text-xs font-normal leading-snug tracking-normal text-muted">{fact.value}</span>
+          ) : null}
+          {fact.label === "Price" && priceNote ? (
+            <span className="font-sans text-xs font-normal leading-snug tracking-normal text-muted">{priceNote}</span>
+          ) : null}
+        </dd>
+      </div>
+    </div>
+  );
   return (
-    <dl className={`grid ${cards ? `gap-3 ${cardColumns}` : "grid-cols-2 gap-x-6 gap-y-5"} ${className}`}>
-      {facts.map((fact) => (
-        <div
-          key={fact.label}
-          className={
-            cards
-              ? `grid min-w-0 grid-cols-[2.25rem_1fr] items-center gap-3 rounded-2xl border border-line px-3.5 py-3.5 ${columns === 2 ? "bg-paper" : "bg-card"}`
-              : `flex min-w-0 items-start gap-3 ${fact.wide ? "col-span-2" : ""}`
-          }
-        >
-          <FactIcon name={fact.icon} large={cards} />
-          <div className="min-w-0">
-            <dt className="text-xs font-medium text-muted">{fact.label}</dt>
-            <dd className={`mt-0.5 flex flex-col gap-1 text-ink ${cards ? (fact.value.length > 24 ? "font-serif text-base leading-snug tracking-tight" : "font-serif text-lg leading-none tracking-tight") : "text-[15px] font-semibold leading-snug"}`}>
-              {fact.label === "Level" && levelRank != null ? (
-                <LevelDots rank={levelRank} large />
-              ) : (
-                <span>{fact.value}</span>
-              )}
-              {fact.label === "Level" && levelRank != null ? (
-                <span className="font-sans text-xs font-normal leading-snug tracking-normal text-muted">{fact.value}</span>
-              ) : null}
-              {fact.label === "Price" && priceNote ? (
-                <span className="font-sans text-xs font-normal leading-snug tracking-normal text-muted">{priceNote}</span>
-              ) : null}
-            </dd>
-          </div>
-        </div>
-      ))}
-    </dl>
+    <div className={`grid gap-3 ${className}`}>
+      <dl className={`grid ${cards ? `gap-3 ${cardColumns}` : "grid-cols-2 gap-x-6 gap-y-5"}`}>
+        {compact.map(factCard)}
+      </dl>
+      {roomy.length > 0 ? <dl className="grid gap-3">{roomy.map(factCard)}</dl> : null}
+    </div>
   );
 }
 

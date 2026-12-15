@@ -69,7 +69,7 @@ export function defaultHomeSections(settings: HomepageSettings, tripIds: string[
       hidden: true,
       type: "wizard",
       title: "Help me find my next adventure.",
-      text: "Where you want to go, what you want to do, how long you have, and who’s coming.",
+      text: "Where you want to go, the kind of trip, how long you have, and who’s coming.",
       primaryLabel: "Help me find my next adventure",
       primaryHref: "/trip-finder/",
       secondaryLabel: "Ask the guide",

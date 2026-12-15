@@ -505,6 +505,14 @@ details[open] > summary .chevron,
   font-weight: 650;
 }
 
+.longform.details-copy li {
+  margin-top: 0.9rem;
+}
+
+.longform.details-copy strong {
+  font-weight: 700;
+}
+
 .longform blockquote {
   margin-top: 1.35rem;
   border: 0;

@@ -10,7 +10,6 @@ export const permanentRedirects: { source: string; destination: string }[] = [
   { source: "/yosemite-national-park-guide-service/yosemite-family-adventures", destination: "/family-adventures" },
 
   // Legal / resource consolidations
-  { source: "/resources/terms-conditions", destination: "/about-lasting-adventures/terms-of-service" },
   { source: "/resources/links", destination: "/resources/permits" },
 
   // Crawl-noted blog aliases

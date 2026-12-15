@@ -1,3 +1,5 @@
+import { emphasizeLeads } from "@/lib/lead-in";
+
 type Block = { tag: string; html: string; text: string };
 
 const BLOCK = /<(h2|h3|h4|p|ul|ol|blockquote|div|table)\b[^>]*>[\s\S]*?<\/\1>/gi;
@@ -400,7 +402,7 @@ function shapeSections(sections: TripSection[]) {
       const html = section.html.replace(/<section class="policy">[\s\S]*?<\/section>/gi, "").trim();
       if (!html) continue;
       if (seenDays && /<ul\b/i.test(html)) {
-        shaped.push({ kind: "details", id: "trip-details", html });
+        shaped.push({ kind: "details", id: "trip-details", html: emphasizeLeads(html) });
         continue;
       }
       shaped.push({ kind: "html", html });

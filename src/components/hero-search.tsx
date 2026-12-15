@@ -34,25 +34,26 @@ export function HeroSearch({ trips }: { trips: Trip[] }) {
   const typeCount = (type: Filters["type"]) => filterTrips(trips, { ...filters, type }).length;
 
   return (
+    <div className="grid items-stretch gap-3 has-[#advanced-search:checked]:items-start lg:grid-cols-[minmax(0,4fr)_minmax(0,1fr)]">
     <form action="/trip-finder/" className="rounded-3xl border border-line bg-card p-4 shadow-xl sm:p-5">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <label className="block min-w-0 flex-1">
-          <span className="sr-only">Search trips</span>
-          <span className="search-field flex items-center gap-3 rounded-2xl bg-paper px-4 py-2">
-            <input
-              name="q"
-              placeholder="Try Half Dome, teens, Ozette, easy…"
-              className="min-w-0 flex-1 bg-transparent py-2 text-base"
-              autoComplete="off"
-              onChange={(event) => setFilters((current) => ({ ...current, q: event.target.value }))}
-            />
+      <label className="block">
+        <span className="sr-only">Search trips</span>
+        <span className="search-field flex items-center gap-3 rounded-2xl bg-paper py-1.5 pl-4 pr-1.5">
+          <input
+            name="q"
+            placeholder="Try Half Dome, teens, Ozette, easy…"
+            className="min-w-0 flex-1 bg-transparent py-2 text-base"
+            autoComplete="off"
+            onChange={(event) => setFilters((current) => ({ ...current, q: event.target.value }))}
+          />
+          <span className="flex shrink-0 items-center gap-3">
             <MatchCount count={count} />
+            <button type="submit" className="rounded-xl bg-forest px-4 py-2.5 text-sm font-semibold text-paper hover:bg-pine">
+              Search
+            </button>
           </span>
-        </label>
-        <button type="submit" className="rounded-2xl bg-forest px-5 py-3 text-sm font-semibold text-paper hover:bg-pine">
-          Search
-        </button>
-      </div>
+        </span>
+      </label>
       <div className="mt-4">
         <p className="text-xs uppercase tracking-[0.16em] text-moss">Quick Search</p>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -67,10 +68,7 @@ export function HeroSearch({ trips }: { trips: Trip[] }) {
           })}
         </div>
         <input id="advanced-search" type="checkbox" className="peer sr-only" />
-        <div className="advanced-search-row mt-4 flex flex-wrap items-center justify-center gap-2">
-          <Link href="/trip-finder/" className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink">
-            Help me find my next adventure
-          </Link>
+        <div className="advanced-search-row mt-4">
           <label htmlFor="advanced-search" className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-forest hover:border-moss">
             Advanced search
             <Icon name="chevron" className="chevron h-4 w-4 transition-transform" />
@@ -144,6 +142,19 @@ export function HeroSearch({ trips }: { trips: Trip[] }) {
         </div>
       </div>
     </form>
+    <Link
+      href="/trip-finder/"
+      className="flex flex-col rounded-3xl bg-gold p-4 text-ink shadow-xl hover:bg-[#efb43a] sm:p-5"
+    >
+      <span className="text-xs font-semibold uppercase tracking-[0.16em]">Walk-through</span>
+      <span className="mt-3 font-serif text-xl font-bold leading-tight tracking-tight">Help me find my next adventure</span>
+      <span className="mt-2 text-sm leading-snug">Four questions: where you want to go, the kind of trip, how long you have, and who’s coming.</span>
+      <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold">
+        Start the guide
+        <Icon name="chevron-right" className="h-4 w-4" />
+      </span>
+    </Link>
+    </div>
   );
 }
 

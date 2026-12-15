@@ -2,10 +2,11 @@
 
 import { ControlButton } from "@/components/admin/control-icons";
 import { fieldClass, hintClass, secondaryButton } from "@/components/admin/ui";
+import { openingLead, readLine, writeLine, type LineMark } from "@/lib/lead-in";
 import { useEffect, useState } from "react";
 
 type Mark = { phrase: string; href: string; bold: boolean };
-type ListItem = { text: string; href: string; phrase: string };
+type ListItem = { text: string; lead: string; plain: boolean; marks: LineMark[] };
 type Piece =
   | { id: string; type: "paragraph"; text: string; marks: Mark[] }
   | { id: string; type: "heading"; text: string; level: 2 | 3 | 4 }
@@ -32,13 +33,14 @@ function marksIn(element: Element): Mark[] {
   const marks: Mark[] = [];
   for (const node of element.querySelectorAll("a, strong, b")) {
     const parent = node.parentElement;
-    if (parent && parent !== element && (parent.closest("a, strong, b") || parent.tagName === "A" || parent.tagName === "STRONG" || parent.tagName === "B")) continue;
+    const markParent = parent && parent !== element ? parent.closest("a, strong, b") : null;
+    const linkInsideBold = node.tagName === "A" && (markParent?.tagName === "STRONG" || markParent?.tagName === "B");
+    if (markParent && !linkInsideBold) continue;
     const phrase = node.textContent?.replace(/\s+/g, " ").trim() ?? "";
     if (!phrase) continue;
-    const link = node.tagName === "A" ? node : node.querySelector("a");
-    const href = link?.getAttribute("href")?.trim() ?? "";
-    const bold = node.tagName !== "A" || Boolean(node.closest("strong, b") && node.parentElement !== element);
-    marks.push({ phrase, href, bold: node.tagName === "STRONG" || node.tagName === "B" || bold });
+    const href = node.tagName === "A" ? (node.getAttribute("href")?.trim() ?? "") : "";
+    const bold = node.tagName === "STRONG" || node.tagName === "B";
+    marks.push({ phrase, href, bold });
   }
   return marks;
 }
@@ -63,13 +65,8 @@ function htmlToPieces(html: string): Piece[] {
       return;
     }
     if (tag === "ul" || tag === "ol") {
-      const items = [...element.querySelectorAll(":scope > li")].map((item) => {
-        const text = item.textContent?.replace(/\s+/g, " ").trim() ?? "";
-        const link = item.querySelector("a");
-        const phrase = link?.textContent?.replace(/\s+/g, " ").trim() ?? "";
-        return { text, href: link?.getAttribute("href")?.trim() ?? "", phrase: phrase && phrase !== text ? phrase : "" };
-      });
-      pieces.push({ id: uid(), type: "list", ordered: tag === "ol", items: items.length ? items : [{ text: "", href: "", phrase: "" }] });
+      const items = [...element.querySelectorAll(":scope > li")].map((item) => readLine(item.innerHTML, item.getAttribute("class") ?? "", false));
+      pieces.push({ id: uid(), type: "list", ordered: tag === "ol", items: items.length ? items : [{ text: "", lead: "", plain: false, marks: [] }] });
       return;
     }
     if (tag === "img") {
@@ -125,19 +122,10 @@ function piecesToHtml(pieces: Piece[]) {
         return `<h${piece.level}>${escapeHtml(piece.text.trim())}</h${piece.level}>`;
       }
       if (piece.type === "list") {
-        const items = piece.items.filter((item) => item.text.trim());
+        const items = piece.items.filter((item) => item.text.trim() || item.lead.trim());
         if (items.length === 0) return "";
-        const body = items
-          .map((item) => {
-            const text = escapeHtml(item.text.trim());
-            const href = item.href.trim();
-            const phrase = item.phrase.trim();
-            if (href && phrase && text.includes(escapeHtml(phrase))) return `<li>${text.replace(escapeHtml(phrase), `<a href="${escapeHtml(href)}">${escapeHtml(phrase)}</a>`)}</li>`;
-            return `<li>${href ? `<a href="${escapeHtml(href)}">${text}</a>` : text}</li>`;
-          })
-          .join("");
         const tag = piece.ordered ? "ol" : "ul";
-        return `<${tag}>${body}</${tag}>`;
+        return `<${tag}>${items.map((item) => writeLine(item)).join("")}</${tag}>`;
       }
       if (piece.type === "image") {
         if (!piece.src.trim()) return "";
@@ -153,7 +141,7 @@ function piecesToHtml(pieces: Piece[]) {
 
 function blank(type: Piece["type"]): Piece {
   if (type === "heading") return { id: uid(), type, text: "", level: 3 };
-  if (type === "list") return { id: uid(), type, ordered: false, items: [{ text: "", href: "", phrase: "" }] };
+  if (type === "list") return { id: uid(), type, ordered: false, items: [{ text: "", lead: "", plain: false, marks: [] }] };
   if (type === "image") return { id: uid(), type, src: "", alt: "" };
   if (type === "video") return { id: uid(), type, url: "", title: "" };
   return { id: uid(), type: "paragraph", text: "", marks: [] };
@@ -169,11 +157,20 @@ export function ArticleField({ html, media }: { html: string; media: { name: str
   );
 }
 
-export function PieceEditor({ html, media, onChange }: { html: string; media: { name: string; url: string }[]; onChange: (html: string) => void }) {
+export function PieceEditor({ html, media, onChange, suggestLeads = false }: { html: string; media: { name: string; url: string }[]; onChange: (html: string) => void; suggestLeads?: boolean }) {
   const [pieces, setPieces] = useState<Piece[] | null>(null);
   useEffect(() => {
-    setPieces(htmlToPieces(html));
-  }, []);
+    const next = htmlToPieces(html);
+    setPieces(
+      suggestLeads
+        ? next.map((piece) =>
+            piece.type === "list"
+              ? { ...piece, items: piece.items.map((item) => (item.plain || item.lead.trim() ? item : { ...item, lead: openingLead(item.text) })) }
+              : piece,
+          )
+        : next,
+    );
+  }, [suggestLeads]);
 
   function commit(next: Piece[]) {
     setPieces(next);
@@ -209,7 +206,7 @@ export function PieceEditor({ html, media, onChange }: { html: string; media: { 
             <ControlButton label="Move down" name="down" disabled={index === pieces.length - 1} onClick={() => move(index, 1)} />
             <ControlButton label="Remove" name="remove" onClick={() => commit(pieces.filter((item) => item.id !== piece.id))} />
           </div>
-          <PieceFields piece={piece} media={media} onChange={(next) => update(piece.id, next)} />
+          <PieceFields piece={piece} media={media} suggestLeads={suggestLeads} onChange={(next) => update(piece.id, next)} />
         </article>
       ))}
       <div className="flex flex-wrap gap-2">
@@ -231,7 +228,7 @@ function label(piece: Piece) {
   return "Video";
 }
 
-function PieceFields({ piece, media, onChange }: { piece: Piece; media: { name: string; url: string }[]; onChange: (piece: Piece) => void }) {
+function PieceFields({ piece, media, suggestLeads = false, onChange }: { piece: Piece; media: { name: string; url: string }[]; suggestLeads?: boolean; onChange: (piece: Piece) => void }) {
   if (piece.type === "paragraph") {
     return (
       <>
@@ -281,37 +278,102 @@ function PieceFields({ piece, media, onChange }: { piece: Piece; media: { name: 
     );
   }
   if (piece.type === "list") {
+    const showLead = suggestLeads || piece.items.some((item) => item.lead.trim() || item.plain);
     return (
       <>
         <label className="flex items-center gap-2 text-sm text-forest">
           <input type="checkbox" checked={piece.ordered} onChange={(event) => onChange({ ...piece, ordered: event.target.checked })} />
           Number the items
         </label>
+        {showLead ? <span className={hintClass}>Bold opening is the first words of a line. They show in bold on the trip page. Clear a line’s opening to leave that line plain.</span> : null}
         {piece.items.map((item, index) => (
-          <div key={index} className="grid gap-2 sm:grid-cols-[1fr_1fr_1fr_auto]">
-            <input
-              value={item.text}
-              onChange={(event) => onChange({ ...piece, items: piece.items.map((entry, itemIndex) => (itemIndex === index ? { ...entry, text: event.target.value } : entry)) })}
-              placeholder="Item"
-              className={fieldClass}
-            />
-            <input
-              value={item.phrase}
-              onChange={(event) => onChange({ ...piece, items: piece.items.map((entry, itemIndex) => (itemIndex === index ? { ...entry, phrase: event.target.value } : entry)) })}
-              placeholder="Linked words, if only part of the item"
-              className={fieldClass}
-            />
-            <input
-              value={item.href}
-              onChange={(event) => onChange({ ...piece, items: piece.items.map((entry, itemIndex) => (itemIndex === index ? { ...entry, href: event.target.value } : entry)) })}
-              placeholder="Link address, optional"
-              className={fieldClass}
-            />
-            <ControlButton label="Remove" name="remove" onClick={() => onChange({ ...piece, items: piece.items.filter((_, itemIndex) => itemIndex !== index) })} />
+          <div key={index} className="grid gap-2 rounded-xl border border-line p-2">
+            {showLead ? (
+              <label className="grid gap-1 text-sm text-forest">
+                Bold opening
+                <input
+                  value={item.lead}
+                  onChange={(event) =>
+                    onChange({
+                      ...piece,
+                      items: piece.items.map((entry, itemIndex) =>
+                        itemIndex === index ? { ...entry, lead: event.target.value, plain: event.target.value.trim() === "" } : entry,
+                      ),
+                    })
+                  }
+                  placeholder="First words of the line"
+                  className={fieldClass}
+                />
+              </label>
+            ) : null}
+            <div className="flex items-start gap-2">
+              <textarea
+                value={item.text}
+                onChange={(event) => onChange({ ...piece, items: piece.items.map((entry, itemIndex) => (itemIndex === index ? { ...entry, text: event.target.value } : entry)) })}
+                placeholder="Line"
+                rows={2}
+                className={fieldClass}
+              />
+              <ControlButton label="Remove" name="remove" onClick={() => onChange({ ...piece, items: piece.items.filter((_, itemIndex) => itemIndex !== index) })} />
+            </div>
+            {item.marks.map((mark, markIndex) => (
+              <div key={markIndex} className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
+                <input
+                  value={mark.phrase}
+                  onChange={(event) =>
+                    onChange({
+                      ...piece,
+                      items: piece.items.map((entry, itemIndex) =>
+                        itemIndex === index ? { ...entry, marks: entry.marks.map((link, linkIndex) => (linkIndex === markIndex ? { ...link, phrase: event.target.value } : link)) } : entry,
+                      ),
+                    })
+                  }
+                  placeholder="Linked words"
+                  className={fieldClass}
+                />
+                <input
+                  value={mark.href}
+                  onChange={(event) =>
+                    onChange({
+                      ...piece,
+                      items: piece.items.map((entry, itemIndex) =>
+                        itemIndex === index ? { ...entry, marks: entry.marks.map((link, linkIndex) => (linkIndex === markIndex ? { ...link, href: event.target.value } : link)) } : entry,
+                      ),
+                    })
+                  }
+                  placeholder="Link address"
+                  className={fieldClass}
+                />
+                <ControlButton
+                  label="Remove link"
+                  name="remove"
+                  onClick={() =>
+                    onChange({
+                      ...piece,
+                      items: piece.items.map((entry, itemIndex) =>
+                        itemIndex === index ? { ...entry, marks: entry.marks.filter((_, linkIndex) => linkIndex !== markIndex) } : entry,
+                      ),
+                    })
+                  }
+                />
+              </div>
+            ))}
+            <button
+              type="button"
+              className="text-sm font-semibold text-pine"
+              onClick={() =>
+                onChange({
+                  ...piece,
+                  items: piece.items.map((entry, itemIndex) => (itemIndex === index ? { ...entry, marks: [...entry.marks, { phrase: "", href: "" }] } : entry)),
+                })
+              }
+            >
+              Add a link
+            </button>
           </div>
         ))}
-        <button type="button" className="text-sm font-semibold text-pine" onClick={() => onChange({ ...piece, items: [...piece.items, { text: "", href: "", phrase: "" }] })}>
-          Add an item
+        <button type="button" className="text-sm font-semibold text-pine" onClick={() => onChange({ ...piece, items: [...piece.items, { text: "", lead: "", plain: showLead, marks: [] }] })}>
+          Add a line
         </button>
       </>
     );

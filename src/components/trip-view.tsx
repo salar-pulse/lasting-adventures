@@ -58,7 +58,7 @@ export async function TripView({ trip }: { trip: Trip }) {
     { label: "Length", value: formatDuration(trip), icon: "calendar" },
     { label: "Distance", value: formatMiles(trip.miles), icon: "route" },
     { label: "Level", value: trip.difficulty ? difficultyLabel[trip.difficulty] : "Not rated", icon: "mountain" },
-    ...(layout?.meeting ? [{ label: "Meet", value: layout.meeting, icon: "pin" as const }] : []),
+    ...(layout?.meeting ? [{ label: "Meet", value: layout.meeting, icon: "pin" as const, wide: true }] : []),
     { label: "Price", value: priceLabel(trip), icon: "tag" },
   ];
   const label = bookLabel(trip, "page");

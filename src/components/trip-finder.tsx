@@ -146,6 +146,17 @@ export function TripFinder({
     if (step < flow.length - 1) setStep((current) => current + 1);
   }
 
+  function forgetAfter(target: number) {
+    const next = Math.max(0, Math.min(target, flow.length - 1));
+    const drop = flow.slice(next + 1).filter((item) => !preset.includes(item.key));
+    if (drop.length > 0) {
+      update(Object.assign({}, ...drop.map((item) => emptyAnswer(item.key))));
+      const dropped = new Set(drop.map((item) => item.key));
+      setPicked((current) => current.filter((key) => !dropped.has(key)));
+    }
+    setStep(next);
+  }
+
   function showTrips() {
     setRevealing(true);
   }
@@ -236,8 +247,8 @@ export function TripFinder({
           count={results.length}
           answered={picked}
           onChoose={choose}
-          onBack={() => setStep((current) => Math.max(0, current - 1))}
-          onJump={setStep}
+          onBack={() => forgetAfter(step - 1)}
+          onJump={(index) => (index < step ? forgetAfter(index) : setStep(index))}
           picked={picked.includes(flow[Math.min(step, flow.length - 1)]?.key ?? "")}
           onSee={showTrips}
           onClearExtras={() => update(clearExtras())}
@@ -1054,6 +1065,15 @@ function extraFilters(filters: Filters) {
 
 function clearExtras(): Partial<Filters> {
   return { q: "", difficulty: "", halfDome: false };
+}
+
+function emptyAnswer(key: StepKey): Partial<Filters> {
+  if (key === "where") return { destination: "" };
+  if (key === "type") return { type: "" };
+  if (key === "length") return { length: "" };
+  if (key === "grade") return { grade: "" };
+  if (key === "experience") return { experience: "" };
+  return { audience: "" };
 }
 
 function scopeSteps(filters: Filters) {

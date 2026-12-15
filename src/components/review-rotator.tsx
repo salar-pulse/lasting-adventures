@@ -52,7 +52,7 @@ export function ReviewRotator({ reviews }: { reviews: TripReview[] }) {
         </div>
       </div>
 
-      <blockquote className="mt-4 rounded-3xl border border-line border-l-[3px] border-l-gold bg-card px-5 py-5" aria-live="polite">
+      <blockquote className="mt-4 rounded-3xl border border-line bg-card px-5 py-5" aria-live="polite">
         {review.title ? (
           <p className="font-serif text-xl leading-snug text-forest" dangerouslySetInnerHTML={{ __html: review.title }} />
         ) : null}

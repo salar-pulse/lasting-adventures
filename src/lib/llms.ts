@@ -100,7 +100,8 @@ export function buildLlmsTxt() {
     "## Optional",
     "",
     `- [Expanded catalog](${absoluteUrl("/llms-full.txt")}): the same trips with fuller descriptions.`,
-    `- [Questions](${absoluteUrl("/resources/faq")}): booking and cancellation answers.`,
+    `- [Terms & Conditions](${absoluteUrl("/resources/terms-conditions")}): booking, payment, and cancellation policies.`,
+    `- [Questions](${absoluteUrl("/resources/faq")}): trip questions.`,
     "",
   ];
   return lines.join("\n");

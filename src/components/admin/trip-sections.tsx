@@ -142,7 +142,7 @@ function ModuleFields({
             <span className={hintClass}>Dates after this say Permit pending, until a departure has its own note.</span>
           </Field>
         ) : null}
-        <PieceEditor html={module.html} media={media} onChange={(html) => update({ ...module, html })} />
+        <PieceEditor html={module.html} media={media} suggestLeads={module.type === "details"} onChange={(html) => update({ ...module, html })} />
       </>
     );
   }

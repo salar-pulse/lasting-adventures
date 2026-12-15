@@ -3,6 +3,8 @@ import type { IconName } from "@/components/icon";
 import { Longform } from "@/components/longform";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { ReviewRotator } from "@/components/review-rotator";
+import { XolaBook } from "@/components/xola-book";
+import { emphasizeLeads } from "@/lib/lead-in";
 import type { TripLayout, TripModule } from "@/lib/trip-layout";
 import Link from "next/link";
 
@@ -27,7 +29,14 @@ export function TripStory({
     <div className="mt-8">
       <SectionNav items={navFor(visible)} />
       {visible.map((module) => {
-        if (module.type === "html") return <Longform key={module.id} html={module.html} />;
+        if (module.type === "html") {
+          if (isFutureDatesNote(module.html)) {
+            return (
+              <FutureDatesNote key={module.id} experienceId={experienceId} seller={seller} />
+            );
+          }
+          return <Longform key={module.id} html={module.html} />;
+        }
         if (module.type === "permits") return <PermitNotice key={module.id} html={module.html} through={module.through || null} />;
         if (module.type === "dates") {
           return (
@@ -76,7 +85,7 @@ export function TripStory({
               <SectionHeading id="trip-details" icon="list">
                 Details
               </SectionHeading>
-              <Longform html={module.html} />
+              <Longform className="details-copy" html={emphasizeLeads(module.html)} />
             </div>
           );
         }
@@ -113,9 +122,9 @@ export function TripStory({
                 />
               ) : null}
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                Booking, payment, and cancellation questions are on the{" "}
-                <Link href="/resources/faq/" className="font-semibold text-pine underline underline-offset-2">
-                  FAQ page
+                Booking, payment, and cancellation policies are on the{" "}
+                <Link href="/resources/terms-conditions/" className="font-semibold text-pine underline underline-offset-2">
+                  Terms & Conditions page
                 </Link>
                 .
               </p>
@@ -142,6 +151,35 @@ export function TripStory({
         );
       })}
     </div>
+  );
+}
+
+function isFutureDatesNote(html: string) {
+  const text = html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&#8220;|&ldquo;/g, "“")
+    .replace(/&#8221;|&rdquo;/g, "”")
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.length <= 220 && /^looking for future dates not listed/i.test(text);
+}
+
+const availabilityClass = "inline cursor-pointer border-0 bg-transparent p-0 align-baseline font-bold text-ink underline decoration-ink/30 underline-offset-2 hover:text-pine";
+
+function FutureDatesNote({ experienceId, seller }: { experienceId?: string; seller: string }) {
+  return (
+    <aside className="mt-10 rounded-2xl border border-line bg-card px-5 py-4 text-[1.05rem] leading-relaxed text-ink">
+      Don&apos;t see the date you want?{" "}
+      {experienceId ? (
+        <XolaBook experienceId={experienceId} seller={seller} label="Check availability" inline className={availabilityClass} />
+      ) : (
+        <a href="#book" className={availabilityClass}>
+          Check availability
+        </a>
+      )}{" "}
+      for later departures.
+    </aside>
   );
 }
 
