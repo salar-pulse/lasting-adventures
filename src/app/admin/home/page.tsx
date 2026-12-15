@@ -1,6 +1,6 @@
 import { HomepageEditor } from "@/components/admin/homepage-editor";
 import { StoryForm } from "@/components/admin/story-form";
-import { AdminHeading, Notice, ledeClass, linkClass } from "@/components/admin/ui";
+import { Notice } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/admin-auth";
 import { getAllTrips } from "@/lib/cms";
 import { readStore } from "@/lib/content-store";
@@ -10,7 +10,6 @@ import { featuredTripIds, readHomeSearch, resolveHomepage } from "@/lib/homepage
 import { listLibrary } from "@/lib/media";
 import { isOrgSite } from "@/lib/site-mode";
 import { storyEditor } from "@/lib/studio-pages";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export const metadata = { title: "Homepage · Studio" };
@@ -36,14 +35,6 @@ export default async function EditHomePage({ searchParams }: { searchParams: Pro
   return (
     <div>
       {saved ? <Notice>Homepage updated.</Notice> : null}
-      <AdminHeading title="Homepage">
-        <Link href="/" className={linkClass}>
-          View the homepage
-        </Link>
-      </AdminHeading>
-      <p className={ledeClass}>
-        The homepage is a short list of sections: a hero, a search, three ways in, a few trips, the parks, and the story. Open a section to edit it. The + adds another. Hide turns one off without deleting it. Publishing puts the list live.
-      </p>
       <HomepageEditor sections={sections} trips={choices} search={readHomeSearch(stored)} />
     </div>
   );

@@ -5,12 +5,13 @@ import { saveHomepageAction } from "@/app/admin/home/actions";
 import { ControlButton } from "@/components/admin/control-icons";
 import { SectionDesk } from "@/components/admin/section-desk";
 import { SearchExtras } from "@/components/admin/search-fields";
-import { DockSave, ErrorNote, fieldClass, hintClass, panelBody, panelClass, panelHeading, primaryButton } from "@/components/admin/ui";
+import { AdminHeading, DockSave, ErrorNote, fieldClass, hintClass, ledeClass, panelBody, panelClass, panelHeading, primaryButton, secondaryButton } from "@/components/admin/ui";
 import type { HomeSearch } from "@/lib/homepage";
 import { homeSearchDefaults } from "@/lib/homepage";
 import { keywordLine } from "@/lib/search-meta";
 import { blankHeroSlide, blankHomeSection, heroVideoChoices, type HeroSlide, type HomeSection } from "@/lib/home-sections";
 import type { HomeFeature, HomeTile } from "@/lib/homepage";
+import Link from "next/link";
 import { useActionState, useState, type ReactNode } from "react";
 
 type TripChoice = { id: string; label: string };
@@ -44,6 +45,12 @@ export function HomepageEditor({ sections: initial, trips, search }: { sections:
   return (
     <form action={action} className="grid gap-4 pb-24">
       <input type="hidden" name="sections" value={JSON.stringify(sections)} />
+      <AdminHeading title="Homepage">
+        <HomepageActions pending={pending} />
+      </AdminHeading>
+      <p className={ledeClass}>
+        The homepage is a short list of sections: a hero, a search, three ways in, a few trips, the parks, and the story. Open a section to edit it. The + adds another. Hide turns one off without deleting it. Saving puts the list live.
+      </p>
       {state.error ? <ErrorNote>{state.error}</ErrorNote> : null}
       <SectionDesk
         sections={sections}
@@ -79,12 +86,22 @@ export function HomepageEditor({ sections: initial, trips, search }: { sections:
         </div>
       </section>
       <DockSave>
-        <span className="mr-auto text-sm text-muted">Saving publishes the homepage.</span>
-        <button type="submit" disabled={pending} className={primaryButton}>
-          {pending ? "Saving…" : "Publish homepage"}
-        </button>
+        <HomepageActions pending={pending} />
       </DockSave>
     </form>
+  );
+}
+
+function HomepageActions({ pending }: { pending: boolean }) {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Link href="/" className={secondaryButton}>
+        View the homepage
+      </Link>
+      <button type="submit" disabled={pending} className={primaryButton}>
+        {pending ? "Saving…" : "Save"}
+      </button>
+    </div>
   );
 }
 
