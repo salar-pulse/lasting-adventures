@@ -48,7 +48,16 @@ export function HomeBlocks({
       {visible.map((section, index) => {
         const previous = visible[index - 1];
         if (section.type === "hero") {
-          return <HeroRotator key={section.id} slides={section.slides} pace={section.pace} poster={org.heroImage} />;
+          return (
+            <HeroRotator
+              key={section.id}
+              slides={section.slides}
+              pace={section.pace}
+              poster={org.heroImage}
+              overlayColor={section.overlayColor}
+              overlayOpacity={section.overlayOpacity}
+            />
+          );
         }
         if (section.type === "search") {
           const overlap = previous?.type === "hero";

@@ -3,7 +3,19 @@
 import type { HeroSlide } from "@/lib/home-sections";
 import { useEffect, useState } from "react";
 
-export function HeroRotator({ slides, pace, poster }: { slides: HeroSlide[]; pace: number; poster: string }) {
+export function HeroRotator({
+  slides,
+  pace,
+  poster,
+  overlayColor,
+  overlayOpacity,
+}: {
+  slides: HeroSlide[];
+  pace: number;
+  poster: string;
+  overlayColor: string;
+  overlayOpacity: number;
+}) {
   const [cursor, setCursor] = useState({ slide: 0, video: 0 });
   const [motion, setMotion] = useState(true);
   const [paused, setPaused] = useState(false);
@@ -49,7 +61,7 @@ export function HeroRotator({ slides, pace, poster }: { slides: HeroSlide[]; pac
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
       {motion && src ? <HeroFilm key={src} src={src} poster={poster} loop={!rotating} /> : null}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#06120e]/75" />
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundColor: overlayWash(overlayColor, overlayOpacity) }} />
       <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-8 sm:pb-28 sm:pt-24 lg:px-6 lg:pb-36">
         <div key={cursor.slide} aria-live="polite">
           {slide.eyebrow ? <p className="text-base font-semibold uppercase tracking-[0.12em] text-[#f0c15a] sm:text-lg">{slide.eyebrow}</p> : null}
@@ -75,6 +87,15 @@ export function HeroRotator({ slides, pace, poster }: { slides: HeroSlide[]; pac
       </div>
     </section>
   );
+}
+
+function overlayWash(color: string, opacity: number) {
+  const hex = /^#[0-9a-fA-F]{6}$/.test(color) ? color.slice(1) : "06120e";
+  const red = Number.parseInt(hex.slice(0, 2), 16);
+  const green = Number.parseInt(hex.slice(2, 4), 16);
+  const blue = Number.parseInt(hex.slice(4, 6), 16);
+  const alpha = Math.min(100, Math.max(0, opacity)) / 100;
+  return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
 }
 
 function HeroFilm({ src, poster, loop }: { src: string; poster: string; loop: boolean }) {

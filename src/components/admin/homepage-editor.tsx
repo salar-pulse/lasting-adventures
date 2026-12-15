@@ -312,6 +312,35 @@ function HeroFields({ section, update }: { section: Extract<HomeSection, { type:
         />
         <span className={hintClass}>One message with one video stays on that film. Extra messages rotate. Extra videos on a message play in order behind that headline.</span>
       </Field>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label="Overlay color">
+          <span className="mt-1 flex items-center gap-3">
+            <input
+              type="color"
+              value={section.overlayColor}
+              onChange={(event) => update({ ...section, overlayColor: event.target.value })}
+              aria-label="Overlay color"
+              className="h-10 w-14 cursor-pointer rounded-xl border border-line bg-paper p-1"
+            />
+            <span className="text-sm text-muted">{section.overlayColor}</span>
+          </span>
+        </Field>
+        <Field label="Overlay opacity">
+          <span className="mt-1 flex items-center gap-3">
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={section.overlayOpacity}
+              onChange={(event) => update({ ...section, overlayOpacity: Number(event.target.value) })}
+              aria-label="Overlay opacity"
+              className="w-full accent-pine"
+            />
+            <span className="w-10 shrink-0 text-sm tabular-nums text-forest">{section.overlayOpacity}%</span>
+          </span>
+        </Field>
+      </div>
+      <span className={hintClass}>The color covers the homepage photo and the film behind the headline. 0 leaves the picture clear. 100 hides it.</span>
       {section.slides.map((slide, index) => (
         <fieldset key={`${slide.title}-${index}`} className="grid gap-3 rounded-2xl border border-line p-3">
           <div className="flex flex-wrap items-center gap-2">
