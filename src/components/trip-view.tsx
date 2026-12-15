@@ -53,7 +53,7 @@ export async function TripView({ trip }: { trip: Trip }) {
   const formatted = body ? formatTripBody(body, trip.name) : null;
   const layout = getTripLayout(trip.id) ?? (formatted ? layoutFromFormatted(formatted) : null);
   const included = layout?.modules.some((module) => module.type === "details" && /all-inclusive/i.test(module.html)) ?? false;
-  const facts: { label: string; value: string; icon: IconName }[] = [
+  const facts: { label: string; value: string; icon: IconName; wide?: boolean }[] = [
     ...(ages ? [{ label: "Ages", value: ages, icon: "people" as const }] : []),
     { label: "Length", value: formatDuration(trip), icon: "calendar" },
     { label: "Distance", value: formatMiles(trip.miles), icon: "route" },
