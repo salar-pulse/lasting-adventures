@@ -1,18 +1,27 @@
 "use client";
 
+import { BlogFaqPicker } from "@/components/admin/blog-faq-picker";
 import { ControlButton } from "@/components/admin/control-icons";
+import { Tip } from "@/components/admin/tip";
 import { fieldClass, hintClass, secondaryButton } from "@/components/admin/ui";
 import { openingLead, readLine, writeLine, type LineMark } from "@/lib/lead-in";
+import type { SiteFaq } from "@/lib/site-faqs";
 import { useEffect, useState } from "react";
 
 type Mark = { phrase: string; href: string; bold: boolean };
 type ListItem = { text: string; lead: string; plain: boolean; marks: LineMark[] };
+type FaqItem = { question: string; answer: string; catalogId?: string };
+
+function Note({ tips, text }: { tips: boolean; text: string }) {
+  return tips ? <Tip text={text} /> : <span className={hintClass}>{text}</span>;
+}
 type Piece =
   | { id: string; type: "paragraph"; text: string; marks: Mark[] }
   | { id: string; type: "heading"; text: string; level: 2 | 3 | 4 }
   | { id: string; type: "list"; ordered: boolean; items: ListItem[] }
   | { id: string; type: "image"; src: string; alt: string }
-  | { id: string; type: "video"; url: string; title: string };
+  | { id: string; type: "video"; url: string; title: string }
+  | { id: string; type: "faq"; items: FaqItem[] };
 
 function uid() {
   return `p-${Math.random().toString(36).slice(2, 9)}`;
@@ -49,7 +58,11 @@ function paragraphFrom(element: Element): Piece {
   return { id: uid(), type: "paragraph", text: element.textContent?.replace(/\s+/g, " ").trim() ?? "", marks: marksIn(element) };
 }
 
-function htmlToPieces(html: string): Piece[] {
+function classList(element: Element) {
+  return (element.getAttribute("class") ?? "").split(/\s+/).filter(Boolean);
+}
+
+function htmlToPieces(html: string, lift = false): Piece[] {
   if (typeof DOMParser === "undefined" || !html.trim()) return [{ id: uid(), type: "paragraph", text: "", marks: [] }];
   const doc = new DOMParser().parseFromString(`<div id="pieces">${html}</div>`, "text/html");
   const root = doc.getElementById("pieces");
@@ -77,6 +90,15 @@ function htmlToPieces(html: string): Piece[] {
       pieces.push({ id: uid(), type: "video", url: element.getAttribute("src") ?? "", title: element.getAttribute("title") ?? "" });
       return;
     }
+    if (tag === "div" && classList(element).includes("qa")) {
+      const heading = [...element.children].find((child) => child.tagName === "H3" || child.tagName === "H2");
+      const question = heading?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+      const body = [...element.children].find((child) => classList(child).includes("qa-body"));
+      const answer = (body ? body.innerHTML : [...element.children].filter((child) => child !== heading).map((child) => child.outerHTML).join("")).trim();
+      const catalogId = element.getAttribute("data-catalog")?.trim() ?? "";
+      if (question) pieces.push({ id: uid(), type: "faq", items: [{ question, answer: answer || "<p></p>", ...(catalogId && /^[a-z0-9-]+$/.test(catalogId) ? { catalogId } : {}) }] });
+      return;
+    }
     if (tag === "div" || tag === "blockquote" || tag === "figure") {
       const frame = element.querySelector("iframe");
       if (frame && element.children.length <= 2) {
@@ -92,7 +114,86 @@ function htmlToPieces(html: string): Piece[] {
     pieces.push({ id: uid(), type: "paragraph", text: root.textContent.replace(/\s+/g, " ").trim(), marks: [] });
   }
   for (const child of root?.children ?? []) consume(child);
-  return pieces.length ? pieces : [{ id: uid(), type: "paragraph", text: "", marks: [] }];
+  const lifted = lift ? liftFaqs(pieces) : pieces;
+  const merged = mergeFaqs(lifted);
+  return merged.length ? merged : [{ id: uid(), type: "paragraph", text: "", marks: [] }];
+}
+
+function faqTitle(text: string) {
+  return /^(faqs?|faq['’]s|questions|questions people ask)$/i.test(text.trim());
+}
+
+function questionParagraph(piece: Piece) {
+  if (piece.type !== "paragraph") return "";
+  const text = piece.text.trim();
+  if (!text.endsWith("?")) return "";
+  return piece.marks.some((mark) => mark.bold && mark.phrase.trim() === text) ? text : "";
+}
+
+function liftFaqs(pieces: Piece[]) {
+  const next: Piece[] = [];
+  let index = 0;
+  while (index < pieces.length) {
+    const piece = pieces[index];
+    if (!piece || piece.type !== "heading" || !faqTitle(piece.text)) {
+      if (piece) next.push(piece);
+      index += 1;
+      continue;
+    }
+    index += 1;
+    const items: FaqItem[] = [];
+    const intro: Piece[] = [];
+    while (index < pieces.length) {
+      const current = pieces[index];
+      if (!current) break;
+      if (current.type === "heading" && current.level === 2 && !faqTitle(current.text)) break;
+      if (current.type === "heading" && faqTitle(current.text)) {
+        index += 1;
+        continue;
+      }
+      const lead = questionParagraph(current);
+      const headed = current.type === "heading" && current.level >= 3 && current.text.trim().endsWith("?");
+      if (lead || headed) {
+        const question = lead || (current.type === "heading" ? current.text.trim() : "");
+        index += 1;
+        const answerParts: Piece[] = [];
+        while (index < pieces.length) {
+          const follow = pieces[index];
+          if (!follow || questionParagraph(follow) || follow.type === "heading") break;
+          answerParts.push(follow);
+          index += 1;
+        }
+        const answer = piecesToHtml(answerParts);
+        if (question && answer) items.push({ question, answer });
+        continue;
+      }
+      if (items.length === 0) {
+        intro.push(current);
+        index += 1;
+        continue;
+      }
+      break;
+    }
+    if (items.length) {
+      next.push(...intro, { id: uid(), type: "faq", items });
+    } else {
+      next.push(piece, ...intro);
+    }
+  }
+  return next;
+}
+
+function mergeFaqs(pieces: Piece[]) {
+  const next: Piece[] = [];
+  for (const piece of pieces) {
+    const previous = next[next.length - 1];
+    if (piece.type === "faq" && previous?.type === "faq") {
+      previous.items.push(...piece.items);
+      continue;
+    }
+    next.push(piece);
+  }
+  return next;
 }
 
 function applyMarks(text: string, marks: Mark[]) {
@@ -127,6 +228,15 @@ function piecesToHtml(pieces: Piece[]) {
         const tag = piece.ordered ? "ol" : "ul";
         return `<${tag}>${items.map((item) => writeLine(item)).join("")}</${tag}>`;
       }
+      if (piece.type === "faq") {
+        return piece.items
+          .filter((item) => item.question.trim())
+          .map((item) => {
+            const catalog = item.catalogId && /^[a-z0-9-]+$/.test(item.catalogId) ? ` data-catalog="${item.catalogId}"` : "";
+            return `<div class="qa"${catalog}><h3>${escapeHtml(item.question.trim())}</h3><div class="qa-body">${item.answer.trim() || "<p></p>"}</div></div>`;
+          })
+          .join("");
+      }
       if (piece.type === "image") {
         if (!piece.src.trim()) return "";
         return `<img src="${escapeHtml(piece.src.trim())}" alt="${escapeHtml(piece.alt.trim())}">`;
@@ -144,7 +254,12 @@ function blank(type: Piece["type"]): Piece {
   if (type === "list") return { id: uid(), type, ordered: false, items: [{ text: "", lead: "", plain: false, marks: [] }] };
   if (type === "image") return { id: uid(), type, src: "", alt: "" };
   if (type === "video") return { id: uid(), type, url: "", title: "" };
+  if (type === "faq") return { id: uid(), type, items: [{ question: "", answer: "<p></p>" }] };
   return { id: uid(), type: "paragraph", text: "", marks: [] };
+}
+
+export function normalizeBlockHtml(html: string) {
+  return piecesToHtml(htmlToPieces(html, true));
 }
 
 export function ArticleField({ html, media }: { html: string; media: { name: string; url: string }[] }) {
@@ -157,10 +272,26 @@ export function ArticleField({ html, media }: { html: string; media: { name: str
   );
 }
 
-export function PieceEditor({ html, media, onChange, suggestLeads = false }: { html: string; media: { name: string; url: string }[]; onChange: (html: string) => void; suggestLeads?: boolean }) {
+export function PieceEditor({
+  html,
+  media,
+  onChange,
+  suggestLeads = false,
+  faqBlocks = false,
+  faqCatalog = [],
+  tips = true,
+}: {
+  html: string;
+  media: { name: string; url: string }[];
+  onChange: (html: string) => void;
+  suggestLeads?: boolean;
+  faqBlocks?: boolean;
+  faqCatalog?: SiteFaq[];
+  tips?: boolean;
+}) {
   const [pieces, setPieces] = useState<Piece[] | null>(null);
   useEffect(() => {
-    const next = htmlToPieces(html);
+    const next = htmlToPieces(html, faqBlocks);
     setPieces(
       suggestLeads
         ? next.map((piece) =>
@@ -170,7 +301,7 @@ export function PieceEditor({ html, media, onChange, suggestLeads = false }: { h
           )
         : next,
     );
-  }, [suggestLeads]);
+  }, [suggestLeads, faqBlocks]);
 
   function commit(next: Piece[]) {
     setPieces(next);
@@ -206,11 +337,11 @@ export function PieceEditor({ html, media, onChange, suggestLeads = false }: { h
             <ControlButton label="Move down" name="down" disabled={index === pieces.length - 1} onClick={() => move(index, 1)} />
             <ControlButton label="Remove" name="remove" onClick={() => commit(pieces.filter((item) => item.id !== piece.id))} />
           </div>
-          <PieceFields piece={piece} media={media} suggestLeads={suggestLeads} onChange={(next) => update(piece.id, next)} />
+          <PieceFields piece={piece} media={media} suggestLeads={suggestLeads} faqCatalog={faqCatalog} tips={tips} onChange={(next) => update(piece.id, next)} />
         </article>
       ))}
       <div className="flex flex-wrap gap-2">
-        {(["paragraph", "heading", "list", "image", "video"] as const).map((type) => (
+        {(["paragraph", "heading", "list", "image", "video", ...(faqBlocks ? (["faq"] as const) : [])] as const).map((type) => (
           <button key={type} type="button" className={secondaryButton} onClick={() => commit([...pieces, blank(type)])}>
             Add {label(blank(type)).toLowerCase()}
           </button>
@@ -225,10 +356,73 @@ function label(piece: Piece) {
   if (piece.type === "heading") return "Heading";
   if (piece.type === "list") return piece.ordered ? "Numbered list" : "Bullet list";
   if (piece.type === "image") return "Picture";
+  if (piece.type === "faq") return "Questions";
   return "Video";
 }
 
-function PieceFields({ piece, media, suggestLeads = false, onChange }: { piece: Piece; media: { name: string; url: string }[]; suggestLeads?: boolean; onChange: (piece: Piece) => void }) {
+function PieceFields({
+  piece,
+  media,
+  suggestLeads = false,
+  faqCatalog = [],
+  tips = true,
+  onChange,
+}: {
+  piece: Piece;
+  media: { name: string; url: string }[];
+  suggestLeads?: boolean;
+  faqCatalog?: SiteFaq[];
+  tips?: boolean;
+  onChange: (piece: Piece) => void;
+}) {
+  if (piece.type === "faq" && faqCatalog.length) {
+    return (
+      <BlogFaqPicker
+        catalog={faqCatalog}
+        items={piece.items}
+        onChange={(items) =>
+          onChange({
+            ...piece,
+            items: items.map((item) => ({
+              question: item.question,
+              answer: item.answer || "<p></p>",
+              ...(item.catalogId ? { catalogId: item.catalogId } : {}),
+            })),
+          })
+        }
+        answerEditor={(item, _index, updateAnswer) => <PieceEditor html={item.answer || "<p></p>"} media={media} tips={tips} onChange={updateAnswer} />}
+      />
+    );
+  }
+  if (piece.type === "faq") {
+    return (
+      <>
+        {piece.items.map((item, index) => (
+          <div key={index} className="grid gap-2 rounded-xl border border-line p-2">
+            <input
+              value={item.question}
+              onChange={(event) => onChange({ ...piece, items: piece.items.map((entry, itemIndex) => (itemIndex === index ? { ...entry, question: event.target.value } : entry)) })}
+              placeholder="Question"
+              className={fieldClass}
+            />
+            <PieceEditor
+              html={item.answer}
+              media={media}
+              tips={tips}
+              onChange={(answer) => onChange({ ...piece, items: piece.items.map((entry, itemIndex) => (itemIndex === index ? { ...entry, answer } : entry)) })}
+            />
+            <button type="button" className="justify-self-start text-sm text-clay" onClick={() => onChange({ ...piece, items: piece.items.filter((_, itemIndex) => itemIndex !== index) })}>
+              Remove question
+            </button>
+          </div>
+        ))}
+        <button type="button" className="text-sm font-semibold text-pine" onClick={() => onChange({ ...piece, items: [...piece.items, { question: "", answer: "<p></p>" }] })}>
+          Add a question
+        </button>
+        <Note tips={tips} text="These questions show in the story, and search engines can read them as FAQs." />
+      </>
+    );
+  }
   if (piece.type === "paragraph") {
     return (
       <>
@@ -261,7 +455,7 @@ function PieceFields({ piece, media, suggestLeads = false, onChange }: { piece: 
         <button type="button" className="text-sm font-semibold text-pine" onClick={() => onChange({ ...piece, marks: [...piece.marks, { phrase: "", href: "", bold: false }] })}>
           Add a link or bold phrase
         </button>
-        <span className={hintClass}>The words have to appear in the paragraph. A link address makes them a link. Bold leaves them as emphasis.</span>
+        <Note tips={tips} text="The words have to appear in the paragraph. A link address makes them a link. Bold leaves them as emphasis." />
       </>
     );
   }
@@ -285,7 +479,7 @@ function PieceFields({ piece, media, suggestLeads = false, onChange }: { piece: 
           <input type="checkbox" checked={piece.ordered} onChange={(event) => onChange({ ...piece, ordered: event.target.checked })} />
           Number the items
         </label>
-        {showLead ? <span className={hintClass}>Bold opening is the first words of a line. They show in bold on the trip page. Clear a line’s opening to leave that line plain.</span> : null}
+        {showLead ? <Note tips={tips} text="Bold opening is the first words of a line. They show in bold on the page. Clear a line’s opening to leave that line plain." /> : null}
         {piece.items.map((item, index) => (
           <div key={index} className="grid gap-2 rounded-xl border border-line p-2">
             {showLead ? (
@@ -393,7 +587,7 @@ function PieceFields({ piece, media, suggestLeads = false, onChange }: { piece: 
           </select>
         ) : null}
         <input value={piece.alt} onChange={(event) => onChange({ ...piece, alt: event.target.value })} placeholder="Alt text" className={fieldClass} />
-        <span className={hintClass}>Describe the picture for search and for people who cannot see it.</span>
+        <Note tips={tips} text="Describe the picture for search and for people who cannot see it." />
       </>
     );
   }

@@ -1,5 +1,6 @@
 "use client";
 
+import { Tip } from "@/components/admin/tip";
 import { primaryButton, searchField } from "@/components/admin/ui";
 import type { ReviewPageChoice } from "@/lib/review-page-choices";
 import { useState } from "react";
@@ -29,7 +30,10 @@ export function ReviewPages({
     <form action={action} className="mt-3 grid gap-3 rounded-2xl border border-line bg-paper p-3">
       <input type="hidden" name="id" value={id} />
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <p className="text-sm font-medium text-forest">Also show on</p>
+        <p className="text-sm font-medium text-forest">
+          Also show on
+          <Tip text={note} />
+        </p>
         <p className="text-xs text-muted">{selected.length === 0 ? "Homepage only, unless you pick pages" : selected.length === 1 ? "1 other page" : `${selected.length} other pages`}</p>
       </div>
       <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search pages" aria-label="Search pages" className={searchField} />
@@ -47,7 +51,6 @@ export function ReviewPages({
           </label>
         ))}
       </div>
-      <p className="text-xs leading-relaxed text-muted">{note}</p>
       <button type="submit" className={primaryButton}>
         Save pages
       </button>

@@ -14,12 +14,14 @@ export function TripStory({
   experienceId,
   seller,
   seats,
+  policies = true,
 }: {
   layout: TripLayout;
   tripName: string;
   experienceId?: string;
   seller: string;
   seats?: Readonly<Record<string, number>>;
+  policies?: boolean;
 }) {
   const visible = layout.modules.filter((module) => !module.hidden);
   const permit = visible.find((module) => module.type === "permits");
@@ -121,13 +123,15 @@ export function TripStory({
                   }))}
                 />
               ) : null}
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                Booking, payment, and cancellation policies are on the{" "}
-                <Link href="/resources/terms-conditions/" className="font-semibold text-pine underline underline-offset-2">
-                  Terms & Conditions page
-                </Link>
-                .
-              </p>
+              {policies ? (
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  Booking, payment, and cancellation policies are on the{" "}
+                  <Link href="/resources/terms-conditions/" className="font-semibold text-pine underline underline-offset-2">
+                    Terms & Conditions page
+                  </Link>
+                  .
+                </p>
+              ) : null}
             </div>
           );
         }

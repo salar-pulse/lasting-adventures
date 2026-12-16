@@ -1,6 +1,7 @@
 import { PhoneLink } from "@/components/phone-link";
+import { SocialLinks } from "@/components/social-links";
 import { destinations } from "@/content/site";
-import { getOrg } from "@/lib/cms";
+import { getOrg, getSocialLinks } from "@/lib/cms";
 import Link from "next/link";
 
 export function SiteFooter() {
@@ -25,6 +26,7 @@ export function SiteFooter() {
             <br />
             {org.locality}, {org.region} {org.postalCode}
           </p>
+          <SocialLinks links={getSocialLinks()} className="mt-5" />
         </div>
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-gold">Parks</p>

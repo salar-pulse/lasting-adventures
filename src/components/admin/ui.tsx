@@ -1,9 +1,13 @@
+import { Tip } from "@/components/admin/tip";
 import type { ReactNode } from "react";
 
-export function AdminHeading({ title, children }: { title: string; children?: ReactNode }) {
+export function AdminHeading({ title, tip, children }: { title: string; tip?: string; children?: ReactNode }) {
   return (
     <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
-      <h1 className="font-serif text-4xl tracking-tight text-forest">{title}</h1>
+      <h1 className="font-serif text-4xl tracking-tight text-forest">
+        {title}
+        {tip ? <Tip text={tip} /> : null}
+      </h1>
       {children}
     </div>
   );
@@ -24,6 +28,11 @@ export const dangerButton = "inline-flex items-center justify-center rounded-ful
 export const fieldClass = "mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2 text-sm text-ink outline-none focus:border-pine";
 export const titleField = "w-full bg-transparent font-serif text-4xl tracking-tight text-forest outline-none placeholder:text-muted/50";
 export const panelClass = "overflow-hidden rounded-3xl border border-line bg-card";
+/** Right-hand editor column. Sits in the page grid so both columns share one scroll. */
+export const editorRail = "grid gap-4";
+export const editorAside = `${editorRail} lg:w-[280px]`;
+export const editorAside300 = `${editorRail} lg:w-[300px]`;
+export const editorAside320 = `${editorRail} lg:w-[320px]`;
 export const panelHeading = "px-5 pt-4 font-serif text-2xl tracking-tight text-forest";
 export const panelBody = "grid gap-3 px-5 pb-5 pt-3";
 export const hintClass = "mt-1 block text-xs leading-relaxed text-muted";

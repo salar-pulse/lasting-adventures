@@ -5,9 +5,11 @@ import { saveStoryAction, type FormState } from "@/app/admin/actions";
 import { PageActions } from "@/components/admin/page-actions";
 import { SearchExtras } from "@/components/admin/search-fields";
 import { TripSections } from "@/components/admin/trip-sections";
-import { DockSave, ErrorNote, dangerButton, fieldClass, hintClass, linkClass, panelBody, panelClass, panelHeading, primaryButton, titleField } from "@/components/admin/ui";
+import { Tip } from "@/components/admin/tip";
+import { DockSave, ErrorNote, dangerButton, editorAside, fieldClass, hintClass, linkClass, panelBody, panelClass, panelHeading, primaryButton, titleField } from "@/components/admin/ui";
 import { publicPath, studioEditHref } from "@/lib/studio-nav";
-import type { StudioPage } from "@/lib/studio-pages";
+import type { JournalByline, StudioPage } from "@/lib/studio-pages";
+import type { SiteFaq } from "@/lib/site-faqs";
 import type { TripLayout } from "@/lib/trip-layout";
 import Link from "next/link";
 import { useActionState } from "react";
@@ -21,6 +23,8 @@ export function StoryForm({
   addressLocked,
   canDelete,
   deleteSlug,
+  byline = null,
+  faqCatalog = [],
 }: {
   page: StudioPage;
   media: { name: string; url: string }[];
@@ -30,6 +34,8 @@ export function StoryForm({
   addressLocked: boolean;
   canDelete: boolean;
   deleteSlug: string;
+  byline?: JournalByline | null;
+  faqCatalog?: SiteFaq[];
 }) {
   const [state, action, pending] = useActionState(saveStoryAction, {} as FormState);
   const back = page.path === "/" ? "/admin/" : journal ? "/admin/blog/" : "/admin/pages/";
@@ -58,11 +64,14 @@ export function StoryForm({
           <span className="sr-only">Title</span>
           <input name="title" defaultValue={page.title} required placeholder="Page title" className={titleField} />
         </label>
-        <TripSections initial={layout} media={media} showMeeting={false} />
+        <TripSections initial={layout} media={media} showMeeting={false} variant={journal ? "journal" : "trip"} faqCatalog={faqCatalog} />
       </div>
-      <aside className="grid gap-4 lg:sticky lg:top-16 lg:self-start">
+      <aside className={editorAside}>
         <section className={panelClass}>
-          <h2 className={panelHeading}>On the site</h2>
+          <h2 className={panelHeading}>
+            On the site
+            <Tip text="The sections on the left are the story. Hide a section to take it off the page, or remove it." />
+          </h2>
           <div className={`${panelBody} text-sm`}>
             {journal ? (
               <label className="block text-sm">
@@ -77,7 +86,6 @@ export function StoryForm({
                 Status: <strong>{page.removed ? "Off the site" : "On the site"}</strong>
               </p>
             )}
-            <p className="text-sm text-muted">The sections on the left are the story. Hide a section to take it off the page, or remove it.</p>
             <div className="flex flex-wrap items-center gap-3">
               <button type="submit" disabled={pending} className={primaryButton}>
                 {pending ? "Saving…" : "Save"}
@@ -103,19 +111,50 @@ export function StoryForm({
             )}
           </div>
         </section>
+        {journal ? (
+          <section className={panelClass}>
+            <h2 className={panelHeading}>Post</h2>
+            <div className={panelBody}>
+              <label className="block text-sm">
+                <span>Author</span>
+                <input name="author" defaultValue={byline?.author ?? ""} placeholder="Kara" className={fieldClass} />
+              </label>
+              <label className="block text-sm">
+                <span>
+                  Tags
+                  <Tip text="Separate topics with commas. They show on the post." />
+                </span>
+                <input name="tags" defaultValue={byline?.tags ?? ""} placeholder="Sequoias, Yosemite" className={fieldClass} />
+              </label>
+              <label className="block text-sm">
+                <span>Categories</span>
+                <input name="categories" defaultValue={byline?.categories ?? ""} placeholder="Backpacking, Summer Camp" className={fieldClass} />
+              </label>
+              <label className="block text-sm">
+                <span>Published</span>
+                <input name="publishedAt" type="date" defaultValue={byline?.publishedAt ?? ""} className={fieldClass} />
+                {byline?.modifiedAt && byline.modifiedAt !== byline.publishedAt ? <span className={hintClass}>Last updated {byline.modifiedAt}.</span> : null}
+              </label>
+            </div>
+          </section>
+        ) : null}
         <section className={panelClass}>
           <h2 className={panelHeading}>Address</h2>
           <div className={panelBody}>
             <label className="block text-sm">
-              <span>Address on the site</span>
-              <input name="path" defaultValue={page.path} required readOnly={addressLocked} className={fieldClass} />
-              <span className={hintClass}>
-                {addressLocked
-                  ? "This address stays put. The story and the search fields can still be changed."
-                  : journal
-                    ? "Keep it under /blog/. Changing it sends the old address to the new one."
-                    : "Changing it sends the old address to the new one."}
+              <span>
+                Address on the site
+                <Tip
+                  text={
+                    addressLocked
+                      ? "This address stays put. The story and the search fields can still be changed."
+                      : journal
+                        ? "Keep it under /blog/. Changing it sends the old address to the new one."
+                        : "Changing it sends the old address to the new one."
+                  }
+                />
               </span>
+              <input name="path" defaultValue={page.path} required readOnly={addressLocked} className={fieldClass} />
             </label>
           </div>
         </section>
@@ -124,9 +163,11 @@ export function StoryForm({
           <div className={panelBody}>
             {journal ? null : (
               <label className="block text-sm">
-                <span>Label above the title</span>
+                <span>
+                  Label above the title
+                  <Tip text="Optional. Small text over the page title, such as Journal." />
+                </span>
                 <input name="kicker" defaultValue={page.kicker} className={fieldClass} />
-                <span className={hintClass}>Optional. Small text over the page title, such as Journal.</span>
               </label>
             )}
             <label className="block text-sm">
@@ -134,9 +175,11 @@ export function StoryForm({
               <input name="seoTitle" defaultValue={page.seoTitle} required className={fieldClass} />
             </label>
             <label className="block text-sm">
-              <span>Search description</span>
+              <span>
+                Search description
+                <Tip text="The short summary search engines show under the title." />
+              </span>
               <textarea name="description" defaultValue={page.description} required rows={4} className={fieldClass} />
-              <span className={hintClass}>The short summary search engines show under the title.</span>
             </label>
             <SearchExtras
               indexed={page.indexed}

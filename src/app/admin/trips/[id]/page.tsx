@@ -1,4 +1,5 @@
 import { createXolaListingAction } from "@/app/admin/actions";
+import { Tip } from "@/components/admin/tip";
 import { Notice, secondaryButton } from "@/components/admin/ui";
 import { TripForm } from "@/components/admin/forms";
 import { requireAdmin } from "@/lib/admin-auth";
@@ -46,12 +47,12 @@ export default async function EditTripPage({
       {trip.xolaId || trip.booking !== "scheduled" ? null : (
         <form action={createXolaListingAction} className="mb-4 flex flex-wrap items-center gap-3 rounded-3xl border border-line bg-card px-4 py-4">
           <input type="hidden" name="id" value={trip.id} />
-          <button type="submit" className={secondaryButton}>
-            Create the Xola listing
-          </button>
-          <p className="max-w-xl text-sm text-muted">
-            Uses the last saved trip. Xola starts it as a draft, so price, taxes, waivers, and group size are finished there. Notes on each departure stay here.
-          </p>
+          <span className="inline-flex items-center">
+            <button type="submit" className={secondaryButton}>
+              Create the Xola listing
+            </button>
+            <Tip text="Uses the last saved trip. Xola starts it as a draft. Set the taxes, waiver, and group size there, then publish it. The note on a date stays here." />
+          </span>
         </form>
       )}
       <TripForm trip={trip} media={listLibrary()} layout={layout} indexed={readStore().placement[trip.path]?.sitemap !== false} canSyncXola={connected} />
@@ -66,7 +67,7 @@ function savedCopy(xola?: string, added?: string, detail?: string) {
   if (xola === "both") return `Xola added ${dates} here, with no note yet. This page's departures were sent to Xola. ${notes}`;
   if (xola === "added") return `Xola added ${dates} here, with no note yet. ${notes}`;
   if (xola === "sent") return `Departures were sent to Xola. ${notes}`;
-  if (xola === "created") return `Xola draft listing created. Finish the price, taxes, waivers, and group size in Xola, then publish it. ${notes}`;
+  if (xola === "created") return `Xola draft created. Set the taxes, waiver, and group size in Xola, then publish it. ${notes}`;
   if (xola === "created-error" || xola === "error") return detail?.slice(0, 240) || "Xola did not update. Notes were left as they are.";
   return "Trip updated.";
 }

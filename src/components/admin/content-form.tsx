@@ -2,7 +2,8 @@
 
 import { saveContentAction, type FormState } from "@/app/admin/actions";
 import { PageActions } from "@/components/admin/page-actions";
-import { DockSave, ErrorNote, fieldClass, hintClass, linkClass, panelBody, panelClass, panelHeading, primaryButton, titleField } from "@/components/admin/ui";
+import { Tip } from "@/components/admin/tip";
+import { DockSave, ErrorNote, editorAside, fieldClass, linkClass, panelBody, panelClass, panelHeading, primaryButton, titleField } from "@/components/admin/ui";
 import { ArticleField } from "@/components/admin/piece-editor";
 import { publicPath, studioEditHref } from "@/lib/studio-nav";
 import type { StudioPage } from "@/lib/studio-pages";
@@ -37,7 +38,7 @@ export function ContentForm({ page, media }: { page: StudioPage; media: { name: 
           <ArticleField html={page.visualHtml} media={media} />
         </div>
       </div>
-      <aside className="grid gap-4 lg:sticky lg:top-16 lg:self-start">
+      <aside className={editorAside}>
         <section className={panelClass}>
           <h2 className={panelHeading}>This page</h2>
           <div className={`${panelBody} text-sm`}>
@@ -75,18 +76,22 @@ export function ContentForm({ page, media }: { page: StudioPage; media: { name: 
               )}
             </label>
             <label className="block text-sm">
-              <span>Label above the title</span>
+              <span>
+                Label above the title
+                <Tip text="Optional. Small text over the page title, such as Journal." />
+              </span>
               <input name="kicker" defaultValue={page.kicker} className={fieldClass} />
-              <span className={hintClass}>Optional. Small text over the page title, such as Journal.</span>
             </label>
             <label className="block text-sm">
               <span>Title in search results</span>
               <input name="seoTitle" defaultValue={page.seoTitle} required className={fieldClass} />
             </label>
             <label className="block text-sm">
-              <span>Description</span>
+              <span>
+                Description
+                <Tip text="The short summary used by search engines." />
+              </span>
               <textarea name="description" defaultValue={page.description} required rows={4} className={fieldClass} />
-              <span className={hintClass}>The short summary used by search engines.</span>
             </label>
           </div>
         </section>

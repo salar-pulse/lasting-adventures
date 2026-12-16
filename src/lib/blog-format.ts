@@ -1,6 +1,6 @@
 import { htmlHasContent, sanitizeHtml } from "@/lib/rich-html";
 
-export type BlogFaq = { question: string; answer: string };
+export type BlogFaq = { question: string; answer: string; catalogId?: string };
 export type BlogStatus = "draft" | "published";
 
 export type BlogPost = {
@@ -17,6 +17,12 @@ export type BlogPost = {
   status: BlogStatus;
   publishedAt: string | null;
   updatedAt: string;
+  /** Byline. Missing on posts saved before authors were kept. */
+  author?: string;
+  /** Topic tags. Missing on posts saved before tags were kept. */
+  tags?: string[];
+  /** Groups such as Backpacking or Summer Camp. */
+  categories?: string[];
 };
 
 export type BlogDraft = {
@@ -76,8 +82,47 @@ export function isStoredBlogPost(value: unknown): value is BlogPost {
     typeof post.html === "string" &&
     (post.status === "draft" || post.status === "published") &&
     (post.publishedAt === null || typeof post.publishedAt === "string") &&
-    typeof post.updatedAt === "string"
+    typeof post.updatedAt === "string" &&
+    (post.author === undefined || typeof post.author === "string") &&
+    (post.tags === undefined || Array.isArray(post.tags)) &&
+    (post.categories === undefined || Array.isArray(post.categories))
   );
+}
+
+export function termList(value: unknown, maxItems = 24, maxLen = 60) {
+  const source = Array.isArray(value) ? value : String(value ?? "").split(",");
+  const seen = new Set<string>();
+  const terms: string[] = [];
+  for (const item of source) {
+    const term = cleanLine(item, maxLen);
+    const id = term.toLowerCase();
+    if (!term || seen.has(id)) continue;
+    seen.add(id);
+    terms.push(term);
+    if (terms.length === maxItems) break;
+  }
+  return terms;
+}
+
+const dayPattern = /^\d{4}-\d{2}-\d{2}$/;
+
+export function publishedDay(value: unknown) {
+  const day = cleanLine(value, 10);
+  return dayPattern.test(day) ? day : "";
+}
+
+/** Questions stored as content blocks inside a story. */
+export function faqsInHtml(html: string) {
+  const faqs: BlogFaq[] = [];
+  const pattern = /<div class="qa"([^>]*)>\s*<h3>([\s\S]*?)<\/h3>\s*<div class="qa-body">([\s\S]*?)<\/div>\s*<\/div>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(html))) {
+    const question = cleanLine(match[2].replace(/<[^>]+>/g, " "), 240);
+    const answer = cleanLine(match[3].replace(/<[^>]+>/g, " "), 2000);
+    const catalogId = /data-catalog="([a-z0-9-]+)"/.exec(match[1])?.[1] ?? "";
+    if (question && answer) faqs.push({ question, answer, ...(catalogId ? { catalogId } : {}) });
+  }
+  return faqs;
 }
 
 export function parseBlogDraft(value: unknown): { draft: BlogDraft } | { error: string } {
@@ -126,12 +171,6 @@ export function composeBlogHtml(post: Pick<BlogPost, "summary" | "facts" | "faqs
     parts.push(`<h2>Key facts</h2><ul>${post.facts.map((fact) => `<li>${escapeHtml(fact)}</li>`).join("")}</ul>`);
   }
   parts.push(sanitizeHtml(post.html));
-  if (post.faqs.length) {
-    parts.push("<h2>Questions people ask</h2>");
-    for (const faq of post.faqs) {
-      parts.push(`<h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p>`);
-    }
-  }
   return parts.join("");
 }
 
@@ -143,5 +182,9 @@ export function blogListing(post: BlogPost) {
     description: post.description || post.summary,
     file: "",
     publishedAt: post.publishedAt ?? undefined,
+    author: post.author || undefined,
+    tags: post.tags?.length ? post.tags : undefined,
+    categories: post.categories?.length ? post.categories : undefined,
+    keywords: post.keywords.length ? post.keywords : undefined,
   };
 }

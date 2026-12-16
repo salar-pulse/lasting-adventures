@@ -14,10 +14,7 @@ export default async function GuideAdminPage({ searchParams }: { searchParams: P
   const { saved } = await searchParams;
   return (
     <div>
-      <AdminHeading title="Guide" />
-      <p className="mb-5 max-w-2xl text-sm leading-relaxed text-muted">
-        Check the pages and trips the guide is allowed to use. Add a document or a link when it needs something that is not already on the site. Save before you leave.
-      </p>
+      <AdminHeading title="Guide" tip="Check the pages and trips the guide is allowed to use. Add a document or a link when it needs something that is not already on the site. Save before you leave." />
       {saved ? <Notice>Guide knowledge updated.</Notice> : null}
       <GuideKnowledge rows={knowledgeCatalog()} sources={readStore().knowledge.sources} />
     </div>

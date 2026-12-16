@@ -1,7 +1,8 @@
 "use client";
 
 import { saveThemeAction, type FormState } from "@/app/admin/actions";
-import { DockSave, ErrorNote, hintClass, primaryButton, secondaryButton } from "@/components/admin/ui";
+import { Tip } from "@/components/admin/tip";
+import { DockSave, ErrorNote, editorRail, primaryButton, secondaryButton } from "@/components/admin/ui";
 import { bodyFonts, bodySizes, colorTokens, defaultTheme, headingFonts, headingScales, themeVars, type Theme } from "@/lib/theme";
 import { useActionState, useState, type CSSProperties } from "react";
 
@@ -18,8 +19,10 @@ export function LookForm({ theme }: { theme: Theme }) {
       <div>
         {state.error ? <ErrorNote>{state.error}</ErrorNote> : null}
         <section>
-          <h2 className="font-serif text-2xl tracking-tight text-forest">Colors</h2>
-          <p className={hintClass}>These colors are the site. Headings, buttons, the header, cards, and page backgrounds all read from this list.</p>
+          <h2 className="font-serif text-2xl tracking-tight text-forest">
+            Colors
+            <Tip text="These colors are the site. Headings, buttons, the header, cards, and page backgrounds all read from this list." />
+          </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {colorTokens.map((token) => (
               <label key={token.id} className="flex items-center gap-3 rounded-2xl border border-line bg-card px-3 py-2">
@@ -31,8 +34,10 @@ export function LookForm({ theme }: { theme: Theme }) {
                   className="h-10 w-10 shrink-0 cursor-pointer rounded-full border border-line bg-transparent p-0.5"
                 />
                 <span className="min-w-0">
-                  <span className="block text-sm font-medium text-forest">{token.label}</span>
-                  <span className="block text-xs text-muted">{token.hint}</span>
+                  <span className="block text-sm font-medium text-forest">
+                    {token.label}
+                    <Tip text={token.hint} />
+                  </span>
                 </span>
                 <input
                   name={`color-${token.id}`}
@@ -46,8 +51,10 @@ export function LookForm({ theme }: { theme: Theme }) {
           </div>
         </section>
         <section className="mt-8">
-          <h2 className="font-serif text-2xl tracking-tight text-forest">Fonts</h2>
-          <p className={hintClass}>Body is the reading text. Headings are titles. The choice applies on every page.</p>
+          <h2 className="font-serif text-2xl tracking-tight text-forest">
+            Fonts
+            <Tip text="Body is the reading text. Headings are titles. The choice applies on every page." />
+          </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <label className="block text-sm">
               <span>Body</span>
@@ -82,8 +89,10 @@ export function LookForm({ theme }: { theme: Theme }) {
           </div>
         </section>
         <section className="mt-8">
-          <h2 className="font-serif text-2xl tracking-tight text-forest">Sizes</h2>
-          <p className={hintClass}>Text size scales the whole site. Heading size scales titles on top of that.</p>
+          <h2 className="font-serif text-2xl tracking-tight text-forest">
+            Sizes
+            <Tip text="Text size scales the whole site. Heading size scales titles on top of that." />
+          </h2>
           <fieldset className="mt-4">
             <legend className="text-sm">Text size</legend>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -122,7 +131,7 @@ export function LookForm({ theme }: { theme: Theme }) {
           </fieldset>
         </section>
       </div>
-      <aside className="lg:sticky lg:top-16">
+      <aside className={`${editorRail} lg:w-[320px]`}>
         <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.16em] text-moss">Preview</p>
         <div className="overflow-hidden rounded-3xl border border-line">
           <div style={previewStyle(draft)}>

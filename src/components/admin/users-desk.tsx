@@ -1,7 +1,8 @@
 "use client";
 
 import { changeOwnPasswordAction, createUserAction, deleteUserAction, setUserPasswordAction, setUserRoleAction, type UserFormState } from "@/app/admin/users/actions";
-import { dangerButton, ErrorNote, fieldClass, hintClass, panelBody, panelClass, panelHeading, primaryButton, secondaryButton } from "@/components/admin/ui";
+import { Tip } from "@/components/admin/tip";
+import { dangerButton, ErrorNote, fieldClass, panelBody, panelClass, panelHeading, primaryButton, secondaryButton } from "@/components/admin/ui";
 import { useActionState } from "react";
 
 type Profile = { id: string; name: string; email: string; role: "admin" | "contributor" };
@@ -46,7 +47,10 @@ function OwnPassword({ envAdmin }: { envAdmin: boolean }) {
   if (envAdmin) return null;
   return (
     <section className={panelClass}>
-      <h2 className={panelHeading}>Your password</h2>
+      <h2 className={panelHeading}>
+        Your password
+        <Tip text="At least 8 characters. Other browsers signed in as you will need this password." />
+      </h2>
       <form action={action} className={panelBody}>
         {state.error ? <ErrorNote>{state.error}</ErrorNote> : null}
         <label className="block text-sm">
@@ -63,7 +67,6 @@ function OwnPassword({ envAdmin }: { envAdmin: boolean }) {
             <input type="password" name="confirm" required minLength={8} autoComplete="new-password" className={fieldClass} />
           </label>
         </div>
-        <p className={hintClass}>At least 8 characters. Other browsers signed in as you will need this password.</p>
         <div>
           <button type="submit" className={primaryButton} disabled={pending}>
             {pending ? "Saving…" : "Change password"}
@@ -84,7 +87,12 @@ function UserRow({ user, self, lastAdmin }: { user: Profile; self: boolean; last
         <div>
           <h2 className="font-serif text-2xl tracking-tight text-forest">
             {user.name}
-            {self ? <span className="ml-2 align-middle text-xs font-sans font-medium uppercase tracking-[0.14em] text-moss">You</span> : null}
+            {self ? (
+              <span className="ml-2 align-middle text-xs font-sans font-medium uppercase tracking-[0.14em] text-moss">
+                You
+                <Tip text="Change this password in Your password, above." />
+              </span>
+            ) : null}
           </h2>
           <p className="mt-1 text-sm text-muted">{user.email}</p>
         </div>
@@ -104,9 +112,9 @@ function UserRow({ user, self, lastAdmin }: { user: Profile; self: boolean; last
           )}
         </form>
       </div>
-      {lastAdmin ? <p className={`${hintClass} mt-2`}>The studio needs one admin, so this role stays admin.</p> : null}
+      {lastAdmin ? <p className="mt-2 text-sm text-forest">Role <Tip text="The studio needs one admin, so this role stays admin." /></p> : null}
       {roleState.error ? <div className="mt-3"><ErrorNote>{roleState.error}</ErrorNote></div> : null}
-      {self ? <p className="mt-4 border-t border-line pt-4 text-sm text-muted">Change this password in Your password, above.</p> : (
+      {self ? null : (
         <form action={passwordAction} className="mt-4 grid gap-3 border-t border-line pt-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <input type="hidden" name="id" value={user.id} />
           <label className="block text-sm">
@@ -162,16 +170,20 @@ function AddUser({ needsAdmin }: { needsAdmin: boolean }) {
           </label>
         </div>
         <label className="block text-sm">
-          Role
+          <span>
+            Role
+            <Tip
+              text={
+                needsAdmin
+                  ? "The first person needs to be an admin, so someone can add people and set passwords."
+                  : "Contributors can edit the studio and change their own password. Admins can also add people, remove them, and set passwords."
+              }
+            />
+          </span>
           <select name="role" defaultValue={needsAdmin ? "admin" : "contributor"} className={fieldClass}>
             {needsAdmin ? null : <option value="contributor">Contributor</option>}
             <option value="admin">Admin</option>
           </select>
-          <span className={hintClass}>
-            {needsAdmin
-              ? "The first person needs to be an admin, so someone can add people and set passwords."
-              : "Contributors can edit the studio and change their own password. Admins can also add people, remove them, and set passwords."}
-          </span>
         </label>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-sm">

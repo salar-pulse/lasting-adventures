@@ -43,6 +43,7 @@ const sections: { prefix: string; href: string; label: string }[] = [
   { prefix: "/admin/look/", href: "/admin/look/", label: "Look" },
   { prefix: "/admin/reviews/", href: "/admin/reviews/", label: "Reviews" },
   { prefix: "/admin/guide/", href: "/admin/guide/", label: "Guide" },
+  { prefix: "/admin/booking/", href: "/admin/booking/", label: "Booking" },
   { prefix: "/admin/sitemap/", href: "/admin/sitemap/", label: "Menus" },
   { prefix: "/admin/home/", href: "/admin/home/", label: "Homepage" },
 ];

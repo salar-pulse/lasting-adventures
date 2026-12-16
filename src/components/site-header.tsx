@@ -3,7 +3,9 @@
 import { Icon } from "@/components/icon";
 import { openGuide } from "@/components/open-guide";
 import { PhoneLink } from "@/components/phone-link";
+import { SocialLinks } from "@/components/social-links";
 import { headerNav, type HeaderEntry } from "@/content/ia";
+import type { SocialLink } from "@/lib/social";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -13,10 +15,12 @@ export function SiteHeader({
   reviews,
   phoneDisplay,
   phoneTel,
+  social,
 }: {
   reviews: string;
   phoneDisplay: string;
   phoneTel: string;
+  social: SocialLink[];
 }) {
   const [open, setOpen] = useState(false);
 
@@ -36,13 +40,15 @@ export function SiteHeader({
     <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
       <div className="relative">
         <div className="border-b border-white/10 bg-forest text-paper">
-          <div className="mx-auto flex max-w-6xl items-center gap-x-6 px-4 py-2 lg:px-6">
+          <div className="mx-auto flex max-w-6xl items-center gap-x-3 px-4 py-2 lg:gap-x-6 lg:px-6">
+            <span className="w-[99px] shrink-0 sm:hidden" aria-hidden />
             <p className="hidden min-w-0 flex-1 truncate pl-[131px] text-sm leading-snug text-paper/80 lg:block">{reviews}</p>
-            <div className="ml-auto flex items-center gap-3">
-              <PhoneLink className="shrink-0 text-lg md:text-xl" phoneDisplay={phoneDisplay} phoneTel={phoneTel} />
-              <Link href="/trip-finder/" aria-label="Find a trip" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-ink shadow-sm hover:bg-[#efb43a] sm:hidden">
+            <div className="ml-auto flex min-w-0 flex-1 flex-wrap items-center justify-end gap-x-3 gap-y-1.5 sm:flex-none">
+              <PhoneLink className="order-1 shrink-0 text-lg md:text-xl" phoneDisplay={phoneDisplay} phoneTel={phoneTel} />
+              <Link href="/trip-finder/" aria-label="Find a trip" className="order-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-ink shadow-sm hover:bg-[#efb43a] sm:hidden">
                 <Icon name="search" className="h-4 w-4" />
               </Link>
+              <SocialLinks links={social} size="sm" className="order-3 sm:order-first" />
             </div>
           </div>
         </div>

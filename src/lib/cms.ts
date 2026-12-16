@@ -12,7 +12,7 @@ import longformIndex from "@/content/longform/index.json";
 import tripsJson from "@/content/trips.json";
 import { orgHomePage } from "@/content/org-site";
 import { collections } from "@/content/site";
-import { publishedBlogPosts } from "@/lib/blog";
+import { getBlogPost, publishedBlogPosts } from "@/lib/blog";
 import { blogListing } from "@/lib/blog-format";
 import { isStoredTrip, readStore, type OfficePatch } from "@/lib/content-store";
 import { destinationName, typeLabel } from "@/lib/format";
@@ -22,6 +22,7 @@ import { readHomeSections, type HomeSection } from "@/lib/home-sections";
 import { parseTripLayout, type TripLayout } from "@/lib/trip-layout";
 import { featuredTripIds, featuredTrips, resolveHomepage } from "@/lib/homepage";
 import { hostedPictureUrl } from "@/lib/hosted-picture";
+import { defaultSocialLinks, normalizeSocialLinks, type SocialLink } from "@/lib/social";
 import { isOrgSite } from "@/lib/site-mode";
 import type { CollectionDef, Crumb, PageDef, Trip } from "@/lib/types";
 import { cache } from "react";
@@ -89,6 +90,10 @@ export const getOrg = cache(() => {
   return next;
 });
 
+export function getSocialLinks(): SocialLink[] {
+  return normalizeSocialLinks(readStore().org.social) ?? defaultSocialLinks;
+}
+
 export const getAllTrips = cache(() => {
   const byId = new Map<string, Trip>();
   for (const trip of trips) byId.set(trip.id, trip);
@@ -105,6 +110,13 @@ export type LongformMeta = {
   file: string;
   seoTitle?: string;
   publishedAt?: string;
+  author?: string;
+  tags?: string[];
+  categories?: string[];
+  keywords?: string[];
+  image?: string;
+  imageAlt?: string;
+  modifiedAt?: string;
 };
 
 const longform = [...(longformIndex as LongformMeta[]), ...(journalIndex as LongformMeta[])];
@@ -114,7 +126,9 @@ export function getLongformIndex() {
 }
 
 export function getJournalPosts() {
-  const posts = longform.filter((entry) => entry.path.startsWith("/blog/") && !isHidden(entry.path));
+  const posts = longform
+    .filter((entry) => entry.path.startsWith("/blog/") && !isHidden(entry.path))
+    .map((entry) => getLongformMeta(entry.path) ?? entry);
   const seen = new Set(posts.map((entry) => entry.path));
   for (const post of publishedBlogPosts()) {
     const item = blogListing(post);
@@ -141,20 +155,34 @@ export function pageSearch(path: string) {
   };
 }
 
+function blogSlug(path: string) {
+  if (!path.startsWith("/blog/")) return "";
+  const slug = path.slice("/blog/".length);
+  return slug && !slug.includes("/") ? slug : "";
+}
+
 export function getLongformMeta(path: string) {
   const key = normalizePath(path);
-  const entry = longform.find((item) => item.path === key) ?? null;
-  if (!entry) {
-    const studio = publishedBlogPosts().find((post) => blogListing(post).path === key);
-    if (studio && !isHidden(key)) return blogListing(studio);
-  }
+  const seeded = longform.find((item) => item.path === key) ?? null;
+  const slug = blogSlug(key);
+  const saved = slug ? getBlogPost(slug) : null;
+  const listing = saved && saved.status === "published" && !isHidden(key) ? blogListing(saved) : null;
+  const entry: LongformMeta | null = seeded ?? (listing ? { ...listing } : null);
+  if (!entry) return null;
   const patch = contentPatch(key);
-  if (!entry || !patch) return entry;
   return {
     ...entry,
-    title: patch.title || entry.title,
-    description: patch.description || entry.description,
-    seoTitle: patch.seoTitle || undefined,
+    title: patch?.title || saved?.title || entry.title,
+    description: patch?.description || saved?.description || entry.description,
+    seoTitle: patch?.seoTitle || saved?.seoTitle || entry.seoTitle,
+    publishedAt: saved?.publishedAt || entry.publishedAt,
+    author: saved && saved.author !== undefined ? saved.author || undefined : entry.author,
+    tags: saved?.tags ?? entry.tags,
+    categories: saved?.categories ?? entry.categories,
+    keywords: saved ? saved.keywords : entry.keywords,
+    image: patch?.shareImage || entry.image,
+    imageAlt: patch?.shareImageAlt || entry.imageAlt,
+    modifiedAt: saved ? saved.updatedAt.slice(0, 10) : entry.modifiedAt,
   };
 }
 

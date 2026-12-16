@@ -2,7 +2,7 @@
 
 import { hasAdminSession } from "@/lib/admin-auth";
 import { deleteBlogPost, getBlogPost, saveBlogPost } from "@/lib/blog";
-import { blogPath, cleanLine, slugify, type BlogPost } from "@/lib/blog-format";
+import { blogPath, cleanLine, publishedDay, slugify, termList, type BlogPost } from "@/lib/blog-format";
 import { getLongformIndex, publicPaths } from "@/lib/cms";
 import { htmlHasContent, sanitizeHtml } from "@/lib/rich-html";
 import { isOrgSite } from "@/lib/site-mode";
@@ -44,15 +44,22 @@ function factsFrom(value: string) {
 }
 
 function faqsFrom(formData: FormData) {
-  const questions = formData.getAll("faqQuestion");
-  const answers = formData.getAll("faqAnswer");
+  let raw: unknown;
+  try {
+    raw = JSON.parse(String(formData.get("faqs") ?? "[]"));
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(raw)) return [];
   const faqs: BlogPost["faqs"] = [];
-  for (let index = 0; index < questions.length; index += 1) {
-    const question = cleanLine(questions[index], 160);
-    const answer = cleanLine(answers[index], 420);
+  for (const item of raw) {
+    const record = item as { question?: unknown; answer?: unknown; catalogId?: unknown };
+    const question = cleanLine(record?.question, 240);
+    const answer = sanitizeHtml(String(record?.answer ?? "")).slice(0, 20000);
+    const catalogId = cleanLine(record?.catalogId, 96);
     if (!question || !answer) continue;
-    faqs.push({ question, answer });
-    if (faqs.length === 5) break;
+    faqs.push({ question, answer, ...(catalogId && /^[a-z0-9-]+$/.test(catalogId) ? { catalogId } : {}) });
+    if (faqs.length === 30) break;
   }
   return faqs;
 }
@@ -88,6 +95,7 @@ export async function saveBlogAction(_state: BlogFormState, formData: FormData):
     if (!seoTitle || !description || !summary) return { error: "Add a search title, description, and short summary before publishing." };
   }
 
+  const publishedOn = publishedDay(text(formData, "publishedAt"));
   const post: BlogPost = {
     slug: slugValue,
     title,
@@ -100,7 +108,10 @@ export async function saveBlogAction(_state: BlogFormState, formData: FormData):
     faqs: faqsFrom(formData),
     html,
     status: intent,
-    publishedAt: intent === "published" ? existing?.publishedAt || pacificDay() : existing?.publishedAt ?? null,
+    author: cleanLine(text(formData, "author"), 80),
+    tags: termList(text(formData, "tags")),
+    categories: termList(text(formData, "categories")),
+    publishedAt: publishedOn || (intent === "published" ? existing?.publishedAt || pacificDay() : existing?.publishedAt ?? null),
     updatedAt: new Date().toISOString(),
   };
   saveBlogPost(post, isOrgSite() ? { section: "journal", sub: "Blog" } : { section: "about", sub: "Field Guide" }, existing?.slug);

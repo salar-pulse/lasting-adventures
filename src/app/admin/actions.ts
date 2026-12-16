@@ -9,7 +9,7 @@ import { ENV_ADMIN_ID, authenticateStudioUser, studioHasAdmin, studioUserCount }
 import { STUDIO_SITE_COOKIE, type SiteKind } from "@/lib/site-host";
 import { cookies } from "next/headers";
 import { getBlogPost } from "@/lib/blog";
-import type { BlogPost } from "@/lib/blog-format";
+import { cleanLine, publishedDay, termList, type BlogPost } from "@/lib/blog-format";
 import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getOrg, getPage, getTripLayout, normalizePath, publicPaths } from "@/lib/cms";
 import { audiences, createPage, deleteCreatedPage, difficulties, hidePath, readStore, restorePath, saveContent, saveKnowledge, saveOffice, savePlacement, saveStoryPage, saveTheme, setIndexed, upsertTrip, type ContentPatch, type OfficePatch, type Placement } from "@/lib/content-store";
 import { readSearchFields } from "@/lib/search-meta";
@@ -23,11 +23,13 @@ import { parseHomeSections } from "@/lib/home-sections";
 import type { HomepageSettings } from "@/lib/homepage";
 import { layoutHasSections, parseTripLayout, storyHtml, type TripLayout, type TripModule } from "@/lib/trip-layout";
 import { isOrgSite } from "@/lib/site-mode";
+import { socialLinksFromForm } from "@/lib/social";
 import { bodyFonts, bodySizes, colorTokens, defaultTheme, headingFonts, headingScales, type Theme } from "@/lib/theme";
 import { addressLocked, studioPage, visualBody } from "@/lib/studio-pages";
 import { blogPostSlug, studioEditHref } from "@/lib/studio-nav";
 import type { Area, Audience, BookingMode, DestinationId, Difficulty, Trip, TripStatus, TripType, XolaOption } from "@/lib/types";
-import { alignDepartures, createXolaExperience, xolaKey } from "@/lib/xola";
+import { xolaFieldPatch } from "@/lib/xola-catalog";
+import { alignDepartures, createXolaExperience, updateXolaExperience, xolaKey } from "@/lib/xola";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -164,8 +166,13 @@ export async function saveOfficeAction(_state: FormState, formData: FormData): P
   if (!heroImage) return { error: "The homepage image address is required." };
   if (!permitLine) return { error: "The permit line is required." };
   if (!xolaSeller) return { error: "The Xola seller id is required." };
+  const social = socialLinksFromForm(
+    formData.getAll("socialPlatform").map((value) => String(value)),
+    formData.getAll("socialHref").map((value) => String(value)),
+  );
+  if ("error" in social) return { error: social.error };
 
-  const patch: OfficePatch = { phoneDisplay, phoneTel, email, street, locality, region, postalCode, reviews, heroImage, permitLine, xolaSeller };
+  const patch: OfficePatch = { phoneDisplay, phoneTel, email, street, locality, region, postalCode, reviews, heroImage, permitLine, xolaSeller, social: social.links };
   saveOffice(patch);
   revalidatePath("/", "layout");
   redirect("/admin/office/?saved=1");
@@ -329,6 +336,34 @@ export async function saveTripAction(_state: FormState, formData: FormData): Pro
   let xolaFlag = "";
   let xolaDetail = "";
   let xolaAdded = 0;
+  let createdListing = false;
+  if (!trip.xolaId && !existing?.xolaId && trip.booking === "scheduled" && xolaKey()) {
+    const created = await createXolaExperience({
+      sellerId: getOrg().xolaSeller,
+      name: trip.name,
+      summary: trip.summary,
+      description: trip.seoDescription || trip.summary,
+      price: trip.priceFrom ?? 0,
+      durationDays: trip.durationDays,
+    });
+    if (created.ok) {
+      trip.xolaId = created.id;
+      createdListing = true;
+      xolaFlag = "created";
+    } else {
+      xolaFlag = "created-error";
+      xolaDetail = created.error;
+    }
+  } else if (existing?.xolaId && trip.xolaId === existing.xolaId && xolaKey()) {
+    const patch = xolaFieldPatch(existing, trip);
+    if (patch) {
+      const updated = await updateXolaExperience(trip.xolaId, patch);
+      if (!updated.ok) {
+        xolaFlag = "error";
+        xolaDetail = updated.error;
+      }
+    }
+  }
   if (trip.xolaId && layout && xolaKey()) {
     const aligned = await alignDepartures({
       experienceId: trip.xolaId,
@@ -350,6 +385,7 @@ export async function saveTripAction(_state: FormState, formData: FormData): Pro
       xolaDetail = aligned.error;
     }
   }
+  if (createdListing) xolaFlag = xolaFlag === "error" ? "created-error" : "created";
 
   upsertTrip(trip, homepage, articleHtml === undefined ? null : { path, html: articleHtml }, layout);
   setIndexed(path, search.search.indexed, existing?.path);
@@ -416,6 +452,21 @@ function tripXolaHref(id: string, xola: string, extra?: { added?: number; detail
 
 function sanitizeLayout(layout: TripLayout): TripLayout {
   return { ...layout, modules: layout.modules.map(sanitizeModule) };
+}
+
+function faqsFromLayout(layout: TripLayout): BlogPost["faqs"] {
+  const module = layout.modules.find((item) => item.type === "faqs" && !item.hidden);
+  if (!module || module.type !== "faqs") return [];
+  const faqs: BlogPost["faqs"] = [];
+  for (const item of module.items) {
+    const question = cleanLine(item.question, 240);
+    const answer = sanitizeHtml(item.answer).slice(0, 20000);
+    const catalogId = item.catalogId && /^[a-z0-9-]+$/.test(item.catalogId) ? item.catalogId : "";
+    if (!question || !answer) continue;
+    faqs.push({ question, answer, ...(catalogId ? { catalogId } : {}) });
+    if (faqs.length === 30) break;
+  }
+  return faqs;
 }
 
 function sanitizeModule(module: TripModule): TripModule {
@@ -540,6 +591,7 @@ export async function saveStoryAction(_state: FormState, formData: FormData): Pr
   if (slug) {
     const existing = currentSlug ? getBlogPost(currentSlug) : null;
     const status = text(formData, "status") === "draft" ? "draft" : "published";
+    const publishedOn = publishedDay(text(formData, "publishedAt"));
     post = {
       slug,
       title,
@@ -549,10 +601,13 @@ export async function saveStoryAction(_state: FormState, formData: FormData): Pr
       topic: existing?.topic ?? "",
       summary: search.search.llmSummary,
       facts: existing?.facts ?? [],
-      faqs: existing?.faqs ?? [],
+      faqs: faqsFromLayout(layout),
       html: htmlHasContent(story) ? story : existing?.html || "<p></p>",
       status,
-      publishedAt: status === "published" ? existing?.publishedAt || getLongformMeta(from)?.publishedAt || pacificDay() : existing?.publishedAt ?? null,
+      author: cleanLine(text(formData, "author"), 80),
+      tags: termList(text(formData, "tags")),
+      categories: termList(text(formData, "categories")),
+      publishedAt: publishedOn || (status === "published" ? existing?.publishedAt || getLongformMeta(from)?.publishedAt || pacificDay() : existing?.publishedAt ?? null),
       updatedAt: new Date().toISOString(),
     };
   }

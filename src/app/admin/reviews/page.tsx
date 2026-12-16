@@ -1,7 +1,7 @@
 import { ReviewManager } from "@/components/admin/review-manager";
 import { ReviewsDesk } from "@/components/admin/reviews-desk";
 import { TripadvisorManager } from "@/components/admin/tripadvisor-manager";
-import { AdminHeading, Notice, ledeClass } from "@/components/admin/ui";
+import { AdminHeading, Notice } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/admin-auth";
 import { reviewPageChoices } from "@/lib/review-page-choices";
 import { googlePlacesConfigured, googleReviewRecord } from "@/lib/google-reviews";
@@ -24,10 +24,7 @@ export default async function ReviewsPage({
 
   return (
     <div>
-      <AdminHeading title="Reviews" />
-      <p className={ledeClass}>
-        Turn a review on to include it in the homepage rotation. Open a review to also show it on other pages. Google and Tripadvisor stay separate.
-      </p>
+      <AdminHeading title="Reviews" tip="Turn a review on to include it in the homepage rotation. Open a review to also show it on other pages. Google and Tripadvisor stay separate." />
       {notice ? <Notice>{notice}</Notice> : null}
       <ReviewsDesk
         initial={query.ta != null || query.updated != null || query.place === "ta" ? "tripadvisor" : "google"}

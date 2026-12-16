@@ -4,7 +4,7 @@ import { OrgFooter } from "@/components/org-footer";
 import { OrgHeader } from "@/components/org-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { getOrg } from "@/lib/cms";
+import { getOrg, getSocialLinks } from "@/lib/cms";
 import { organizationJsonLd } from "@/lib/seo";
 import { readStore } from "@/lib/content-store";
 import { siteFontClass } from "@/lib/site-fonts";
@@ -42,6 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const organization = getOrg();
+  const social = getSocialLinks();
   const nonprofit = isOrgSite();
   const theme = readStore().theme;
   return (
@@ -58,9 +59,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <PublicChrome
           header={
             nonprofit ? (
-              <OrgHeader phoneDisplay={organization.phoneDisplay} phoneTel={organization.phoneTel} />
+              <OrgHeader phoneDisplay={organization.phoneDisplay} phoneTel={organization.phoneTel} social={social} />
             ) : (
-              <SiteHeader reviews={organization.reviews} phoneDisplay={organization.phoneDisplay} phoneTel={organization.phoneTel} />
+              <SiteHeader reviews={organization.reviews} phoneDisplay={organization.phoneDisplay} phoneTel={organization.phoneTel} social={social} />
             )
           }
           footer={nonprofit ? <OrgFooter /> : <SiteFooter />}

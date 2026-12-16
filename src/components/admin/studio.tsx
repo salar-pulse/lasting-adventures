@@ -24,12 +24,14 @@ const contentNav: NavItem[] = [
 const siteNav: NavItem[] = [
   { href: "/admin/look/", label: "Look" },
   { href: "/admin/office/", label: "Contact" },
+  { href: "/admin/booking/", label: "Booking" },
   { href: "/admin/sitemap/", label: "Menus" },
   { href: "/admin/guide/", label: "Guide" },
 ];
 
 export function Studio({
   children,
+  nonprofit = false,
   previewHref = "/",
   commands = [],
   account,
@@ -41,9 +43,10 @@ export function Studio({
   account: { href: string; label: string; who: string };
 }) {
   const pathname = usePathname();
+  const siteItems = siteNav.filter((item) => !(nonprofit && item.href === "/admin/booking/"));
   const groups: { label: string; items: NavItem[] }[] = [
     { label: "Content", items: contentNav },
-    { label: "Site", items: [...siteNav, { href: account.href, label: account.label }] },
+    { label: "Site", items: [...siteItems, { href: account.href, label: account.label }] },
   ];
   const [open, setOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);

@@ -4,6 +4,7 @@ import { createMediaFolderAction, deleteMediaFolderAction, moveMediaAction, rena
 import { MediaNameFields, resolvedPark, type MediaNameDraft } from "@/components/admin/media-name-fields";
 import { MediaUploader } from "@/components/admin/media-uploader";
 import { assignSequence, buildMediaFileName, PARKS, parseMediaFileName, shootDateToInput, titleFromFileName, todayInputDate } from "@/lib/media-name";
+import { Tip } from "@/components/admin/tip";
 import { linkClass, panelClass, primaryButton, searchField, secondaryButton } from "@/components/admin/ui";
 import Link from "next/link";
 import { useActionState, useEffect, useMemo, useState } from "react";
@@ -401,10 +402,12 @@ function RenamePicture({ picture, names, onPreview }: { picture: Picture; names:
       <p className={`break-all font-mono text-xs leading-relaxed ${preview ? "text-pine" : "text-muted"}`}>
         {preview ?? "Add a park, date, trip code, and title."}
       </p>
-      {local ? null : <p className="text-xs leading-relaxed text-muted">Saving copies this picture into the library and points the site at the new name.</p>}
-      <button type="submit" disabled={pending || !preview} className={primaryButton}>
-        {pending ? "Saving…" : local ? "Save name" : "Use this name"}
-      </button>
+      <span className="inline-flex items-center">
+        <button type="submit" disabled={pending || !preview} className={primaryButton}>
+          {pending ? "Saving…" : local ? "Save name" : "Use this name"}
+        </button>
+        {local ? null : <Tip text="Saving copies this picture into the library and points the site at the new name." />}
+      </span>
       {state.error ? <p className="text-sm text-clay">{state.error}</p> : null}
     </form>
   );

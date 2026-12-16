@@ -5,7 +5,19 @@
     "seoTitle": "Where to See Sequoias in Yosemite National Park",
     "description": "Discover where to see sequoias in Yosemite National Park. Explore Mariposa, Tuolumne, and Merced Groves, with visitor tips.",
     "publishedAt": "2026-11-10",
-    "file": "where-to-see-sequoias-in-yosemite.html"
+    "file": "where-to-see-sequoias-in-yosemite.html",
+    "author": "Kara",
+    "tags": [
+      "Sequoias",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Sequoias",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/11/Family-in-front-of-fallen-sequoia.jpg",
+    "imageAlt": "family in front of roots of a giant sequoia",
+    "modifiedAt": "2026-11-10"
   },
   {
     "path": "/blog/summer-camp-2026-a-season-of-adventure",
@@ -13,7 +25,22 @@
     "seoTitle": "Summer Camp 2026: A Season of Adventure",
     "description": "Explore highlights from Lasting Adventures' 2026 summer camp program in Yosemite and Olympic, from unforgettable hikes to forever friendship.",
     "publishedAt": "2026-10-26",
-    "file": "summer-camp-2026-a-season-of-adventure.html"
+    "file": "summer-camp-2026-a-season-of-adventure.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Summer camp"
+    ],
+    "categories": [
+      "Backpacking",
+      "Summer Camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Summer camp"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/10/20260805_195609.jpg",
+    "modifiedAt": "2026-10-26"
   },
   {
     "path": "/blog/how-hard-is-half-dome-in-a-day-actually",
@@ -21,7 +48,22 @@
     "seoTitle": "How Hard Is Half Dome in a Day, Actually?",
     "description": "What exactly makes hiking Half Dome in a day so challenging? We break down why this bucket-list hike is so hard.",
     "publishedAt": "2026-09-22",
-    "file": "how-hard-is-half-dome-in-a-day-actually.html"
+    "file": "how-hard-is-half-dome-in-a-day-actually.html",
+    "author": "Kara",
+    "tags": [
+      "Half Dome",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Day Hikes",
+      "Half Dome"
+    ],
+    "keywords": [
+      "Half Dome",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/09/Descending-Half-Dome-Cables.jpg",
+    "modifiedAt": "2026-09-22"
   },
   {
     "path": "/blog/beyond-yosemite-valley-5-places-to-explore-in-yosemite-national-park",
@@ -29,7 +71,18 @@
     "seoTitle": "Beyond Yosemite Valley: 5 Places to Explore in Yosemite",
     "description": "Whether it's your first or fiftieth time in Yosemite, these destinations beyond Yosemite Valley deserve exploration.",
     "publishedAt": "2026-09-22",
-    "file": "beyond-yosemite-valley-5-places-to-explore-in-yosemite-national-park.html"
+    "file": "beyond-yosemite-valley-5-places-to-explore-in-yosemite-national-park.html",
+    "author": "Kara",
+    "tags": [
+      "Hiking",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Hiking",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/09/May-Lake.jpg",
+    "modifiedAt": "2026-09-22"
   },
   {
     "path": "/blog/10-things-to-know-before-your-first-backpacking-trip",
@@ -37,7 +90,19 @@
     "seoTitle": "10 Things to Know Before Your First Backpacking Trip",
     "description": "Learning to backpack doesn't have to be challenging. Check out 10 things we wish people knew before backpacking for the first time.",
     "publishedAt": "2026-09-22",
-    "file": "10-things-to-know-before-your-first-backpacking-trip.html"
+    "file": "10-things-to-know-before-your-first-backpacking-trip.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking"
+    ],
+    "categories": [
+      "Backpacking"
+    ],
+    "keywords": [
+      "Backpacking"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/09/backpackers-in-Olympic.jpg",
+    "modifiedAt": "2026-09-22"
   },
   {
     "path": "/blog/7-hikes-you-have-to-do-when-visiting-yosemite",
@@ -45,7 +110,18 @@
     "seoTitle": "7 Hikes You Have to Do When Visiting Yosemite",
     "description": "Yosemite has 800 miles of trails, making it hard to decide what to hike. We break down the 7 hikes you have to do when visiting Yosemite.",
     "publishedAt": "2026-09-21",
-    "file": "7-hikes-you-have-to-do-when-visiting-yosemite.html"
+    "file": "7-hikes-you-have-to-do-when-visiting-yosemite.html",
+    "author": "Kara",
+    "tags": [
+      "Hiking",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Hiking",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/09/DSC02393.jpg",
+    "modifiedAt": "2026-09-21"
   },
   {
     "path": "/blog/what-to-hike-if-you-dont-get-half-dome-permits",
@@ -53,7 +129,23 @@
     "seoTitle": "What to Hike if You Don’t Get Half Dome Permits",
     "description": "So you didn't get Half Dome permits...again. These hikes will make you forget about that dome and get swept away by the views.",
     "publishedAt": "2026-04-27",
-    "file": "what-to-hike-if-you-dont-get-half-dome-permits.html"
+    "file": "what-to-hike-if-you-dont-get-half-dome-permits.html",
+    "author": "Kara",
+    "tags": [
+      "Hiking",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Day Hikes",
+      "Yosemite Valley"
+    ],
+    "keywords": [
+      "Hiking",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/04/Hoffmann-Summit.jpg",
+    "imageAlt": "Man relaxing on the summit of Mt Hoffmann with Half Dome in the background.",
+    "modifiedAt": "2026-04-27"
   },
   {
     "path": "/blog/planning-a-yosemite-hiking-trip-5-must-know-tips-for-2026",
@@ -61,7 +153,22 @@
     "seoTitle": "Planning a Yosemite Hiking Trip: 5 Must-Know Tips for 2026",
     "description": "Planning a hiking trip to Yosemite National Park? Discover 5 tips on permits, weather, trails, and safety to make the most of your adventure.",
     "publishedAt": "2026-03-28",
-    "file": "planning-a-yosemite-hiking-trip-5-must-know-tips-for-2026.html"
+    "file": "planning-a-yosemite-hiking-trip-5-must-know-tips-for-2026.html",
+    "author": "Kara",
+    "tags": [
+      "Hiking",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Yosemite Valley"
+    ],
+    "keywords": [
+      "Hiking",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/03/Vernal-fall-from-above.jpeg",
+    "imageAlt": "Vernal Fall viewed from above.",
+    "modifiedAt": "2026-03-28"
   },
   {
     "path": "/blog/admin-spotlight-meet-scott-founder-and-executive-director",
@@ -69,7 +176,10 @@
     "seoTitle": "Admin Spotlight: Meet Scott, Founder and Executive Director",
     "description": "Meet Lasting Adventures founder Scott Gehrman and learn how his passion for the outdoors shaped a leading Yosemite backpacking company.",
     "publishedAt": "2026-03-28",
-    "file": "admin-spotlight-meet-scott-founder-and-executive-director.html"
+    "file": "admin-spotlight-meet-scott-founder-and-executive-director.html",
+    "author": "Kara",
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/03/IMG_0583.jpg",
+    "modifiedAt": "2026-03-28"
   },
   {
     "path": "/blog/all-about-animals-in-joshua-tree-wildlife-to-watch-for",
@@ -77,7 +187,19 @@
     "seoTitle": "All About Animals in Joshua Tree: Wildlife to Watch For",
     "description": "Joshua Tree has a wide variety of animals that the everyday visitor might miss. Check out what you might see if you keep your eyes peeled.",
     "publishedAt": "2026-03-08",
-    "file": "all-about-animals-in-joshua-tree-wildlife-to-watch-for.html"
+    "file": "all-about-animals-in-joshua-tree-wildlife-to-watch-for.html",
+    "author": "Kara",
+    "tags": [
+      "animals",
+      "Joshua Tree National Park"
+    ],
+    "keywords": [
+      "animals",
+      "Joshua Tree National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/03/Desert-Tortoise-Joshua-Tree.jpg",
+    "imageAlt": "Desert Tortoise, Joshua Tree National Park, California USA",
+    "modifiedAt": "2026-03-08"
   },
   {
     "path": "/blog/a-day-in-the-life-of-our-summer-camp-backpacking-trips",
@@ -85,7 +207,27 @@
     "seoTitle": "A Day in the Life of Our Summer Camp Backpacking Trips",
     "description": "Curious what a day looks like on summer camp backpacking trips? Get a look at routines, hiking, and camp life with Lasting Adventures.",
     "publishedAt": "2026-02-06",
-    "file": "a-day-in-the-life-of-our-summer-camp-backpacking-trips.html"
+    "file": "a-day-in-the-life-of-our-summer-camp-backpacking-trips.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Backpacking",
+      "Summer Camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/02/Kids-backpacking-in-Olympic.jpg",
+    "imageAlt": "Kids looking back in front of a blue lake and mountains in Olympic National Park",
+    "modifiedAt": "2026-02-06"
   },
   {
     "path": "/blog/10-best-hikes-in-joshua-tree-national-park",
@@ -93,7 +235,17 @@
     "seoTitle": "10 Best Hikes in Joshua Tree National Park",
     "description": "Discover the ten best hikes in Joshua Tree National Park, including trail mileage, elevation gain, and what makes each hike unique.",
     "publishedAt": "2026-02-05",
-    "file": "10-best-hikes-in-joshua-tree-national-park.html"
+    "file": "10-best-hikes-in-joshua-tree-national-park.html",
+    "author": "Kara",
+    "tags": [
+      "Joshua Tree National Park"
+    ],
+    "keywords": [
+      "Joshua Tree National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/02/Joshua-Tree-Cover.jpg",
+    "imageAlt": "Joshua Tree rocks",
+    "modifiedAt": "2026-02-05"
   },
   {
     "path": "/blog/admin-spotlight-meet-will-operations-director",
@@ -101,7 +253,10 @@
     "seoTitle": "Admin Spotlight: Meet Will, Operations Director",
     "description": "Get to know Will, and discover how his work as Operations Director helps create seamless, meaningful backpacking experiences.",
     "publishedAt": "2026-01-25",
-    "file": "admin-spotlight-meet-will-operations-director.html"
+    "file": "admin-spotlight-meet-will-operations-director.html",
+    "author": "Kara",
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/01/PXL_20250912_202651577.jpg",
+    "modifiedAt": "2026-01-25"
   },
   {
     "path": "/blog/top-5-backpacking-summer-camps-for-teens",
@@ -109,7 +264,26 @@
     "seoTitle": "Top 5 Backpacking Summer Camps for Teens",
     "description": "From Yosemite to Olympic National Park, discover the top 5 backpacking summer camps for teens and watch as adventure unfolds.",
     "publishedAt": "2026-01-09",
-    "file": "top-5-backpacking-summer-camps-for-teens.html"
+    "file": "top-5-backpacking-summer-camps-for-teens.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Backpacking",
+      "Summer Camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/01/Young-Women-Backpacking-Summer-Camp-Yosemite.jpg",
+    "modifiedAt": "2026-01-09"
   },
   {
     "path": "/blog/all-about-animals-in-olympic-national-park-wildlife-to-watch-for",
@@ -117,7 +291,19 @@
     "seoTitle": "Olympic National Park Wildlife: Animals to Watch For",
     "description": "Find out what wildlife you might encounter in Olympic National Park, and what to do if you spot animals during your visit.",
     "publishedAt": "2026-01-09",
-    "file": "all-about-animals-in-olympic-national-park-wildlife-to-watch-for.html"
+    "file": "all-about-animals-in-olympic-national-park-wildlife-to-watch-for.html",
+    "author": "Kara",
+    "tags": [
+      "Olympic National Park",
+      "wildlife"
+    ],
+    "keywords": [
+      "Olympic National Park",
+      "wildlife"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2026/01/Blacktail-Deer.jpeg",
+    "imageAlt": "blacktail deer stands in a green forest in Olympic National Park",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/outdoor-education-learning-beyond-the-classroom",
@@ -125,7 +311,20 @@
     "seoTitle": "Outdoor Education: Learning Beyond the Classroom",
     "description": "Discover why the outdoor classroom matters and how experiential learning helps students grow academically, socially, and emotionally.",
     "publishedAt": "2025-12-02",
-    "file": "outdoor-education-learning-beyond-the-classroom.html"
+    "file": "outdoor-education-learning-beyond-the-classroom.html",
+    "author": "Kara",
+    "tags": [
+      "Olympic National Park",
+      "Outdoor Education",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Olympic National Park",
+      "Outdoor Education",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/12/Kanyon-Archer-Half-Dome.jpg",
+    "modifiedAt": "2025-12-02"
   },
   {
     "path": "/blog/eco-friendly-travel-how-to-minimize-impact-on-national-parks",
@@ -133,7 +332,16 @@
     "seoTitle": "Eco-Friendly Travel Tips for National Parks",
     "description": "Explore how to travel responsibly in America's national parks with eco-friendly adventure tips and Leave No Trace principles.",
     "publishedAt": "2025-12-02",
-    "file": "eco-friendly-travel-how-to-minimize-impact-on-national-parks.html"
+    "file": "eco-friendly-travel-how-to-minimize-impact-on-national-parks.html",
+    "author": "Kara",
+    "tags": [
+      "Leave No Trace"
+    ],
+    "keywords": [
+      "Leave No Trace"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/12/group-in-front-of-trees.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/admin-spotlight-meet-hannah-olympic-site-director",
@@ -141,7 +349,16 @@
     "seoTitle": "Admin Spotlight: Meet Hannah, Olympic Site Director",
     "description": "Get to know the people behind the brand. Find out how Lasting Adventures' Olympic Site Director, Hannah, got her start in the outdoors.",
     "publishedAt": "2025-11-23",
-    "file": "admin-spotlight-meet-hannah-olympic-site-director.html"
+    "file": "admin-spotlight-meet-hannah-olympic-site-director.html",
+    "author": "Kara",
+    "tags": [
+      "Olympic National Park"
+    ],
+    "keywords": [
+      "Olympic National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/11/BDBC59CF-E310-4E60-AA58-1ABBB1F75DE6_1_105_c.jpeg",
+    "modifiedAt": "2025-11-23"
   },
   {
     "path": "/blog/all-about-animals-in-yosemite-wildlife-to-watch-for",
@@ -149,7 +366,21 @@
     "seoTitle": "All About Animals in Yosemite: Wildlife to Watch For",
     "description": "Find out what kind of animals you might see when visiting Yosemite National Park and what to do when you see them.",
     "publishedAt": "2025-11-22",
-    "file": "all-about-animals-in-yosemite-wildlife-to-watch-for.html"
+    "file": "all-about-animals-in-yosemite-wildlife-to-watch-for.html",
+    "author": "Kara",
+    "tags": [
+      "animals",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Yosemite Valley"
+    ],
+    "keywords": [
+      "animals",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/11/animals-in-yosemite-two-deer.jpg",
+    "modifiedAt": "2025-11-22"
   },
   {
     "path": "/blog/what-does-ai-have-to-say-about-yosemite-national-park",
@@ -157,7 +388,18 @@
     "seoTitle": "What Does AI Have to Say About Yosemite National Park?",
     "description": "We consulted AI to see what it had to say about Yosemite National Park. Here's what we learned about all the landmarks.",
     "publishedAt": "2025-11-12",
-    "file": "what-does-ai-have-to-say-about-yosemite-national-park.html"
+    "file": "what-does-ai-have-to-say-about-yosemite-national-park.html",
+    "author": "Kara",
+    "tags": [
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/11/View-of-Half-Dome-Yosemite.jpg",
+    "modifiedAt": "2025-11-12"
   },
   {
     "path": "/blog/best-yosemite-olympic-backpacking-trips-of-2025",
@@ -165,7 +407,26 @@
     "seoTitle": "Best Yosemite & Olympic Backpacking Trips of 2025",
     "description": "Explore the best Yosemite & Olympic backpacking trips of 2025 and start planning your 2026 guided trip with Lasting Adventures today!",
     "publishedAt": "2025-11-05",
-    "file": "best-yosemite-olympic-backpacking-trips-of-2025.html"
+    "file": "best-yosemite-olympic-backpacking-trips-of-2025.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Guide service",
+      "Olympic National Park",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Backpacking",
+      "Guide Service"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Guide service",
+      "Olympic National Park",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/11/DSCF7285.jpg",
+    "modifiedAt": "2025-11-05"
   },
   {
     "path": "/blog/best-of-lasting-adventures-summer-camp-season-2025-recap",
@@ -173,7 +434,26 @@
     "seoTitle": "Best of Lasting Adventures Summer Camp Season – 2025 Recap",
     "description": "Check out the highlights from our 2025 Summer Camp backpacking season in Yosemite and Olympic National Parks!",
     "publishedAt": "2025-10-09",
-    "file": "best-of-lasting-adventures-summer-camp-season-2025-recap.html"
+    "file": "best-of-lasting-adventures-summer-camp-season-2025-recap.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Backpacking",
+      "Summer Camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/10/IMG_6167-1.jpg",
+    "modifiedAt": "2025-11-14"
   },
   {
     "path": "/blog/why-late-summer-2025-is-the-best-time-to-visit-yosemite-in-years",
@@ -181,7 +461,23 @@
     "seoTitle": "Why Late Summer 2025 Is the Best Time for Yosemite",
     "description": "Late summer is approaching, one of the best times to visit Yosemite. Here's why now is the perfect time to experience the park.",
     "publishedAt": "2025-08-13",
-    "file": "why-late-summer-2025-is-the-best-time-to-visit-yosemite-in-years.html"
+    "file": "why-late-summer-2025-is-the-best-time-to-visit-yosemite-in-years.html",
+    "author": "Kara",
+    "tags": [
+      "fall",
+      "Yosemite"
+    ],
+    "categories": [
+      "Backpacking",
+      "Guide Service",
+      "Yosemite Valley"
+    ],
+    "keywords": [
+      "fall",
+      "Yosemite"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/08/Valley-View-in-fall.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/meet-your-guide-chris",
@@ -189,7 +485,16 @@
     "seoTitle": "Meet Your Guide: Chris",
     "description": "Get to know our guides at Lasting Adventures in this ongoing series. This edition: meet backpacking guide Chris.",
     "publishedAt": "2025-07-13",
-    "file": "meet-your-guide-chris.html"
+    "file": "meet-your-guide-chris.html",
+    "author": "Kara",
+    "tags": [
+      "guides"
+    ],
+    "keywords": [
+      "guides"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/07/IMG_2665.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/meet-your-guide-anna",
@@ -197,7 +502,10 @@
     "seoTitle": "Meet Your Guide: Anna",
     "description": "Get to know our guides at Lasting Adventures in this ongoing series. This edition: meet backpacking guide Anna.",
     "publishedAt": "2025-07-13",
-    "file": "meet-your-guide-anna.html"
+    "file": "meet-your-guide-anna.html",
+    "author": "Kara",
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/07/1000009050.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/meet-your-guide-maggie",
@@ -205,7 +513,16 @@
     "seoTitle": "Meet Your Guide: Maggie",
     "description": "Get to know our guides at Lasting Adventures in this ongoing series. This edition: meet backpacking guide Maggie.",
     "publishedAt": "2025-07-11",
-    "file": "meet-your-guide-maggie.html"
+    "file": "meet-your-guide-maggie.html",
+    "author": "Kara",
+    "tags": [
+      "guides"
+    ],
+    "keywords": [
+      "guides"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/07/LA4.jpeg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/guide-spotlight-jack",
@@ -213,7 +530,16 @@
     "seoTitle": "Guide Spotlight: Meet Jack",
     "description": "Get to know our guides at Lasting Adventures in this ongoing spotlight series. This edition: meet backpacking guide Jack.",
     "publishedAt": "2025-07-11",
-    "file": "guide-spotlight-jack.html"
+    "file": "guide-spotlight-jack.html",
+    "author": "Kara",
+    "tags": [
+      "guides"
+    ],
+    "keywords": [
+      "guides"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/07/DSC_0705.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/meet-your-guide-janus",
@@ -221,7 +547,18 @@
     "seoTitle": "Meet Your Guide: Janus Nelson",
     "description": "Get to know our guides at Lasting Adventures in this ongoing series. This edition: meet backpacking guide Janus Nelson.",
     "publishedAt": "2025-06-26",
-    "file": "meet-your-guide-janus.html"
+    "file": "meet-your-guide-janus.html",
+    "author": "Kara",
+    "tags": [
+      "guides",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "guides",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/06/Janus-GuideSpotlightPhoto-Malaysia.jpeg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/guide-spotlight-meet-olivia-hockley-rodes",
@@ -229,7 +566,18 @@
     "seoTitle": "Guide Spotlight: Meet Olivia Hockley-Rodes",
     "description": "Get to know some of our spectacular guides at Lasting Adventures with this ongoing series: Meet Your Guide: Olivia Hockley-Rodes.",
     "publishedAt": "2025-06-16",
-    "file": "guide-spotlight-meet-olivia-hockley-rodes.html"
+    "file": "guide-spotlight-meet-olivia-hockley-rodes.html",
+    "author": "Kara",
+    "tags": [
+      "guides",
+      "Olympic National Park"
+    ],
+    "keywords": [
+      "guides",
+      "Olympic National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/06/image0.jpeg",
+    "modifiedAt": "2025-06-16"
   },
   {
     "path": "/blog/how-to-get-to-olympic-national-park",
@@ -237,7 +585,16 @@
     "seoTitle": "How to Get to Olympic National Park",
     "description": "Olympic National Park may be remote, but there are many ways to get there. Choose from plane, bus, ferry, car, or foot!",
     "publishedAt": "2025-06-16",
-    "file": "how-to-get-to-olympic-national-park.html"
+    "file": "how-to-get-to-olympic-national-park.html",
+    "author": "Chris Hubach",
+    "tags": [
+      "Olympic National Park"
+    ],
+    "keywords": [
+      "Olympic National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/12/Olympic-Mountains.jpg",
+    "modifiedAt": "2025-06-16"
   },
   {
     "path": "/blog/meet-your-guide-rowan-knight",
@@ -245,7 +602,21 @@
     "seoTitle": "Meet Your Guide: Rowan Knight | Profile",
     "description": "Get to know our guides at Lasting Adventures in this ongoing series. This edition: meet backpacking guide Rowan Knight.",
     "publishedAt": "2025-06-02",
-    "file": "meet-your-guide-rowan-knight.html"
+    "file": "meet-your-guide-rowan-knight.html",
+    "author": "Kara",
+    "tags": [
+      "guides",
+      "Yosemite"
+    ],
+    "categories": [
+      "Backpacking"
+    ],
+    "keywords": [
+      "guides",
+      "Yosemite"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/06/IMG_3997.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/half-dome-equipment-essentials",
@@ -253,7 +624,10 @@
     "seoTitle": "Half Dome Equipment List: Guide-Approved Essentials",
     "description": "Half Dome Equipment List: We've guided thousands of guest to the summit of Half Dome over the years. Here's what is essential for the summit.",
     "publishedAt": "2025-05-14",
-    "file": "half-dome-equipment-essentials.html"
+    "file": "half-dome-equipment-essentials.html",
+    "author": "LAadmin1253",
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/10/half-dome-equipment-lists.jpg",
+    "modifiedAt": "2025-05-14"
   },
   {
     "path": "/blog/top-ten-waterfalls-in-yosemite-you-have-to-see",
@@ -261,7 +635,21 @@
     "seoTitle": "Top Ten Waterfalls in Yosemite You Have to See",
     "description": "Yosemite is a land of waterfalls. Check out some of the best in our Top Ten Waterfalls You Have to See in Yosemite list!",
     "publishedAt": "2025-05-13",
-    "file": "top-ten-waterfalls-in-yosemite-you-have-to-see.html"
+    "file": "top-ten-waterfalls-in-yosemite-you-have-to-see.html",
+    "author": "Kara",
+    "tags": [
+      "waterfalls",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Yosemite Valley"
+    ],
+    "keywords": [
+      "waterfalls",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/05/PXL_20230629_031049707.MP-2.jpg",
+    "modifiedAt": "2025-05-13"
   },
   {
     "path": "/blog/ten-essential-tips-for-beginner-backpackers",
@@ -269,7 +657,19 @@
     "seoTitle": "Ten Essential Tips for Beginner Backpackers",
     "description": "Have you wanted to start backpacking but are too overwhelmed? Here are ten tips to help all beginner backpackers!",
     "publishedAt": "2025-05-13",
-    "file": "ten-essential-tips-for-beginner-backpackers.html"
+    "file": "ten-essential-tips-for-beginner-backpackers.html",
+    "author": "Chris Hubach",
+    "tags": [
+      "Backpacking"
+    ],
+    "categories": [
+      "Backpacking"
+    ],
+    "keywords": [
+      "Backpacking"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/05/1Z7A8380.jpg",
+    "modifiedAt": "2025-05-13"
   },
   {
     "path": "/blog/meet-the-guide-chloe-huggins",
@@ -277,7 +677,18 @@
     "seoTitle": "Meet the Guide: Chloe Huggins",
     "description": "Get to know our guides at Lasting Adventures in this ongoing series. This edition: meet backpacking guide Chloe Huggins.",
     "publishedAt": "2025-05-13",
-    "file": "meet-the-guide-chloe-huggins.html"
+    "file": "meet-the-guide-chloe-huggins.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "guides"
+    ],
+    "keywords": [
+      "Backpacking",
+      "guides"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/05/image1.jpeg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/meet-the-guide-caroline-shipley",
@@ -285,7 +696,18 @@
     "seoTitle": "Meet the Guide: Caroline Shipley",
     "description": "Get to know some of our spectacular guides at Lasting Adventures with this ongoing series: Meet the Guide: Caroline Shipley.",
     "publishedAt": "2025-05-13",
-    "file": "meet-the-guide-caroline-shipley.html"
+    "file": "meet-the-guide-caroline-shipley.html",
+    "author": "Kara",
+    "tags": [
+      "guides",
+      "Olympic National Park"
+    ],
+    "keywords": [
+      "guides",
+      "Olympic National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/05/Copy-of-IMG_2347.jpg",
+    "modifiedAt": "2025-05-13"
   },
   {
     "path": "/blog/why-you-should-do-a-guided-backpacking-trip",
@@ -293,7 +715,24 @@
     "seoTitle": "Why You Should Do a Guided Backpacking Trip",
     "description": "Have you been considering signing up for a guided backpacking trip but hesitating on taking the leap? We'll share why you should go for it!",
     "publishedAt": "2025-05-11",
-    "file": "why-you-should-do-a-guided-backpacking-trip.html"
+    "file": "why-you-should-do-a-guided-backpacking-trip.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Guide service",
+      "guided backpacking trip"
+    ],
+    "categories": [
+      "Backpacking",
+      "Guide Service"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Guide service",
+      "guided backpacking trip"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/05/Copy-of-Copy-of-IMG_3361.jpg",
+    "modifiedAt": "2025-05-27"
   },
   {
     "path": "/blog/yosemite-reservation-system-what-to-know-how-to-avoid-hassles",
@@ -301,7 +740,25 @@
     "seoTitle": "Yosemite Reservation System: What You Need to Know",
     "description": "Yosemite just announced its peak-hour reservation system for 2025 — here's what you need to know about the Yosemite reservation system before you visit.",
     "publishedAt": "2025-05-06",
-    "file": "yosemite-reservation-system-what-to-know-how-to-avoid-hassles.html"
+    "file": "yosemite-reservation-system-what-to-know-how-to-avoid-hassles.html",
+    "author": "Kara",
+    "tags": [
+      "Reservation System",
+      "Yosemite",
+      "Yosemite National Park",
+      "Yosemite Reservations"
+    ],
+    "categories": [
+      "Yosemite Valley"
+    ],
+    "keywords": [
+      "Reservation System",
+      "Yosemite",
+      "Yosemite National Park",
+      "Yosemite Reservations"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/05/IMG_1430-2-2.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/meet-the-guide-sarah-alley",
@@ -309,7 +766,16 @@
     "seoTitle": "Meet the Guide: Sarah Alley | Guide Profile",
     "description": "Get to know our guides at Lasting Adventures in this ongoing series. This edition: meet backpacking guide Sarah Alley.",
     "publishedAt": "2025-04-29",
-    "file": "meet-the-guide-sarah-alley.html"
+    "file": "meet-the-guide-sarah-alley.html",
+    "author": "Kara",
+    "tags": [
+      "guides"
+    ],
+    "keywords": [
+      "guides"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/02/20200711_085252-2.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/meet-the-guide-eli-flaim",
@@ -317,7 +783,16 @@
     "seoTitle": "Meet the Guide: Eli Flaim | Lasting Adventures Guide Profile",
     "description": "Get to know some of our spectacular guides at Lasting Adventures with this ongoing series: Meet the Guide! This edition: Eli Flaim.",
     "publishedAt": "2025-04-29",
-    "file": "meet-the-guide-eli-flaim.html"
+    "file": "meet-the-guide-eli-flaim.html",
+    "author": "Kara",
+    "tags": [
+      "guides"
+    ],
+    "keywords": [
+      "guides"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/01/Copy-of-IMG_2004.jpg",
+    "modifiedAt": "2025-05-08"
   },
   {
     "path": "/blog/half-dome-faq",
@@ -325,7 +800,10 @@
     "seoTitle": "Half Dome FAQ: Permits, Gear & Timing",
     "description": "Your Half Dome FAQ answered: when to hike, what gear to bring, and how to get cable permits through the Recreation.gov lottery for day hikes and backpacking.",
     "publishedAt": "2025-04-29",
-    "file": "half-dome-faq.html"
+    "file": "half-dome-faq.html",
+    "author": "LAadmin1253",
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/11/half-dome-faq.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/best-adventure-camps-in-the-west",
@@ -333,7 +811,30 @@
     "seoTitle": "Best Adventure Camps in the West",
     "description": "Looking for the best adventure camps in the West? Discover Lasting Adventures — where outdoor skills, leadership, and lifelong memories are made.",
     "publishedAt": "2025-04-28",
-    "file": "best-adventure-camps-in-the-west.html"
+    "file": "best-adventure-camps-in-the-west.html",
+    "author": "Kara",
+    "tags": [
+      "adventurecamp",
+      "adventuresummercamp",
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Backpacking",
+      "Summer Camp"
+    ],
+    "keywords": [
+      "adventurecamp",
+      "adventuresummercamp",
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/04/IMG_8224.jpg",
+    "modifiedAt": "2025-04-28"
   },
   {
     "path": "/blog/yosemite-valley-backpackers-campground-a-vital-component-for-many-backpackers-in-yosemite",
@@ -341,7 +842,10 @@
     "seoTitle": "Yosemite Valley Backpackers Campground Guide",
     "description": "The Yosemite Valley Backpackers Campground is fully open in 2025. Learn why this no-reservation, first/last-night camp is vital for wilderness backpackers.",
     "publishedAt": "2025-04-20",
-    "file": "yosemite-valley-backpackers-campground-a-vital-component-for-many-backpackers-in-yosemite.html"
+    "file": "yosemite-valley-backpackers-campground-a-vital-component-for-many-backpackers-in-yosemite.html",
+    "author": "Trevor",
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/04/yosemite-tent.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/finding-campsites-in-yosemite",
@@ -349,7 +853,23 @@
     "seoTitle": "Finding Campsites in Yosemite",
     "description": "Figuring out what campsites in Yosemite to stay at can be perplexing. We'll break down all the options and their benefits for you.",
     "publishedAt": "2025-04-15",
-    "file": "finding-campsites-in-yosemite.html"
+    "file": "finding-campsites-in-yosemite.html",
+    "author": "Kara",
+    "tags": [
+      "Camping",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Yosemite Valley"
+    ],
+    "keywords": [
+      "Camping",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/04/IMG_8186.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/olympic-national-park-backpacking-permits-complete-guide",
@@ -357,7 +877,21 @@
     "seoTitle": "Olympic National Park Backpacking Permits Complete Guide",
     "description": "A complete guide to securing backpacking permits in Olympic National Park. From trail selection to Leave No Trace!",
     "publishedAt": "2025-04-07",
-    "file": "olympic-national-park-backpacking-permits-complete-guide.html"
+    "file": "olympic-national-park-backpacking-permits-complete-guide.html",
+    "author": "Chris Hubach",
+    "tags": [
+      "Backpacking",
+      "Olympic National Park"
+    ],
+    "categories": [
+      "Backpacking"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Olympic National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/11/Copy-of-IMG_8596-2.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/backpacking-tips-for-women-gear-grit-getting-out-there",
@@ -365,7 +899,19 @@
     "seoTitle": "Backpacking Tips for Women: Gear, Grit & Getting Out There",
     "description": "Ready to start backpacking but don't know where to start? Check out our list of the best backpacking tips for women!",
     "publishedAt": "2025-04-06",
-    "file": "backpacking-tips-for-women-gear-grit-getting-out-there.html"
+    "file": "backpacking-tips-for-women-gear-grit-getting-out-there.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking"
+    ],
+    "categories": [
+      "Backpacking"
+    ],
+    "keywords": [
+      "Backpacking"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/04/Backpacking-Women.jpg",
+    "modifiedAt": "2025-04-06"
   },
   {
     "path": "/blog/embracing-diversity-in-the-outdoors",
@@ -373,7 +919,18 @@
     "seoTitle": "Embracing Diversity in the Outdoors",
     "description": "Embracing diversity in the outdoors has many benefits from conservation to stewardship for future generations.",
     "publishedAt": "2025-03-13",
-    "file": "embracing-diversity-in-the-outdoors.html"
+    "file": "embracing-diversity-in-the-outdoors.html",
+    "author": "Kara",
+    "tags": [
+      "diversity",
+      "outdoors"
+    ],
+    "keywords": [
+      "diversity",
+      "outdoors"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/03/IMG_8746.jpg",
+    "modifiedAt": "2025-07-01"
   },
   {
     "path": "/blog/olympic-national-park-youth-trips",
@@ -381,7 +938,24 @@
     "seoTitle": "Olympic National Park Youth Trips",
     "description": "There are so many options for Olympic National Park youth trips out there. We highlight the best choices for your child!",
     "publishedAt": "2025-03-07",
-    "file": "olympic-national-park-youth-trips.html"
+    "file": "olympic-national-park-youth-trips.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp"
+    ],
+    "categories": [
+      "Backpacking",
+      "Summer Camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/03/Copy-of-IMG_5520.jpg",
+    "modifiedAt": "2025-03-07"
   },
   {
     "path": "/blog/five-of-the-most-famous-thru-hikes-in-the-united-states",
@@ -389,7 +963,20 @@
     "seoTitle": "Five of the Most Famous Thru-Hikes in the United States",
     "description": "If you've ever been curious about what a 'thru-hike' is, we'll lay it all out for you, including the most popular thru-hikes in the US.",
     "publishedAt": "2025-02-13",
-    "file": "five-of-the-most-famous-thru-hikes-in-the-united-states.html"
+    "file": "five-of-the-most-famous-thru-hikes-in-the-united-states.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking"
+    ],
+    "categories": [
+      "Backpacking"
+    ],
+    "keywords": [
+      "Backpacking"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/02/GOPR0514-2.jpg",
+    "imageAlt": "DCIM100GOPROGOPR0514.JPG",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/lodging-options-in-yosemite-national-park",
@@ -397,7 +984,18 @@
     "seoTitle": "Lodging Options in Yosemite National Park",
     "description": "There are many places to stay when visiting Yosemite National Park. We highlight the best lodging options from backpacking to the Ahwahnee.",
     "publishedAt": "2025-02-10",
-    "file": "lodging-options-in-yosemite-national-park.html"
+    "file": "lodging-options-in-yosemite-national-park.html",
+    "author": "Kara",
+    "tags": [
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/02/backpacking-yosemite.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/rei-adventures-cancellation-special",
@@ -405,7 +1003,10 @@
     "seoTitle": "REI Adventures Cancellation? Save 20% With Us",
     "description": "Had a trip cancelled by REI Adventures? Lasting Adventures offers 20% off guided multi-day backpacking trips in Yosemite, Olympic, and Joshua Tree parks.",
     "publishedAt": "2025-01-30",
-    "file": "rei-adventures-cancellation-special.html"
+    "file": "rei-adventures-cancellation-special.html",
+    "author": "LAadmin1253",
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/01/REI-Adventures-Cancellations.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/what-to-do-in-yosemite-with-a-family",
@@ -413,7 +1014,26 @@
     "seoTitle": "What to do in Yosemite With a Family",
     "description": "Heading to Yosemite with your Family? Check out our guide on the top things to do with families of all ages and adventure levels!",
     "publishedAt": "2025-01-26",
-    "file": "what-to-do-in-yosemite-with-a-family.html"
+    "file": "what-to-do-in-yosemite-with-a-family.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "family backpacking",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Family Trips",
+      "Guide Service"
+    ],
+    "keywords": [
+      "Backpacking",
+      "family backpacking",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/01/Tenaya-Lake.jpg",
+    "modifiedAt": "2025-01-26"
   },
   {
     "path": "/blog/half-dome-hike-everything-you-need-to-know",
@@ -421,7 +1041,27 @@
     "seoTitle": "Half Dome Hike: Everything You Need to Know",
     "description": "Want to do the Half Dome hike? This guide will give you all the information you need to know! From history to permits, this covers it all!",
     "publishedAt": "2025-01-14",
-    "file": "half-dome-hike-everything-you-need-to-know.html"
+    "file": "half-dome-hike-everything-you-need-to-know.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Half Dome",
+      "Hiking",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Backpacking",
+      "Day Hikes",
+      "Half Dome"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Half Dome",
+      "Hiking",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/01/Half-Dome.jpg",
+    "modifiedAt": "2026-02-05"
   },
   {
     "path": "/blog/experience-the-magic-of-yosemite-in-winter",
@@ -429,7 +1069,25 @@
     "seoTitle": "Yosemite in Winter - Experience the Magic!",
     "description": "Yosemite in winter is a magical experience that everyone should check out. We're sharing the best spots for this time of year!",
     "publishedAt": "2025-01-11",
-    "file": "experience-the-magic-of-yosemite-in-winter.html"
+    "file": "experience-the-magic-of-yosemite-in-winter.html",
+    "author": "Kara",
+    "tags": [
+      "Hiking",
+      "winter",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Day Hikes"
+    ],
+    "keywords": [
+      "Hiking",
+      "winter",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2025/01/DSCF1475-2.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/john-muir-trail-thru-hike-alternatives",
@@ -437,7 +1095,21 @@
     "seoTitle": "John Muir Trail Thru-Hike Alternatives",
     "description": "So you didn't get permits for the John Muir Trail...again. Don't despair! There are many stunning thru-hike options in California to explore!",
     "publishedAt": "2024-12-18",
-    "file": "john-muir-trail-thru-hike-alternatives.html"
+    "file": "john-muir-trail-thru-hike-alternatives.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Thru-hike"
+    ],
+    "categories": [
+      "Backpacking"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Thru-hike"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/12/IMG_20220715_143342.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/celebrating-15-years-of-adventure-with-lasting-adventures-guide-service",
@@ -445,7 +1117,27 @@
     "seoTitle": "15 Years of Adventure with Lasting Adventures Guide Service",
     "description": "Lasting Adventures guide service had an amazing summer in our national parks! Here are our favorite moments from Yosemite and Olympic!",
     "publishedAt": "2024-11-12",
-    "file": "celebrating-15-years-of-adventure-with-lasting-adventures-guide-service.html"
+    "file": "celebrating-15-years-of-adventure-with-lasting-adventures-guide-service.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Guide service",
+      "Olympic National Park",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Backpacking",
+      "Guide Service"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Guide service",
+      "Olympic National Park",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/11/20240904_191339.jpg",
+    "imageAlt": "The sun setting on top of Half Dome.",
+    "modifiedAt": "2024-11-12"
   },
   {
     "path": "/blog/best-of-lasting-adventures-summer-camp-for-2024",
@@ -453,7 +1145,27 @@
     "seoTitle": "Best of Lasting Adventures Summer Camp for 2024",
     "description": "Highlights from our 2024 season! Get a sneak peek of what it looks like to go on a Lasting Adventures Summer Camp trip!",
     "publishedAt": "2024-10-24",
-    "file": "best-of-lasting-adventures-summer-camp-for-2024.html"
+    "file": "best-of-lasting-adventures-summer-camp-for-2024.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Backpacking",
+      "Summer Camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/10/IMG_2938.jpg",
+    "imageAlt": "Kids doing handstands on the beach in Olympic National Park.",
+    "modifiedAt": "2025-05-09"
   },
   {
     "path": "/blog/ten-best-day-hikes-in-yosemite",
@@ -461,7 +1173,22 @@
     "seoTitle": "Ten Best Day Hikes in Yosemite",
     "description": "With 800 miles of trails it can be difficult to pick the best. Read on for the ten best day hikes in Yosemite and plan a trip today!",
     "publishedAt": "2024-10-13",
-    "file": "ten-best-day-hikes-in-yosemite.html"
+    "file": "ten-best-day-hikes-in-yosemite.html",
+    "author": "Kara",
+    "tags": [
+      "Hiking",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Day Hikes"
+    ],
+    "keywords": [
+      "Hiking",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/01/Copy-of-IMG_20230916_173723.jpg",
+    "imageAlt": "a list of the best day hikes in yosemite national park",
+    "modifiedAt": "2024-10-14"
   },
   {
     "path": "/blog/yosemite-plants-with-a-purpose",
@@ -469,7 +1196,16 @@
     "seoTitle": "Yosemite: Plants with a Purpose",
     "description": "Learn how to identify common Yosemite plants found in the park's meadows. Each one has a history of use by the native Ahwahnechee people.",
     "publishedAt": "2024-08-11",
-    "file": "yosemite-plants-with-a-purpose.html"
+    "file": "yosemite-plants-with-a-purpose.html",
+    "author": "Kara",
+    "tags": [
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/08/1200cover.jpg",
+    "modifiedAt": "2025-07-18"
   },
   {
     "path": "/blog/where-to-stay-in-and-around-olympic-national-park",
@@ -477,7 +1213,13 @@
     "seoTitle": "Where to Stay in and Around Olympic National Park",
     "description": "Struggling to decide where to stay in and around Olympic National Park? Read this comprehensive guide to its best accommodation options.",
     "publishedAt": "2024-07-07",
-    "file": "where-to-stay-in-and-around-olympic-national-park.html"
+    "file": "where-to-stay-in-and-around-olympic-national-park.html",
+    "author": "Chris Hubach",
+    "categories": [
+      "Backpacking"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/12/shutterstock_2110866806.jpg",
+    "modifiedAt": "2024-07-07"
   },
   {
     "path": "/blog/get-to-know-professional-adventure-guide-ian-fairchild",
@@ -485,7 +1227,29 @@
     "seoTitle": "Get to Know Professional Adventure Guide: Ian Fairchild",
     "description": "Understand what it means to work in the outdoor adventure industry by reading about Ian Fairchild, a guide for Lasting Adventures.",
     "publishedAt": "2024-07-02",
-    "file": "get-to-know-professional-adventure-guide-ian-fairchild.html"
+    "file": "get-to-know-professional-adventure-guide-ian-fairchild.html",
+    "author": "Kara",
+    "tags": [
+      "adventure guide",
+      "Backpacking",
+      "Summer camp",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Backpacking",
+      "Summer Camp"
+    ],
+    "keywords": [
+      "adventure guide",
+      "Backpacking",
+      "Summer camp",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/07/cover.jpg",
+    "imageAlt": "Ian Fairchild on a Mist Falls guide trip.",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/half-dome-myths-vs-realities",
@@ -493,7 +1257,10 @@
     "seoTitle": "Half Dome Myths vs Realities",
     "description": "We debunk some commonly-held Half Dome myths and explain the realities behind one of Yosemite's most iconic landmarks.",
     "publishedAt": "2024-04-01",
-    "file": "half-dome-myths-vs-realities.html"
+    "file": "half-dome-myths-vs-realities.html",
+    "author": "LAadmin1253",
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/11/half-doe-myths-vs-realities.jpg",
+    "modifiedAt": "2026-02-05"
   },
   {
     "path": "/blog/best-outdoor-summer-camps-in-washington",
@@ -501,7 +1268,24 @@
     "seoTitle": "Best Outdoor Summer Camps in Washington",
     "description": "Looking for the best outdoor summer camps in Washington to send your kid to? We've highlighted some of the best the state has to offer!",
     "publishedAt": "2024-03-14",
-    "file": "best-outdoor-summer-camps-in-washington.html"
+    "file": "best-outdoor-summer-camps-in-washington.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp"
+    ],
+    "categories": [
+      "Backpacking",
+      "Summer Camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/03/Outdoor-Summer-Camp-in-Washington.jpg",
+    "modifiedAt": "2025-05-13"
   },
   {
     "path": "/blog/best-outdoor-summer-camps-in-california",
@@ -509,7 +1293,24 @@
     "seoTitle": "Best Outdoor Summer Camps in California",
     "description": "Wondering what outdoor summer camps in California to send your child to? We cover all the best options for you to make your decision easy!",
     "publishedAt": "2024-03-14",
-    "file": "best-outdoor-summer-camps-in-california.html"
+    "file": "best-outdoor-summer-camps-in-california.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Backpacking",
+      "Summer Camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/03/6-Day-Youth-High-Country-Adventure.jpg",
+    "modifiedAt": "2024-03-18"
   },
   {
     "path": "/blog/the-benefits-of-an-all-female-backpacking-trip",
@@ -517,7 +1318,22 @@
     "seoTitle": "The Benefits of an All-Female Backpacking Trip",
     "description": "Explore the benefits of an all-female backpacking trip. Reconnect to nature, challenge your limits, and creating lasting memories.",
     "publishedAt": "2024-03-01",
-    "file": "the-benefits-of-an-all-female-backpacking-trip.html"
+    "file": "the-benefits-of-an-all-female-backpacking-trip.html",
+    "author": "Chris Hubach",
+    "tags": [
+      "All-female",
+      "Backpacking"
+    ],
+    "categories": [
+      "Backpacking"
+    ],
+    "keywords": [
+      "All-female",
+      "Backpacking"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/12/IMG_0681.jpg",
+    "imageAlt": "Two ladies stand at the edge of a cliff with their hands on their hips looking out at the grand scenery.",
+    "modifiedAt": "2024-03-25"
   },
   {
     "path": "/blog/best-summer-camp-locations-in-washington",
@@ -525,7 +1341,17 @@
     "seoTitle": "Best Summer Camp Locations in Washington",
     "description": "If you're looking for the best summer camp locations in Washington to send your child, look no further! We've highlighted the best for you!",
     "publishedAt": "2024-02-28",
-    "file": "best-summer-camp-locations-in-washington.html"
+    "file": "best-summer-camp-locations-in-washington.html",
+    "author": "Kara",
+    "tags": [
+      "Olympic National Park",
+      "Summer camp"
+    ],
+    "categories": [
+      "Summer Camp"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/02/YA-Coast.jpeg",
+    "modifiedAt": "2024-03-15"
   },
   {
     "path": "/blog/best-summer-camp-locations-in-california",
@@ -533,7 +1359,19 @@
     "seoTitle": "Best Summer Camp Locations in California",
     "description": "Finding the best summer camp locations in California is hard since it is a large state. We have narrowed the search to the top four places.",
     "publishedAt": "2024-02-19",
-    "file": "best-summer-camp-locations-in-california.html"
+    "file": "best-summer-camp-locations-in-california.html",
+    "author": "Kara",
+    "tags": [
+      "Summer camp"
+    ],
+    "categories": [
+      "Summer Camp"
+    ],
+    "keywords": [
+      "Summer camp"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/02/IMG_1670.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/olympic-national-park-climate-and-conditions-faq",
@@ -541,7 +1379,10 @@
     "seoTitle": "Olympic National Park: Climate and Conditions FAQ",
     "description": "A list of frequently asked questions (FAQs) to help you navigate the park's ever-changing climate and conditions.",
     "publishedAt": "2024-02-01",
-    "file": "olympic-national-park-climate-and-conditions-faq.html"
+    "file": "olympic-national-park-climate-and-conditions-faq.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/02/UNADJUSTEDNONRAW_thumb_25a3.jpg",
+    "modifiedAt": "2025-07-16"
   },
   {
     "path": "/blog/half-dome-day-hike-vs-backpacking",
@@ -549,7 +1390,10 @@
     "seoTitle": "Half Dome Day Hike vs Backpacking: Choose Your Adventure",
     "description": "Half Dome day hike vs backpacking: Deciding which option is best depends on what kind of Yosemite Adventure you seek!",
     "publishedAt": "2024-01-30",
-    "file": "half-dome-day-hike-vs-backpacking.html"
+    "file": "half-dome-day-hike-vs-backpacking.html",
+    "author": "LAadmin1253",
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/10/half-dome-day-hike-vs-backpacking.jpg",
+    "modifiedAt": "2026-02-10"
   },
   {
     "path": "/blog/psychological-benefits-of-outdoor-summer-camp",
@@ -557,7 +1401,22 @@
     "seoTitle": "The Psychological Benefits of Outdoor Summer Camp",
     "description": "Wondering if it's a good idea to send your child away to Summer Camp? We'll share the psychological benefits of sending your youth to camp!",
     "publishedAt": "2024-01-23",
-    "file": "psychological-benefits-of-outdoor-summer-camp.html"
+    "file": "psychological-benefits-of-outdoor-summer-camp.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Summer camp"
+    ],
+    "categories": [
+      "Summer Camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Summer camp"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/01/1A42A518-449B-4283-8DBA-83FB227F3948-7984-0000024B1C8F84FA.jpg",
+    "imageAlt": "Two kids splashing water in a lake.",
+    "modifiedAt": "2024-01-24"
   },
   {
     "path": "/blog/2023-guide-service-backpacking-highlights",
@@ -565,7 +1424,27 @@
     "seoTitle": "2023 Guide Service Backpacking Highlights",
     "description": "Lasting Adventures' guide service backpacking trips are an EXCELLENT way to spend summer vacay! Proof is in the pictures!",
     "publishedAt": "2024-01-17",
-    "file": "2023-guide-service-backpacking-highlights.html"
+    "file": "2023-guide-service-backpacking-highlights.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Olympic Guide Service",
+      "Olympic National Park",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Backpacking"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Olympic Guide Service",
+      "Olympic National Park",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/01/Copy-of-IMG_1772.jpg",
+    "modifiedAt": "2025-05-09"
   },
   {
     "path": "/blog/conquering-half-dome-training-tips",
@@ -573,7 +1452,10 @@
     "seoTitle": "Conquering Half Dome: Training Tips",
     "description": "For most hikers, summiting Half Dome takes some preparation. Here's a Half Dome Training Plan to help prepare you for this beast of a hike!",
     "publishedAt": "2024-01-08",
-    "file": "conquering-half-dome-training-tips.html"
+    "file": "conquering-half-dome-training-tips.html",
+    "author": "LAadmin1253",
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/12/half-dome-training-tips.jpg",
+    "modifiedAt": "2025-05-08"
   },
   {
     "path": "/blog/5-most-popular-backpacking-routes-in-olympic-national-park",
@@ -581,7 +1463,22 @@
     "seoTitle": "Most Popular Backpacking Trips in Olympic - Our Top 5 Picks",
     "description": "Embark on an unforgettable journey through Olympic National Park with our guide to the five most popular backpacking trips.",
     "publishedAt": "2024-01-01",
-    "file": "5-most-popular-backpacking-routes-in-olympic-national-park.html"
+    "file": "5-most-popular-backpacking-routes-in-olympic-national-park.html",
+    "author": "Chris Hubach",
+    "tags": [
+      "Backpacking",
+      "Olympic National Park"
+    ],
+    "categories": [
+      "Backpacking"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Olympic National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2024/01/Copy-of-IMG_1132.jpg",
+    "imageAlt": "Backpackers in front of Heart Lake.",
+    "modifiedAt": "2024-01-02"
   },
   {
     "path": "/blog/2023-backpacking-summer-camp-trips-highlights",
@@ -589,7 +1486,25 @@
     "seoTitle": "2023 Backpacking Summer Camp Trips Highlights",
     "description": "Follow this photographic journey through the best highlights from Lasting Adventures' Backpacking Summer Camp trips!",
     "publishedAt": "2023-12-28",
-    "file": "2023-backpacking-summer-camp-trips-highlights.html"
+    "file": "2023-backpacking-summer-camp-trips-highlights.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Summer Camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Olympic National Park",
+      "Summer camp",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/12/Copy-of-IMG_2536.jpg",
+    "modifiedAt": "2023-12-28"
   },
   {
     "path": "/blog/best-time-to-visit-olympic-national-park",
@@ -597,7 +1512,16 @@
     "seoTitle": "Best Time to Visit Olympic National Park",
     "description": "The best time to visit Olympic National Park: spring for wildflowers, summer for activities, fall for foliage, and winter for sports.",
     "publishedAt": "2023-12-13",
-    "file": "best-time-to-visit-olympic-national-park.html"
+    "file": "best-time-to-visit-olympic-national-park.html",
+    "author": "Chris Hubach",
+    "tags": [
+      "Olympic National Park"
+    ],
+    "keywords": [
+      "Olympic National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/12/best-time-of-year-to-visit-olympic-national-park.jpg",
+    "modifiedAt": "2023-12-13"
   },
   {
     "path": "/blog/best-time-of-year-to-hike-half-dome",
@@ -605,7 +1529,23 @@
     "seoTitle": "When is the Best Time of Year to Hike Half Dome?",
     "description": "The best time of year to hike Half Dome depends on what kind of adventure you're looking for. Here's a breakdown of each season.",
     "publishedAt": "2023-12-11",
-    "file": "best-time-of-year-to-hike-half-dome.html"
+    "file": "best-time-of-year-to-hike-half-dome.html",
+    "author": "LAadmin1253",
+    "tags": [
+      "Half Dome",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Half Dome"
+    ],
+    "keywords": [
+      "Half Dome",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/10/best-time-of-year-to-hike-half-dome.jpg",
+    "modifiedAt": "2026-02-05"
   },
   {
     "path": "/blog/top-ten-gifts-to-get-your-outdoorsy-friend",
@@ -613,7 +1553,16 @@
     "seoTitle": "Outdoorsy Gifts: Top Ten Gifts to Get Your Outdoorsy Friend",
     "description": "Have an adventurous friend, spouse, or kid and don't know what to give them? We've listed the top ten gifts to get your outdoorsy friend!",
     "publishedAt": "2023-12-04",
-    "file": "top-ten-gifts-to-get-your-outdoorsy-friend.html"
+    "file": "top-ten-gifts-to-get-your-outdoorsy-friend.html",
+    "author": "Kara",
+    "tags": [
+      "Gifts"
+    ],
+    "keywords": [
+      "Gifts"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/12/20190611_150103.jpg",
+    "modifiedAt": "2025-12-02"
   },
   {
     "path": "/blog/five-best-day-hikes-in-olympic-national-park",
@@ -621,7 +1570,19 @@
     "seoTitle": "Best Hikes in Olympic National Park",
     "description": "Discover the 5 best day hikes in Olympic National Park: From Hoh River Trail's rainforests to Maiden Peak's alpine vistas.",
     "publishedAt": "2023-11-29",
-    "file": "five-best-day-hikes-in-olympic-national-park.html"
+    "file": "five-best-day-hikes-in-olympic-national-park.html",
+    "author": "Chris Hubach",
+    "tags": [
+      "Olympic National Park"
+    ],
+    "categories": [
+      "Day Hikes"
+    ],
+    "keywords": [
+      "Olympic National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/11/shutterstock_109849673-1.jpg",
+    "modifiedAt": "2025-05-09"
   },
   {
     "path": "/blog/why-you-should-visit-joshua-tree-national-park",
@@ -629,7 +1590,17 @@
     "seoTitle": "Why You Should Visit Joshua Tree National Park",
     "description": "From starry skies to crazy cool rock formations, learn why you should want to visit Joshua Tree National Park!",
     "publishedAt": "2023-10-30",
-    "file": "why-you-should-visit-joshua-tree-national-park.html"
+    "file": "why-you-should-visit-joshua-tree-national-park.html",
+    "author": "Kara",
+    "tags": [
+      "Joshua Tree National Park"
+    ],
+    "keywords": [
+      "Joshua Tree National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/10/IMG_6208-1.jpeg",
+    "imageAlt": "Joshua Tree silhouette at sunset",
+    "modifiedAt": "2024-01-30"
   },
   {
     "path": "/blog/yosemite-fall-backpacking-the-season-not-to-be-missed",
@@ -637,7 +1608,21 @@
     "seoTitle": "Yosemite Fall Backpacking: A Season Not to Miss",
     "description": "After a challenging year, here's why fall backpacking and hiking in Yosemite will be better than ever this season.",
     "publishedAt": "2023-07-19",
-    "file": "yosemite-fall-backpacking-the-season-not-to-be-missed.html"
+    "file": "yosemite-fall-backpacking-the-season-not-to-be-missed.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/07/IMG_7716.jpeg",
+    "imageAlt": "View of Half Dome from Glacier Point in the fall.",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/how-to-train-for-backpacking-part-2",
@@ -645,7 +1630,19 @@
     "seoTitle": "How to Train for Backpacking Part 2",
     "description": "Want to train for your first or next backpacking trip? We've got a plan to ensure success physically and mentally!",
     "publishedAt": "2023-05-15",
-    "file": "how-to-train-for-backpacking-part-2.html"
+    "file": "how-to-train-for-backpacking-part-2.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "training"
+    ],
+    "keywords": [
+      "Backpacking",
+      "training"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/05/IMG_2618.jpg",
+    "imageAlt": "Backpacking group shot in front of Half Dome",
+    "modifiedAt": "2023-05-15"
   },
   {
     "path": "/blog/how-to-prepare-for-backpacking-summer-camp",
@@ -653,7 +1650,19 @@
     "seoTitle": "How to Prepare for Backpacking Summer Camp",
     "description": "Wonder what you and your child can do to prepare for their backpacking summer camp? Read on to find out our top tips!",
     "publishedAt": "2023-05-01",
-    "file": "how-to-prepare-for-backpacking-summer-camp.html"
+    "file": "how-to-prepare-for-backpacking-summer-camp.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Summer camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Summer camp"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/05/Lasting-Adventures-Summer-Camp.jpg",
+    "imageAlt": "Summer Camp group photo on top of Clouds Rest",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/backpacking-to-half-dome-which-trailhead-should-i-choose",
@@ -661,7 +1670,25 @@
     "seoTitle": "Backpacking to Half Dome Which Trailhead Should I Choose",
     "description": "Thinking of backpacking to Half Dome? There are only 6 trailheads to choose from. We spell out which ones and the benefits of each!",
     "publishedAt": "2023-04-17",
-    "file": "backpacking-to-half-dome-which-trailhead-should-i-choose.html"
+    "file": "backpacking-to-half-dome-which-trailhead-should-i-choose.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Half Dome",
+      "Yosemite",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Half Dome",
+      "Yosemite",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/04/IMG_2947.jpg",
+    "imageAlt": "Two people peer over the edge of Half Dome as two others walk to the edge.",
+    "modifiedAt": "2024-03-09"
   },
   {
     "path": "/blog/exploring-the-outdoors-a-candid-conversation-with-two-female-guides",
@@ -669,7 +1696,17 @@
     "seoTitle": "A Candid Conversation with Two Female Guides",
     "description": "What is it like to be female guides in the outdoors industry? Our interview with some of our female leaders explores this and more!",
     "publishedAt": "2023-03-27",
-    "file": "exploring-the-outdoors-a-candid-conversation-with-two-female-guides.html"
+    "file": "exploring-the-outdoors-a-candid-conversation-with-two-female-guides.html",
+    "author": "Kara",
+    "tags": [
+      "guides"
+    ],
+    "keywords": [
+      "guides"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/03/Image_20230313_120944_920.jpeg",
+    "imageAlt": "Aida smiling in the desert.",
+    "modifiedAt": "2023-03-27"
   },
   {
     "path": "/blog/top-10-sunrise-sunset-spots-in-olympic-national-park",
@@ -677,7 +1714,16 @@
     "seoTitle": "Top 10 Sunrise and Sunset Spots in Olympic National Park",
     "description": "If you're heading to Olympic National Park you'll want to mark these top 10 best spots to check out the sunrise and sunset!",
     "publishedAt": "2023-03-20",
-    "file": "top-10-sunrise-sunset-spots-in-olympic-national-park.html"
+    "file": "top-10-sunrise-sunset-spots-in-olympic-national-park.html",
+    "author": "Kara",
+    "tags": [
+      "Olympic National Park",
+      "Sunrises",
+      "Sunsets"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/03/High-Divide.jpg",
+    "imageAlt": "Sunset as seen from the High Divide Trail.",
+    "modifiedAt": "2023-03-20"
   },
   {
     "path": "/blog/2023-yosemite-snowpack",
@@ -685,7 +1731,10 @@
     "seoTitle": "Yosemite Snowpack: 2023 Conditions & Summer Predictions",
     "description": "Snowpack in Yosemite is at record levels in 2023. Learn more about snowpack conditions and our summer predictions for Yosemite reservations.",
     "publishedAt": "2023-03-12",
-    "file": "2023-yosemite-snowpack.html"
+    "file": "2023-yosemite-snowpack.html",
+    "author": "LAadmin1253",
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/03/yosemite-snowpack-2023.jpg",
+    "modifiedAt": "2023-05-11"
   },
   {
     "path": "/blog/the-wild-and-amazing-women-of-yosemite",
@@ -693,7 +1742,15 @@
     "seoTitle": "Wild and Amazing Women of Yosemite",
     "description": "Many women have visited Yosemite, but these four incredible women of Yosemite changed the park forever. Do you know who they are?",
     "publishedAt": "2023-03-05",
-    "file": "the-wild-and-amazing-women-of-yosemite.html"
+    "file": "the-wild-and-amazing-women-of-yosemite.html",
+    "author": "Kara",
+    "tags": [
+      "Women",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/03/famous-women-of-yosemite.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/5-best-backpacking-trips-in-sequoia-and-kings-canyon-national-park",
@@ -701,7 +1758,23 @@
     "seoTitle": "Best Backpacking Trips in Sequoia & Kings Canyon",
     "description": "Looking for an epic High Sierra adventure? Here are our top 5 backpacking trips in Sequoia and Kings Canyon National Parks.",
     "publishedAt": "2023-03-01",
-    "file": "5-best-backpacking-trips-in-sequoia-and-kings-canyon-national-park.html"
+    "file": "5-best-backpacking-trips-in-sequoia-and-kings-canyon-national-park.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Guide service",
+      "Kings Canyon National Park",
+      "Sequoia National Park"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Guide service",
+      "Kings Canyon National Park",
+      "Sequoia National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/02/Sequoia_Alpine_Lake-2.jpg",
+    "imageAlt": "Blue lake in Sequoia National Park",
+    "modifiedAt": "2025-05-14"
   },
   {
     "path": "/blog/top-yosemite-guide-service-moments-2022",
@@ -709,7 +1782,25 @@
     "seoTitle": "Top Yosemite Guide Service Moments of 2022",
     "description": "From Half Dome to Clouds Rest follow along with the top moments captured on our guide service trips in 2022!",
     "publishedAt": "2023-02-13",
-    "file": "top-yosemite-guide-service-moments-2022.html"
+    "file": "top-yosemite-guide-service-moments-2022.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Half Dome",
+      "Yosemite",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Half Dome",
+      "Yosemite",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/02/Seed-Family-Half-Dome.jpg",
+    "imageAlt": "Family celebrating on top of Half Dome while the sun is setting.",
+    "modifiedAt": "2023-02-13"
   },
   {
     "path": "/blog/top-10-things-to-know-about-the-yosemite-firefall",
@@ -717,7 +1808,26 @@
     "seoTitle": "Ten Things to Know About the Yosemite Firefall",
     "description": "The \"Firefall\" is one of the most coveted photo ops in Yosemite. Here are 10 things I learned from chasing the Firefall for many years.",
     "publishedAt": "2023-02-09",
-    "file": "top-10-things-to-know-about-the-yosemite-firefall.html"
+    "file": "top-10-things-to-know-about-the-yosemite-firefall.html",
+    "author": "Kara",
+    "tags": [
+      "Firefall",
+      "HorsetailFall",
+      "Yosemite National Park",
+      "Yosemite Valley"
+    ],
+    "categories": [
+      "Yosemite Valley"
+    ],
+    "keywords": [
+      "Firefall",
+      "HorsetailFall",
+      "Yosemite National Park",
+      "Yosemite Valley"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2023/02/Firefall.jpg",
+    "imageAlt": "Horsetail Fall Firefall",
+    "modifiedAt": "2026-01-13"
   },
   {
     "path": "/blog/top-20-highlights-from-our-lassen-backpacking-summer-camp",
@@ -725,7 +1835,27 @@
     "seoTitle": "Top 20 Highlights from Our Lassen Backpacking Summer Camp",
     "description": "Travel to Northern California in Lassen Volcanic National Park where we share 20 of the top highlights from our Summer Camp backpacking trips!",
     "publishedAt": "2022-12-02",
-    "file": "top-20-highlights-from-our-lassen-backpacking-summer-camp.html"
+    "file": "top-20-highlights-from-our-lassen-backpacking-summer-camp.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Hiking",
+      "Lassen",
+      "LassenVolcanicNationalPark",
+      "NationalParks",
+      "Summer camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Hiking",
+      "Lassen",
+      "LassenVolcanicNationalPark",
+      "NationalParks",
+      "Summer camp"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/12/Sunset-Lake-Group-Shot-Lassen.jpg",
+    "imageAlt": "Sunset at the lake with a 6-day Lassen High Country Adventure group.",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/top-25-highlights-from-our-yosemite-backpacking-summer-camp",
@@ -733,7 +1863,23 @@
     "seoTitle": "Yosemite Summer Camp Backpacking Trips - Top 25 Highlights",
     "description": "Journey along to the top 25 highlights of Summer Camp Backpacking trips in Yosemite National Park with Lasting Adventures!",
     "publishedAt": "2022-11-14",
-    "file": "top-25-highlights-from-our-yosemite-backpacking-summer-camp.html"
+    "file": "top-25-highlights-from-our-yosemite-backpacking-summer-camp.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Summer camp",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Summer camp",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/11/Kids-on-stones-in-lake.jpg",
+    "imageAlt": "This epic sunset is one of our top 25 Yosemite Summer Camp Highlights from 2022",
+    "modifiedAt": "2022-11-17"
   },
   {
     "path": "/blog/top-25-highlights-of-olympic-national-park-summer-camp-backpacking",
@@ -741,7 +1887,23 @@
     "seoTitle": "Top 25 Highlights of Olympic Summer Camp Backpacking",
     "description": "A photo journey through the top 25 highlights of our Olympic summer camp backpacking program, a world apart from Seattle in just a few hours' drive.",
     "publishedAt": "2022-11-07",
-    "file": "top-25-highlights-of-olympic-national-park-summer-camp-backpacking.html"
+    "file": "top-25-highlights-of-olympic-national-park-summer-camp-backpacking.html",
+    "author": "Kara",
+    "tags": [
+      "Backpacking",
+      "Olympic",
+      "Olympic National Park",
+      "Summer camp"
+    ],
+    "keywords": [
+      "Backpacking",
+      "Olympic",
+      "Olympic National Park",
+      "Summer camp"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/11/Kids-enjoying-sunset.jpg",
+    "imageAlt": "Backpackers on a trail above the clouds",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/climbing-the-captain",
@@ -749,7 +1911,25 @@
     "seoTitle": "Climbing the Captain: A 5-Year El Capitan Journey",
     "description": "A 5-year journey to climbing El Capitan in Yosemite National Park: the jobs, the struggles, the friendships, and the final triumph.",
     "publishedAt": "2022-11-04",
-    "file": "climbing-the-captain.html"
+    "file": "climbing-the-captain.html",
+    "author": "Kara",
+    "tags": [
+      "Climbing",
+      "ElCapitan",
+      "Yosemite",
+      "Yosemite National Park",
+      "YosemiteValley"
+    ],
+    "keywords": [
+      "Climbing",
+      "ElCapitan",
+      "Yosemite",
+      "Yosemite National Park",
+      "YosemiteValley"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/10/PXL_20220531_133154464.jpg",
+    "imageAlt": "El Capitan at sunset",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/the-ultimate-one-day-trip-to-yosemite-national-park",
@@ -757,7 +1937,11 @@
     "seoTitle": "Yosemite in a Day - The Ultimate One Day Trip to Yosemite",
     "description": "Visiting Yosemite, but short on time? We’ve put together an action-packed itinerary so you can experience the best of Yosemite in one day!",
     "publishedAt": "2022-07-31",
-    "file": "the-ultimate-one-day-trip-to-yosemite-national-park.html"
+    "file": "the-ultimate-one-day-trip-to-yosemite-national-park.html",
+    "author": "Kara",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/09/best-yosemite-fall-hikes-3.jpg",
+    "imageAlt": "Experience the best Yosemite has to offer in a day",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/backpacking-breakfast-bowl-recipes",
@@ -765,7 +1949,10 @@
     "seoTitle": "Backpacking Breakfast Bowl Recipes",
     "description": "Fuel big trail days with these hearty backpacking breakfast bowl recipes: easy, energizing meals built for multi-day Yosemite and Olympic backcountry trips.",
     "publishedAt": "2022-05-10",
-    "file": "backpacking-breakfast-bowl-recipes.html"
+    "file": "backpacking-breakfast-bowl-recipes.html",
+    "author": "Kara",
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/05/BACKPACKING-BREAKFAST-BOWL-RECIPES-featured-image.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/black-history-month-buffalo-soldiers",
@@ -773,7 +1960,11 @@
     "seoTitle": "Buffalo Soldiers: Impact on America's National Parks",
     "description": "A brief history of the Buffalo Soldiers and their invaluable impact on the formation of America's national parks, recognized during Black History Month.",
     "publishedAt": "2022-02-28",
-    "file": "black-history-month-buffalo-soldiers.html"
+    "file": "black-history-month-buffalo-soldiers.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/02/black-history-month-buffalo-soldiers.jpg",
+    "imageAlt": "Buffalo soldiers of the 25th Infantry or the 9th Cavalry, while stationed at Yosemite National Park. ca. 1899",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/guide-climbs-yosemite-el-capitan-nose-in-a-day",
@@ -781,7 +1972,10 @@
     "seoTitle": "Guide's Day Off | A One-Day Climbing Ascent of El Capitan",
     "description": "Last fall, Jack Waterhouse climbed The Nose of El Cap—a feat that normally takes an average of three or four days—in 19 hours. Here's the story.",
     "publishedAt": "2022-02-02",
-    "file": "guide-climbs-yosemite-el-capitan-nose-in-a-day.html"
+    "file": "guide-climbs-yosemite-el-capitan-nose-in-a-day.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/02/One-Day-Climbing-Ascent-of-El-Capitan.jpg",
+    "modifiedAt": "2025-07-16"
   },
   {
     "path": "/blog/how-to-train-for-backpacking",
@@ -789,7 +1983,10 @@
     "seoTitle": "How to Train for Backpacking - Part I",
     "description": "Tips from a tour guide on how to train for your first backpacking trip in Yosemite, or anywhere else where the wild calls.",
     "publishedAt": "2022-01-28",
-    "file": "how-to-train-for-backpacking.html"
+    "file": "how-to-train-for-backpacking.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/01/how-to-train-for-a-backpacking-trip.jpg",
+    "modifiedAt": "2023-06-08"
   },
   {
     "path": "/blog/native-history-of-olympic-national-park",
@@ -797,7 +1994,11 @@
     "seoTitle": "Native History of Olympic National Park",
     "description": "Understand the rich Native American history behind Washington's Olympic National Park, from its first stewards to today.",
     "publishedAt": "2022-01-10",
-    "file": "native-history-of-olympic-national-park.html"
+    "file": "native-history-of-olympic-national-park.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/01/native-history-of-olympic-national-park.jpg",
+    "imageAlt": "The Beautiful Hurricane Ridge at Olympic National Park with Wildflowers in foreground",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/best-hiking-trails-in-yosemite-national-park",
@@ -805,7 +2006,10 @@
     "seoTitle": "Best Hikes In Yosemite National Park",
     "description": "A guide's take on the best hiking trails in Yosemite, with different Yosemite hike options based on length, fitness level and hiking ability.",
     "publishedAt": "2021-12-31",
-    "file": "best-hiking-trails-in-yosemite-national-park.html"
+    "file": "best-hiking-trails-in-yosemite-national-park.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/12/best-day-hikes-in-yosemite.jpg",
+    "modifiedAt": "2025-07-16"
   },
   {
     "path": "/blog/return-to-the-outdoors-national-park-backpacking-guide-service-summer-camp",
@@ -813,7 +2017,10 @@
     "seoTitle": "Outgrowing COVID: A National Park Summer Camp Update",
     "description": "A note from our founder on recovering from the pandemic, our growing national park summer camp programs, and our biggest sale of the year.",
     "publishedAt": "2021-12-01",
-    "file": "return-to-the-outdoors-national-park-backpacking-guide-service-summer-camp.html"
+    "file": "return-to-the-outdoors-national-park-backpacking-guide-service-summer-camp.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/12/yosemite-moving-beyond-covid-2.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/the-basics-of-ultralight-backpacking",
@@ -821,7 +2028,10 @@
     "seoTitle": "The Basics of Ultralight Backpacking",
     "description": "New to ultralight backpacking? Learn the basics: how lighter gear and a minimalist setup ease sore hips and knees so you can enjoy every backcountry mile.",
     "publishedAt": "2021-11-17",
-    "file": "the-basics-of-ultralight-backpacking.html"
+    "file": "the-basics-of-ultralight-backpacking.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/11/ultralight-backpacking-basics-2.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/building-lasting-adventures-yosemite-guide-service",
@@ -829,7 +2039,10 @@
     "seoTitle": "Building Lasting Adventures: An Interview With The Founder",
     "description": "Sit down with Lasting Adventures founder Scott Gehrman to discover the passion and purpose behind our top-rated National Parks guide service.",
     "publishedAt": "2021-11-09",
-    "file": "building-lasting-adventures-yosemite-guide-service.html"
+    "file": "building-lasting-adventures-yosemite-guide-service.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/11/building-lasting-adventures.jpg",
+    "modifiedAt": "2025-07-16"
   },
   {
     "path": "/blog/jumping-slugs-and-other-unique-animals-of-olympic-national-park",
@@ -837,7 +2050,11 @@
     "seoTitle": "Jumping Slugs & Unique Olympic National Park Animals",
     "description": "A look at jumping slugs and other unique Olympic National Park animals, including species that only live in this Pacific Northwest rainforest ecosystem.",
     "publishedAt": "2021-10-22",
-    "file": "jumping-slugs-and-other-unique-animals-of-olympic-national-park.html"
+    "file": "jumping-slugs-and-other-unique-animals-of-olympic-national-park.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/10/olympic-national-park-wildlife-2-e1647446608696.jpg",
+    "imageAlt": "Marmout at Olympic National Park",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/gallery-magical-moments-from-our-2021-summer-camp-season",
@@ -845,7 +2062,10 @@
     "seoTitle": "Summer Camp Gallery: 2021 National Parks Backpacking",
     "description": "A summer camp gallery of life-changing moments from the Lasting Adventures 2021 national parks backpacking season, in photos from teens and guides.",
     "publishedAt": "2021-09-22",
-    "file": "gallery-magical-moments-from-our-2021-summer-camp-season.html"
+    "file": "gallery-magical-moments-from-our-2021-summer-camp-season.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/09/national-parks-outdoor-summer-camps-5.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/outside-yosemite-best-places-visit-eastern-sierra",
@@ -853,7 +2073,11 @@
     "seoTitle": "Outside Yosemite: Best Places in the Eastern Sierra",
     "description": "Beyond Yosemite's gates, the Eastern Sierra hides some of the Sierra Nevada's most majestic sites — here are the best places worth a side trip.",
     "publishedAt": "2021-09-09",
-    "file": "outside-yosemite-best-places-visit-eastern-sierra.html"
+    "file": "outside-yosemite-best-places-visit-eastern-sierra.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/09/best-places-to-visit-eastern-sierra-3.jpg",
+    "imageAlt": "Wild Willy's Hot Spring Near Mammoth Lakes, California, USA",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/how-to-buy-trekking-poles-for-hiking",
@@ -861,7 +2085,10 @@
     "seoTitle": "How to Pick the Right Trekking Poles for Hiking",
     "description": "A backpacking guide's advice on choosing the best trekking poles for hiking and backpacking, from materials to grip style.",
     "publishedAt": "2021-08-17",
-    "file": "how-to-buy-trekking-poles-for-hiking.html"
+    "file": "how-to-buy-trekking-poles-for-hiking.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/08/how-to-buy-trekking-poles-for-hiking-2.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/fall-is-the-best-season-for-visiting-yosemite",
@@ -869,7 +2096,20 @@
     "seoTitle": "Fall is the Best Season For Visiting Yosemite",
     "description": "We know that Fall is the best season for visiting Yosemite. Here, we share our top five reasons to visit Yosemite National Park in the Fall.",
     "publishedAt": "2021-07-28",
-    "file": "fall-is-the-best-season-for-visiting-yosemite.html"
+    "file": "fall-is-the-best-season-for-visiting-yosemite.html",
+    "author": "Chris Hubach",
+    "tags": [
+      "Yosemite National Park"
+    ],
+    "categories": [
+      "Yosemite Valley"
+    ],
+    "keywords": [
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/07/the-best-season-for-visiting-yosemite.jpg",
+    "imageAlt": "Yosemite Valley Merced river with reflection of Half-Dome and autumn colored trees, Yosemite National Park, California",
+    "modifiedAt": "2025-09-16"
   },
   {
     "path": "/blog/why-lasting-adventures-best-summer-camp-in-california-national-parks",
@@ -877,7 +2117,10 @@
     "seoTitle": "Why Lasting Adventures Is the Best Summer Camp",
     "description": "In this guide interview, Yosemite guide Matt Schilowitz shares what makes our summer camp experience special season after season.",
     "publishedAt": "2021-07-23",
-    "file": "why-lasting-adventures-best-summer-camp-in-california-national-parks.html"
+    "file": "why-lasting-adventures-best-summer-camp-in-california-national-parks.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/07/best-summer-camp-in-california-national-parks.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/when-fire-and-or-smoke-become-a-threat-in-yosemite",
@@ -885,7 +2128,10 @@
     "seoTitle": "When Fire & Smoke Threaten Yosemite: What to Know",
     "description": "Wondering how wildfires and smoke impact Yosemite? Here's how conditions affect the park and how we manage around the risk.",
     "publishedAt": "2021-07-20",
-    "file": "when-fire-and-or-smoke-become-a-threat-in-yosemite.html"
+    "file": "when-fire-and-or-smoke-become-a-threat-in-yosemite.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/07/smoke-fire-yosemite.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/summit-half-dome-yosemite-day-hike-pride-month",
@@ -893,7 +2139,10 @@
     "seoTitle": "Standing Proud: A Half Dome Summit on Opening Day",
     "description": "Standing proud on Half Dome: a guide leads the season's first Half Dome day hike during Pride Month, a story of authenticity atop Yosemite's iconic peak.",
     "publishedAt": "2021-06-08",
-    "file": "summit-half-dome-yosemite-day-hike-pride-month.html"
+    "file": "summit-half-dome-yosemite-day-hike-pride-month.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/06/half-dome-summit-pride-week-6.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/what-to-do-facts-about-yosemite-bears",
@@ -901,7 +2150,11 @@
     "seoTitle": "The Truth About Yosemite's Black Bears",
     "description": "Common myths about Yosemite bears and the facts to dispute them. Here's what you need to know about bears in Yosemite National Park.",
     "publishedAt": "2021-05-24",
-    "file": "what-to-do-facts-about-yosemite-bears.html"
+    "file": "what-to-do-facts-about-yosemite-bears.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/05/bears-in-yosemite-facts-2.jpg",
+    "imageAlt": "A young Black Bear in Yosemite National Park in California.",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/5-tips-for-your-first-time-climbing-in-yosemite",
@@ -909,7 +2162,10 @@
     "seoTitle": "5 Tips for First-Time Rock Climbing in Yosemite",
     "description": "New to climbing in Yosemite? A mountain guide shares five essential tips to help you prepare for your first climb in the park.",
     "publishedAt": "2021-05-08",
-    "file": "5-tips-for-your-first-time-climbing-in-yosemite.html"
+    "file": "5-tips-for-your-first-time-climbing-in-yosemite.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/05/yosemite-rock-climbing-tips-for-first-timers.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/understanding-altitude-sickness",
@@ -917,7 +2173,11 @@
     "seoTitle": "Understanding Altitude Sickness | Elevation Illness",
     "description": "Learn the causes, symptoms, and treatment of altitude sickness with this backpacker's guide to preventing elevation illness.",
     "publishedAt": "2021-05-05",
-    "file": "understanding-altitude-sickness.html"
+    "file": "understanding-altitude-sickness.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/05/understanding-altitude-sickness-5.jpg",
+    "imageAlt": "High altitude sickness. Climber holds his head because of headache.",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/most-common-trees-growing-in-yosemite-sierra-nevada",
@@ -925,7 +2185,11 @@
     "seoTitle": "Understanding The Most Common Trees in Yosemite",
     "description": "What kinds of trees grow in Yosemite National Park, and how do I identify them? A guide to the rich and diverse foliage of Yosemite.",
     "publishedAt": "2021-04-22",
-    "file": "most-common-trees-growing-in-yosemite-sierra-nevada.html"
+    "file": "most-common-trees-growing-in-yosemite-sierra-nevada.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/04/trees-of-yosemite-4.jpg",
+    "imageAlt": "Sunrise on Glacier Point at Yosemite National Park, California",
+    "modifiedAt": "2022-03-20"
   },
   {
     "path": "/blog/2024-yosemite-reservation-system",
@@ -933,7 +2197,20 @@
     "seoTitle": "What To Know About Yosemite's 2024 Reservation System",
     "description": "Planning a trip to Yosemite in 2024? Here's how to navigate Yosemite's reservation and visitor admission system for summer 2024.",
     "publishedAt": "2021-04-08",
-    "file": "2024-yosemite-reservation-system.html"
+    "file": "2024-yosemite-reservation-system.html",
+    "author": "Kara",
+    "tags": [
+      "Reservation System",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Reservation System",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/04/2024-yosemite-reservation-system.jpg",
+    "modifiedAt": "2025-05-14"
   },
   {
     "path": "/blog/most-romantic-views-in-yosemite-valley",
@@ -941,7 +2218,10 @@
     "seoTitle": "Three Romantic Views in Yosemite",
     "description": "Valentines Day or not, these romantic views in Yosemite National Park are sure to dazzle any date.",
     "publishedAt": "2021-02-12",
-    "file": "most-romantic-views-in-yosemite-valley.html"
+    "file": "most-romantic-views-in-yosemite-valley.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/02/most-romantic-views-in-yosemite-valley.jpg",
+    "modifiedAt": "2022-03-20"
   },
   {
     "path": "/blog/rappel-tenaya-canyon-yosemites-best-backpacking-guides",
@@ -949,7 +2229,10 @@
     "seoTitle": "Rappelling Tenaya Canyon: A Yosemite Off-Trail Adventure",
     "description": "Our guide staff goes off-trail in Yosemite's Tenaya Canyon for the second annual John Muir-A-Thon, with rappels, scrambles, and a 26.2-mile route.",
     "publishedAt": "2021-01-20",
-    "file": "rappel-tenaya-canyon-yosemites-best-backpacking-guides.html"
+    "file": "rappel-tenaya-canyon-yosemites-best-backpacking-guides.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/01/Rappelling-Tenaya-Canyon.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/gear-for-backpacking-with-a-baby",
@@ -957,7 +2240,10 @@
     "seoTitle": "Backpacking With a Baby: How to Gear Up",
     "description": "Planning your baby's first backpacking trip? A Lasting Adventures guide shares expert advice on gearing up for the trail.",
     "publishedAt": "2020-12-10",
-    "file": "gear-for-backpacking-with-a-baby.html"
+    "file": "gear-for-backpacking-with-a-baby.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/12/gear-for-backpacking-with-a-baby.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/features-best-backpacking-gear-2020",
@@ -965,7 +2251,10 @@
     "seoTitle": "A Guide's Take: Best Backpacking Gear Features",
     "description": "A Lasting Adventures guide breaks down the standout features of top backpacking gear to help you choose equipment for the trail.",
     "publishedAt": "2020-11-25",
-    "file": "features-best-backpacking-gear-2020.html"
+    "file": "features-best-backpacking-gear-2020.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/11/best-backpacking-gear-2020.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/how-to-go-backpacking-with-young-kids-3-key-factors",
@@ -973,7 +2262,21 @@
     "seoTitle": "How To Go Backpacking With Young Kids: Three Key Factors",
     "description": "Backpacking with young kids can be a challenge. Make your first backpacking trip with kids a pleasant surprise using these three components.",
     "publishedAt": "2020-10-01",
-    "file": "how-to-go-backpacking-with-young-kids-3-key-factors.html"
+    "file": "how-to-go-backpacking-with-young-kids-3-key-factors.html",
+    "author": "Chris Hubach",
+    "tags": [
+      "Backpacking",
+      "family backpacking"
+    ],
+    "categories": [
+      "Backpacking"
+    ],
+    "keywords": [
+      "Backpacking",
+      "family backpacking"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/10/backpacking-with-young-kids-e1648502643272.jpg",
+    "modifiedAt": "2025-07-08"
   },
   {
     "path": "/blog/monitoring-californias-fires-best-online-resources-of-2020",
@@ -981,7 +2284,10 @@
     "seoTitle": "Monitoring California Fires: Best Online Resources for 2020",
     "description": "The best online tools for monitoring California fires in 2020, including tracking maps, alert systems, and resources for managing wildfire risk.",
     "publishedAt": "2020-09-23",
-    "file": "monitoring-californias-fires-best-online-resources-of-2020.html"
+    "file": "monitoring-californias-fires-best-online-resources-of-2020.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/09/MONITORING-CALIFORNIA-WILDFIRES.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/best-yosemite-tour-guide-kara-maceross",
@@ -989,7 +2295,10 @@
     "seoTitle": "Guide Spotlight: Kara Maceross, Yosemite Backpacking Guide",
     "description": "Veteran Lasting Adventures Yosemite backpacking guide Kara Maceross shares her journey down the unbeaten path to guide life in the Sierra Nevada.",
     "publishedAt": "2020-09-01",
-    "file": "best-yosemite-tour-guide-kara-maceross.html"
+    "file": "best-yosemite-tour-guide-kara-maceross.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/09/yosemite-national-park-guides-kara.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/how-to-go-backpacking-with-a-baby-advice-2",
@@ -997,7 +2306,10 @@
     "seoTitle": "Backpacking With A Baby | A Guide's Advice",
     "description": "Discover essential tips for backpacking with a baby, from gear recommendations to safety advice. Make your outdoor adventure family-friendly!",
     "publishedAt": "2020-08-28",
-    "file": "how-to-go-backpacking-with-a-baby-advice-2.html"
+    "file": "how-to-go-backpacking-with-a-baby-advice-2.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/08/how-to-backpack-with-a-baby-tips-1.jpg",
+    "modifiedAt": "2025-05-13"
   },
   {
     "path": "/blog/fun-facts-on-el-capitan-the-mecca-of-modern-rock-climbing",
@@ -1005,7 +2317,10 @@
     "seoTitle": "El Capitan Facts | The Mecca Of Modern Rock Climbing",
     "description": "11 fascinating facts on the climbing history of El Capitan in Yosemite Valley, the birthplace of American rock climbing.",
     "publishedAt": "2020-08-19",
-    "file": "fun-facts-on-el-capitan-the-mecca-of-modern-rock-climbing.html"
+    "file": "fun-facts-on-el-capitan-the-mecca-of-modern-rock-climbing.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/08/el-capitan-facts-1.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/yosemite-tour-guide-alice",
@@ -1013,7 +2328,10 @@
     "seoTitle": "Guide Spotlight: Alice Ajango, Yosemite Backpacking Guide",
     "description": "An off-trail chat with Yosemite backpacking guide Alice Ajango, a Lasting Adventures all-star, on guiding life and her favorite backcountry routes.",
     "publishedAt": "2020-08-02",
-    "file": "yosemite-tour-guide-alice.html"
+    "file": "yosemite-tour-guide-alice.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/08/yosemite-tour-guide-alice-1.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/faqs-yosemite-open-2020-quarantine",
@@ -1021,7 +2339,10 @@
     "seoTitle": "FAQs About Yosemite's Reopening During Quarantine",
     "description": "Planning a Yosemite trip during quarantine? We answer key questions about the park’s Summer 2020 reopening and how to visit safely.",
     "publishedAt": "2020-07-17",
-    "file": "faqs-yosemite-open-2020-quarantine.html"
+    "file": "faqs-yosemite-open-2020-quarantine.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/07/is-yosemite-park-open-1.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/how-to-recreateresponsibly-in-yosemite",
@@ -1029,7 +2350,10 @@
     "seoTitle": "How to Visit Yosemite During COVID-19",
     "description": "Yosemite is reopening. Here's how to visit Yosemite during COVID-19 responsibly and smoothly, with guidance from our top park tour guides.",
     "publishedAt": "2020-06-18",
-    "file": "how-to-recreateresponsibly-in-yosemite.html"
+    "file": "how-to-recreateresponsibly-in-yosemite.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/06/visiting-yosemite-during-covid-1.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/guide-of-the-week-will-heaps",
@@ -1037,7 +2361,10 @@
     "seoTitle": "Guide of the Week: Will Heaps, Backpacking Guide",
     "description": "A look at the life of Lasting Adventures veteran backpacking guide Will Heaps, one of Yosemite's most experienced national parks tour guides.",
     "publishedAt": "2020-06-15",
-    "file": "guide-of-the-week-will-heaps.html"
+    "file": "guide-of-the-week-will-heaps.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/06/yosemite-park-guide-will-2.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/letter-of-solidarity",
@@ -1045,7 +2372,10 @@
     "seoTitle": "Hiking Forward Together: A Letter Of Solidarity",
     "description": "The winds of change are sweeping the Yosemite. We stand with the Black Lives Matter movement.",
     "publishedAt": "2020-06-12",
-    "file": "letter-of-solidarity.html"
+    "file": "letter-of-solidarity.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/06/letter-of-solidarity-1.jpg",
+    "modifiedAt": "2025-05-14"
   },
   {
     "path": "/blog/trees-falling-silent-sights-of-yosemite-when-no-one-is-looking",
@@ -1053,7 +2383,10 @@
     "seoTitle": "What's Happening In Yosemite During Quarantine?",
     "description": "For the first time since natives were the region's only humans, the valley is hosting its majestic springtime performance for locals alone.",
     "publishedAt": "2020-05-29",
-    "file": "trees-falling-silent-sights-of-yosemite-when-no-one-is-looking.html"
+    "file": "trees-falling-silent-sights-of-yosemite-when-no-one-is-looking.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/05/wonders-of-yosemite-3.jpg",
+    "modifiedAt": "2022-06-07"
   },
   {
     "path": "/blog/a-safer-yosemite-how-our-yosemite-backpacking-guides-use-the-spot-x-satellite-messenger",
@@ -1061,7 +2394,10 @@
     "seoTitle": "How Our Guides Use the SPOT X Satellite Messenger",
     "description": "Safety first in Yosemite's high country. See how our backpacking guides use the SPOT X satellite messenger to stay connected and protected on every trip.",
     "publishedAt": "2020-05-25",
-    "file": "a-safer-yosemite-how-our-yosemite-backpacking-guides-use-the-spot-x-satellite-messenger.html"
+    "file": "a-safer-yosemite-how-our-yosemite-backpacking-guides-use-the-spot-x-satellite-messenger.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/05/yosemite-safety-tips-1.jpeg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/an-early-june-opening-for-yosemite-yes-please",
@@ -1069,7 +2405,10 @@
     "seoTitle": "An Early June Opening for Yosemite? Yes, Please!",
     "description": "National Park officials are targeting the first week of June for the reopening date of Yosemite! Here are the details.",
     "publishedAt": "2020-05-19",
-    "file": "an-early-june-opening-for-yosemite-yes-please.html"
+    "file": "an-early-june-opening-for-yosemite-yes-please.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/05/yosemite-covid-opening-1.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/things-to-do-during-self-quarantine-yosemite-vacation",
@@ -1077,7 +2416,10 @@
     "seoTitle": "Quarantine Daydreams: A Yosemite Escape in Photos",
     "description": "Self-quarantine giving your the coronavirus blues? Take a safe break from the social-distancing with a virtual Yosemite vacation.",
     "publishedAt": "2020-03-25",
-    "file": "things-to-do-during-self-quarantine-yosemite-vacation.html"
+    "file": "things-to-do-during-self-quarantine-yosemite-vacation.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/03/yosemite-photos-1.jpg",
+    "modifiedAt": "2022-06-07"
   },
   {
     "path": "/blog/backpacking-tours-vacation-during-coronavirus",
@@ -1085,7 +2427,10 @@
     "seoTitle": "Backpacking Through Coronavirus: A Director's Message",
     "description": "What backpacking through coronavirus means for Lasting Adventures national parks backpacking guides and guests, from our executive director.",
     "publishedAt": "2020-03-20",
-    "file": "backpacking-tours-vacation-during-coronavirus.html"
+    "file": "backpacking-tours-vacation-during-coronavirus.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/03/backpacking-through-coronavirus-3.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/yosemites-natural-firefall-the-ephemeral-glow-of-el-caps-horsetail-fall",
@@ -1093,7 +2438,10 @@
     "seoTitle": "What is The Yosemite Firefall, And How Can I Experience It?",
     "description": "What is Yosemite’s \"Fire Fall\"? Top-rated guides break down this stunning light show at El Capitan’s Horsetail Fall.",
     "publishedAt": "2020-02-04",
-    "file": "yosemites-natural-firefall-the-ephemeral-glow-of-el-caps-horsetail-fall.html"
+    "file": "yosemites-natural-firefall-the-ephemeral-glow-of-el-caps-horsetail-fall.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/02/yosemite-firefall-how-to-view-1.jpg",
+    "modifiedAt": "2025-07-16"
   },
   {
     "path": "/blog/how-to-get-half-dome-permits",
@@ -1101,7 +2449,10 @@
     "seoTitle": "How to Get Half Dome Permits | Expert Guide Tips",
     "description": "Planning a Half Dome summit? Here's everything you need to secure Half Dome permits for day hikes and backpacking trips.",
     "publishedAt": "2020-01-15",
-    "file": "how-to-get-half-dome-permits.html"
+    "file": "how-to-get-half-dome-permits.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/01/half-dome-permits-4.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/backpacking-summer-camp-snow-story-california-yosemite",
@@ -1109,7 +2460,10 @@
     "seoTitle": "An Epic Journey Through Yosemite’s Snow Covered Backcountry",
     "description": "Unexpected snow turned a Yosemite summer backpacking camp into a thrilling adventure. Read how campers and guides embraced this challenge.",
     "publishedAt": "2020-01-14",
-    "file": "backpacking-summer-camp-snow-story-california-yosemite.html"
+    "file": "backpacking-summer-camp-snow-story-california-yosemite.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/01/yosemite-backcountry-snow-adventure-1.jpg",
+    "modifiedAt": "2025-05-08"
   },
   {
     "path": "/blog/best-yosemite-backpacking-day-hike-camp-guide",
@@ -1117,7 +2471,10 @@
     "seoTitle": "Meet the Top Yosemite Tour Guides",
     "description": "Meet our Yosemite tour guides, the area's most experienced hiking and backpacking guides — and see why we're #1 on TripAdvisor with a virtual tour.",
     "publishedAt": "2020-01-02",
-    "file": "best-yosemite-backpacking-day-hike-camp-guide.html"
+    "file": "best-yosemite-backpacking-day-hike-camp-guide.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/01/Yosemite-hiking-guide-gallery.jpeg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/three-generations-of-firsts-in-the-yosemite-high-country",
@@ -1125,7 +2482,10 @@
     "seoTitle": "Family Backpacking in Yosemite: Three Generations Together",
     "description": "This family ventured into Yosemite's backcountry, three generations strong, with just the essentials on their backs.",
     "publishedAt": "2019-10-14",
-    "file": "three-generations-of-firsts-in-the-yosemite-high-country.html"
+    "file": "three-generations-of-firsts-in-the-yosemite-high-country.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/10/yosemite-family-adventures-8.jpg",
+    "modifiedAt": "2025-05-08"
   },
   {
     "path": "/blog/summer-camp-stories-what-27-days-in-the-yosemite-backcountry-did-for-me",
@@ -1133,7 +2493,10 @@
     "seoTitle": "27 Days in the Yosemite Backcountry: A Summer Camp Story",
     "description": "A Lasting Adventures Leadership Expedition camper reflects on how 27 days in the Yosemite backcountry transformed her perspective and her life.",
     "publishedAt": "2019-09-28",
-    "file": "summer-camp-stories-what-27-days-in-the-yosemite-backcountry-did-for-me.html"
+    "file": "summer-camp-stories-what-27-days-in-the-yosemite-backcountry-did-for-me.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/09/yosemite-summer-camp-stories-27-day.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/20-customer-reviews-of-lasting-adventures-from-summer-2019",
@@ -1141,7 +2504,10 @@
     "seoTitle": "20 Customer Reviews of Lasting Adventures From Summer 2019",
     "description": "A few of our favorite reviews from a 5-star Summer 2019 with Lasting Adventures Summer Camp and Backpacking Guide Service in Yosemite.",
     "publishedAt": "2019-09-18",
-    "file": "20-customer-reviews-of-lasting-adventures-from-summer-2019.html"
+    "file": "20-customer-reviews-of-lasting-adventures-from-summer-2019.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/09/yosemite-guide-service-reviews-1.jpg",
+    "modifiedAt": "2025-07-16"
   },
   {
     "path": "/blog/best-california-youth-summer-camp-yosemite-2019-photo-gallery",
@@ -1149,7 +2515,10 @@
     "seoTitle": "California's Best Youth Summer Camp: 2019 Photo Gallery",
     "description": "Photo highlights from our youth summer camp's 2019 season in the Yosemite backcountry, featuring California's most adventurous teen camp participants.",
     "publishedAt": "2019-09-11",
-    "file": "best-california-youth-summer-camp-yosemite-2019-photo-gallery.html"
+    "file": "best-california-youth-summer-camp-yosemite-2019-photo-gallery.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/09/yosemite-national-park-guide-service-1.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/dilla-day-working-in-yosemite-guide-lasting-adventures",
@@ -1157,7 +2526,10 @@
     "seoTitle": "Working in Yosemite: One Guide's Quesadilla Story",
     "description": "What's it like working in Yosemite? From dry cleaners to guide life, this is one guide's tale of tasty quesadillas in the backcountry kitchen.",
     "publishedAt": "2019-07-04",
-    "file": "dilla-day-working-in-yosemite-guide-lasting-adventures.html"
+    "file": "dilla-day-working-in-yosemite-guide-lasting-adventures.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/07/working-in-yosemite-1.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/conquering-cancer-in-yosemite-a-womens-backpacking-retreat",
@@ -1165,7 +2537,10 @@
     "seoTitle": "Conquering Cancer: A Women's Yosemite Retreat",
     "description": "One guide's tale of her profoundly inspiring experience with a group of women climbing above cancer on a Yosemite retreat.",
     "publishedAt": "2019-06-24",
-    "file": "conquering-cancer-in-yosemite-a-womens-backpacking-retreat.html"
+    "file": "conquering-cancer-in-yosemite-a-womens-backpacking-retreat.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/06/conquering-cancer-yosemite-1.jpg",
+    "modifiedAt": "2022-06-15"
   },
   {
     "path": "/blog/backpacking-training-with-yosemite-top-guide-service",
@@ -1173,7 +2548,10 @@
     "seoTitle": "Yosemite Guide Training: Behind the Scenes",
     "description": "A behind-the-scenes look at Yosemite guide training, where Lasting Adventures' top backpacking guides prepare for a summer in the backcountry.",
     "publishedAt": "2019-06-13",
-    "file": "backpacking-training-with-yosemite-top-guide-service.html"
+    "file": "backpacking-training-with-yosemite-top-guide-service.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/06/yosemite-park-guide-training-1.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/yosemite-hiking-how-one-couple-gets-rich-with-travel",
@@ -1181,7 +2559,10 @@
     "seoTitle": "How One Couple Gets Rich With Travel | Yosemite Trail Tales",
     "description": "One happy couple's secret to getting rich with travel as told during a guided day hike on Yosemite's Mist Trail.",
     "publishedAt": "2019-05-27",
-    "file": "yosemite-hiking-how-one-couple-gets-rich-with-travel.html"
+    "file": "yosemite-hiking-how-one-couple-gets-rich-with-travel.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/05/yosemite-mist-trail-1-3.jpg",
+    "modifiedAt": "2025-05-15"
   },
   {
     "path": "/blog/guided-backpacking-yosemite-hidden-eastern-sierras",
@@ -1189,7 +2570,10 @@
     "seoTitle": "Guide's Favorite: Hidden Yosemite Backpacking Adventure",
     "description": "Dodge the crowds and experience one of the most stunning sides of Yosemite National Park with the Hidden Yosemite Backpacking Adventure!",
     "publishedAt": "2019-04-18",
-    "file": "guided-backpacking-yosemite-hidden-eastern-sierras.html"
+    "file": "guided-backpacking-yosemite-hidden-eastern-sierras.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/04/hidden-yosemite-backpacking-adventures-1.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/yosemite-waterfalls-yosemite-falls-guided-backpacking-tour",
@@ -1197,7 +2581,10 @@
     "seoTitle": "Yosemite Waterfalls at Their Most Raging Form",
     "description": "Yosemite waterfalls are roaring after heavy Sierra storms — join Lasting Adventures for a guided Yosemite Falls backpacking tour to see them up close.",
     "publishedAt": "2019-04-11",
-    "file": "yosemite-waterfalls-yosemite-falls-guided-backpacking-tour.html"
+    "file": "yosemite-waterfalls-yosemite-falls-guided-backpacking-tour.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/04/yosemite-waterfalls-4.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/5-benefits-alpine-start-half-dome-summit-yosemite",
@@ -1205,7 +2592,10 @@
     "seoTitle": "5 Benefits of An Alpine Start For The Half Dome Summit",
     "description": "A great cup of coffee to jumpstart an early morning summit on Half Dome in Yosemite? Yes, please.",
     "publishedAt": "2019-04-02",
-    "file": "5-benefits-alpine-start-half-dome-summit-yosemite.html"
+    "file": "5-benefits-alpine-start-half-dome-summit-yosemite.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/04/half-dome-hike-1.jpg",
+    "modifiedAt": "2025-05-13"
   },
   {
     "path": "/blog/when-will-tioga-pass-half-dome-open-guess-the-date-yosemite",
@@ -1213,7 +2603,10 @@
     "seoTitle": "When Will Half Dome summit & Tioga Pass open for 2019?",
     "description": "When will Tioga Pass and Half Dome cables open? Guess and win $500 toward your next backpacking or summer camp adventure!",
     "publishedAt": "2019-03-28",
-    "file": "when-will-tioga-pass-half-dome-open-guess-the-date-yosemite.html"
+    "file": "when-will-tioga-pass-half-dome-open-guess-the-date-yosemite.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/03/when-will-half-dome-open-2.jpeg",
+    "modifiedAt": "2025-05-21"
   },
   {
     "path": "/blog/comfort-zone-home-in-yosemite",
@@ -1221,7 +2614,10 @@
     "seoTitle": "Comfort Zone: A Yosemite Adventure in Pursuit of Progress",
     "description": "A new guide muses on challenging comfort zones during a Yosemite adventure in pursuit of progress, and making the park feel like home for the season.",
     "publishedAt": "2019-03-08",
-    "file": "comfort-zone-home-in-yosemite.html"
+    "file": "comfort-zone-home-in-yosemite.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/03/yosmite-adventures-comfort-zone-1.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/young-womens-adventure-experience-yosemite",
@@ -1229,7 +2625,10 @@
     "seoTitle": "Lessons From Yosemite's Women's Adventure Camp",
     "description": "Refining expectations and exploring gender roles on a Yosemite women's adventure camp backpacking trip, in this participant's own words from the trail.",
     "publishedAt": "2019-03-03",
-    "file": "young-womens-adventure-experience-yosemite.html"
+    "file": "young-womens-adventure-experience-yosemite.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/03/young-women-adventures-3.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/seven-best-sites-to-visit-lassen-volcanic-national-park-summer-camp",
@@ -1237,7 +2636,10 @@
     "seoTitle": "7 Must-See Sights of Lassen Volcanic National Park",
     "description": "Seven famous sites of Lassen National Park as described for a backpacking guide and Northern California Local.",
     "publishedAt": "2019-02-21",
-    "file": "seven-best-sites-to-visit-lassen-volcanic-national-park-summer-camp.html"
+    "file": "seven-best-sites-to-visit-lassen-volcanic-national-park-summer-camp.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/02/lassen-volcanic-national-top-attractions-1.jpg",
+    "modifiedAt": "2025-05-13"
   },
   {
     "path": "/blog/five-unique-sights-to-see-during-summer-camp-in-olympic-national-park",
@@ -1245,7 +2647,10 @@
     "seoTitle": "5 Unique Sights at Olympic National Park Summer Camp",
     "description": "Olympic National Park's unique wildlife and flora create an unforgettable summer camp experience for youth and teens alike.",
     "publishedAt": "2019-02-15",
-    "file": "five-unique-sights-to-see-during-summer-camp-in-olympic-national-park.html"
+    "file": "five-unique-sights-to-see-during-summer-camp-in-olympic-national-park.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/02/olympic-national-park-top-attractions.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/backpackers-soundtrack-songs-for-the-wilderness-lasting-adventures",
@@ -1253,7 +2658,10 @@
     "seoTitle": "The Backpacker's Playlist: Songs for the Wilderness",
     "description": "Wild-inspired songs for any journey. Check out this backpacking playlist curated by Yosemite's #1 rated camp and guide service.",
     "publishedAt": "2019-02-06",
-    "file": "backpackers-soundtrack-songs-for-the-wilderness-lasting-adventures.html"
+    "file": "backpackers-soundtrack-songs-for-the-wilderness-lasting-adventures.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/02/hiking-playlists-1.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/why-spending-more-time-outside-should-be-a-part-of-your-new-years-resolution",
@@ -1261,7 +2669,10 @@
     "seoTitle": "Spending Time Outside: Your New Year's Resolution",
     "description": "Make spending more time outside your New Year's resolution. See how hiking and the outdoors boost your health, savings, relationships, and personal goals.",
     "publishedAt": "2019-01-07",
-    "file": "why-spending-more-time-outside-should-be-a-part-of-your-new-years-resolution.html"
+    "file": "why-spending-more-time-outside-should-be-a-part-of-your-new-years-resolution.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2019/01/outdoor-new-years-resolution-1.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/why-i-guide-by-juliet-ramirez",
@@ -1269,7 +2680,10 @@
     "seoTitle": "Why I Guide: Juliet Ramirez's Story",
     "description": "Guide Juliet Ramirez shares why she guides: how the wilderness helped her find strength and capability she never knew she had growing up on the Gulf Coast.",
     "publishedAt": "2018-12-20",
-    "file": "why-i-guide-by-juliet-ramirez.html"
+    "file": "why-i-guide-by-juliet-ramirez.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2018/12/yosemite-backpacking-guides-1.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/why-i-guide-by-riley-cox",
@@ -1277,7 +2691,10 @@
     "seoTitle": "Why I Guide: Riley Cox's Half Dome Story",
     "description": "Guide Riley Cox shares why he guides: the emotional story of coaching a fearful client up the Half Dome cables on a six-day Sierra Nevada backpacking trip.",
     "publishedAt": "2018-12-10",
-    "file": "why-i-guide-by-riley-cox.html"
+    "file": "why-i-guide-by-riley-cox.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2018/12/yosemite-backpacking-guides-riley-1.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/how-to-sleep-warm-when-its-cold-outside",
@@ -1285,7 +2702,10 @@
     "seoTitle": "How to Sleep Warm When It's Cold Outside",
     "description": "Don't let your gear hibernate for winter. Learn how to sleep warm when it's cold outside with these cold-weather backpacking tips to extend your season.",
     "publishedAt": "2018-11-06",
-    "file": "how-to-sleep-warm-when-its-cold-outside.html"
+    "file": "how-to-sleep-warm-when-its-cold-outside.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2018/11/how-to-stay-warm-camping-in-cold-weather-1.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/5-yosemite-themed-halloween-costumes",
@@ -1293,7 +2713,10 @@
     "seoTitle": "5 Yosemite-Themed Halloween Costumes",
     "description": "Celebrate fall with 5 Yosemite-themed Halloween costume ideas inspired by the park's peaks, wildlife, and golden autumn scenery. Perfect for nature lovers.",
     "publishedAt": "2018-10-29",
-    "file": "5-yosemite-themed-halloween-costumes.html"
+    "file": "5-yosemite-themed-halloween-costumes.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2018/10/outdoorsy-halloween-costumes-1.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/john-muir-athon-account-adventure-yosemite",
@@ -1301,7 +2724,10 @@
     "seoTitle": "The John-Muir-Athon: 26.2 Miles Across Yosemite",
     "description": "One guide's account of the John-Muir-Athon: a 26.2-mile trek from Tuolumne Meadows over Clouds Rest to Yosemite Valley, honoring John Muir's legacy.",
     "publishedAt": "2018-10-10",
-    "file": "john-muir-athon-account-adventure-yosemite.html"
+    "file": "john-muir-athon-account-adventure-yosemite.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2018/10/john-muir-yosemite-1.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/yoga-in-the-fall",
@@ -1309,7 +2735,10 @@
     "seoTitle": "Why You Should Do Yoga in Yosemite This Fall",
     "description": "As summer crowds fade, fall is the perfect time for yoga in Yosemite. Discover the benefits of pairing yoga with backpacking on a Yosemite yoga retreat.",
     "publishedAt": "2018-09-24",
-    "file": "yoga-in-the-fall.html"
+    "file": "yoga-in-the-fall.html",
+    "author": "Chris Hubach",
+    "image": "https://lastingadventures.com/wp-content/uploads/2018/09/yosemite-yoga-retreats-1.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/top-10-questions-lasting-adventures-ferguson-fire",
@@ -1317,7 +2746,10 @@
     "seoTitle": "Ferguson Fire FAQ: Top 10 Questions Answered",
     "description": "Top 10 questions about the 2018 Ferguson Fire near Yosemite answered: its size, location along Highway 140, and how it affected trips in the area.",
     "publishedAt": "2018-07-26",
-    "file": "top-10-questions-lasting-adventures-ferguson-fire.html"
+    "file": "top-10-questions-lasting-adventures-ferguson-fire.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2018/07/ferguson-fire-1.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/wildlife-yosemite-backpacking-trip-worried",
@@ -1325,7 +2757,10 @@
     "seoTitle": "Yosemite Backpacking Wildlife: Should I Be Worried?",
     "description": "Nervous about animals in the backcountry? Here's what wildlife you'll really encounter on a Yosemite backpacking trip and why you don't need to worry.",
     "publishedAt": "2018-05-26",
-    "file": "wildlife-yosemite-backpacking-trip-worried.html"
+    "file": "wildlife-yosemite-backpacking-trip-worried.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2018/05/is-wildlife-in-yosemite-dangerous-3.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/youth-conditioning-preparing-child-summer-backpacking-trip-yosemite",
@@ -1333,7 +2768,10 @@
     "seoTitle": "Youth Conditioning for a Yosemite Backpacking Trip",
     "description": "Help your child prepare for a summer backpacking trip in Yosemite. Simple youth conditioning tips: hiking, stairs, and gradual training to get trail-ready.",
     "publishedAt": "2018-05-18",
-    "file": "youth-conditioning-preparing-child-summer-backpacking-trip-yosemite.html"
+    "file": "youth-conditioning-preparing-child-summer-backpacking-trip-yosemite.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2018/05/preparing-your-child-for-backpacking-summer-camp-3.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/child-ready-backpacking-summer-camp",
@@ -1341,7 +2779,11 @@
     "seoTitle": "Is Your Child Ready for a Backpacking Camp?",
     "description": "Wondering if your child is ready for a backpacking summer camp? Here's what to consider before sending your kid on a multi-day California adventure.",
     "publishedAt": "2018-02-13",
-    "file": "child-ready-backpacking-summer-camp.html"
+    "file": "child-ready-backpacking-summer-camp.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/11/Group-funny-shot-in-Curry-Village.jpg",
+    "imageAlt": "Group funny shot at the end in Curry Village",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/take-budget-friendly-relaxing-vacation-year",
@@ -1349,7 +2791,10 @@
     "seoTitle": "How to Take a Budget-Friendly, Relaxing Vacation",
     "description": "The holidays can be stressful and pricey. Here's how to take a budget-friendly, relaxing vacation, even a short getaway, without breaking the bank.",
     "publishedAt": "2017-12-15",
-    "file": "take-budget-friendly-relaxing-vacation-year.html"
+    "file": "take-budget-friendly-relaxing-vacation-year.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/12/budget-friendly-summer-travel-1.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/five-ways-to-prepare-for-a-family-backpacking-trip",
@@ -1357,7 +2802,21 @@
     "seoTitle": "Five Ways to Prepare for a Family Backpacking Trip",
     "description": "If you've ever wanted to take the family on a backpacking trip there are some key things to do ahead of time to make things run smoothly.",
     "publishedAt": "2017-12-05",
-    "file": "five-ways-to-prepare-for-a-family-backpacking-trip.html"
+    "file": "five-ways-to-prepare-for-a-family-backpacking-trip.html",
+    "author": "Lasting Adventures",
+    "tags": [
+      "Backpacking",
+      "family backpacking"
+    ],
+    "categories": [
+      "Backpacking"
+    ],
+    "keywords": [
+      "Backpacking",
+      "family backpacking"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/12/yosemite-family-adventures-1.jpg",
+    "modifiedAt": "2024-03-19"
   },
   {
     "path": "/blog/givingtuesday-and-beyond-2",
@@ -1365,7 +2824,10 @@
     "seoTitle": "#GivingTuesday and Beyond",
     "description": "This #GivingTuesday and beyond, your donation helps give youth the chance to experience nature, build confidence, and explore the great outdoors with us.",
     "publishedAt": "2017-11-16",
-    "file": "givingtuesday-and-beyond-2.html"
+    "file": "givingtuesday-and-beyond-2.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/11/giving-tuesday-lasting-adventures-3.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/yosemite-guided-tours-can-conquer-6-hours",
@@ -1373,7 +2835,10 @@
     "seoTitle": "Yosemite Guided Tours You Can Do in 6 Hours",
     "description": "Short on time in Yosemite? These guided day tours fit in under 6 hours: see Vernal Fall, Nevada Fall, Mirror Lake, and more with an expert local guide.",
     "publishedAt": "2017-11-06",
-    "file": "yosemite-guided-tours-can-conquer-6-hours.html"
+    "file": "yosemite-guided-tours-can-conquer-6-hours.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/11/best-yosemite-day-hikes-3.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/yosemite-fall-backpacking-how-to-backpack-in-the-rain",
@@ -1381,7 +2846,10 @@
     "seoTitle": "Yosemite Fall Backpacking: How to Hike in the Rain",
     "description": "Fall backpacking in Yosemite means fewer crowds and some rain. Get gear, safety, and camp tips for staying dry and comfortable backpacking in the rain.",
     "publishedAt": "2017-10-17",
-    "file": "yosemite-fall-backpacking-how-to-backpack-in-the-rain.html"
+    "file": "yosemite-fall-backpacking-how-to-backpack-in-the-rain.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/10/yosemite-fall-backpacking-in-the-rain-1.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/top-5-fall-hikes-yosemite",
@@ -1389,7 +2857,10 @@
     "seoTitle": "Top 5 Fall Hikes in Yosemite National Park",
     "description": "Experience Yosemite's quieter side this autumn. Discover the top 5 fall hikes: crisp air, changing leaves, and fewer crowds.",
     "publishedAt": "2017-09-21",
-    "file": "top-5-fall-hikes-yosemite.html"
+    "file": "top-5-fall-hikes-yosemite.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/09/best-yosemite-fall-hikes-1.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/rae-lakes-loop-kings-canyon-national-park",
@@ -1397,7 +2868,10 @@
     "seoTitle": "Rae Lakes Loop in Kings Canyon National Park",
     "description": "Explore the 40-mile Rae Lakes Loop in Kings Canyon, a strenuous guided High Sierra backpacking trip over Glen Pass and along the famous John Muir Trail.",
     "publishedAt": "2017-09-06",
-    "file": "rae-lakes-loop-kings-canyon-national-park.html"
+    "file": "rae-lakes-loop-kings-canyon-national-park.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/09/rae-lakes-loop-kings-canyon-1.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/yosemite-adventures-top-30-instagram-posts-summer",
@@ -1405,7 +2879,10 @@
     "seoTitle": "Top 30 Yosemite Instagram Posts of Summer",
     "description": "We combed through 134,000+ photos to find the 30 best Yosemite Instagram posts of the summer. See the adventure inspiration.",
     "publishedAt": "2017-08-23",
-    "file": "yosemite-adventures-top-30-instagram-posts-summer.html"
+    "file": "yosemite-adventures-top-30-instagram-posts-summer.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/08/best-yosemite-photos-2.png",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/clouds-rest-vs-half-dome-one-hike",
@@ -1413,7 +2890,10 @@
     "seoTitle": "Clouds Rest vs. Half Dome: Which Yosemite Hike?",
     "description": "Clouds Rest or Half Dome? Compare these two iconic Yosemite day hikes to find out which adventure is the right fit for your trip.",
     "publishedAt": "2017-07-16",
-    "file": "clouds-rest-vs-half-dome-one-hike.html"
+    "file": "clouds-rest-vs-half-dome-one-hike.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/07/clouds-rest-vs-half-dome-4.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/4th-july-week-yosemite-right",
@@ -1421,7 +2901,22 @@
     "seoTitle": "How to Do 4th of July Week in Yosemite Right",
     "description": "Plan the perfect 4th of July week in Yosemite: tips on beating crowds, parking, shuttles, campsites, and trails during one of the park's busiest weeks.",
     "publishedAt": "2017-06-29",
-    "file": "4th-july-week-yosemite-right.html"
+    "file": "4th-july-week-yosemite-right.html",
+    "author": "Lasting Adventures",
+    "tags": [
+      "4th of July",
+      "Camping",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "4th of July",
+      "Camping",
+      "Yosemite",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/07/shutterstock_12919315.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/5-reasons-get-young-women-outside",
@@ -1429,7 +2924,10 @@
     "seoTitle": "5 Reasons to Get Young Women Outside",
     "description": "Five powerful reasons to get young women outside: how hiking, camping, and time in nature build confidence, health, and lifelong skills in girls.",
     "publishedAt": "2017-05-11",
-    "file": "5-reasons-get-young-women-outside.html"
+    "file": "5-reasons-get-young-women-outside.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/05/why-to-get-women-outside.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/thank-you-for-booking",
@@ -1437,7 +2935,10 @@
     "seoTitle": "Why I Love Guiding in Yosemite",
     "description": "A Yosemite guide shares why he loves his job: rediscovering the magic of the park's iconic trails through the eyes of first-time visitors on every trip.",
     "publishedAt": "2017-05-01",
-    "file": "thank-you-for-booking.html"
+    "file": "thank-you-for-booking.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/05/thank-you-for-booking.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/take-care-three-common-outdoor-ailments",
@@ -1445,7 +2946,11 @@
     "seoTitle": "Self-Care: 3 Common Outdoor Ailments to Avoid",
     "description": "The first step to a great outdoor adventure is self-care. Learn three common outdoor ailments, and how to prevent and treat them, before you hit the trail.",
     "publishedAt": "2017-04-24",
-    "file": "take-care-three-common-outdoor-ailments.html"
+    "file": "take-care-three-common-outdoor-ailments.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/07/yosemite-backpacking-half-dome-glacier-point-hike.jpg",
+    "imageAlt": "View from Glacier point to half dome on one of our Yosemite backpacking trips",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/lord-rings-taught-backpacking",
@@ -1453,7 +2958,10 @@
     "seoTitle": "What Lord of the Rings Taught Me About Backpacking",
     "description": "From Gandalf to Mt. Doom: five fun backpacking lessons The Lord of the Rings taught us about adventure, trail partners, ultralight gear, and good snacks.",
     "publishedAt": "2017-04-18",
-    "file": "lord-rings-taught-backpacking.html"
+    "file": "lord-rings-taught-backpacking.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/04/lord-of-the-rings-hiking.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/yosemitebooks",
@@ -1461,7 +2969,10 @@
     "seoTitle": "Top 5 Books to Read Before Visiting Yosemite",
     "description": "Become a Yosemite buff before you visit. Explore the top 5 books to read, from John Muir's classics to Yosemite history and unforgettable true stories.",
     "publishedAt": "2017-04-10",
-    "file": "yosemitebooks.html"
+    "file": "yosemitebooks.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/04/best-yosemite-books.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/6-ways-find-local-adventure",
@@ -1469,7 +2980,10 @@
     "seoTitle": "6 Ways to Find Local Adventure",
     "description": "Looking for adventure close to home? Discover 6 simple ways to find local hikes, trails, and outdoor escapes right in your own backyard today.",
     "publishedAt": "2017-04-03",
-    "file": "6-ways-find-local-adventure.html"
+    "file": "6-ways-find-local-adventure.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/04/how-to-find-local-adventures.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/take-photos-leave-footprints",
@@ -1477,7 +2991,10 @@
     "seoTitle": "Take Only Photos, Leave Only Footprints: LNT 101",
     "description": "With 5 million visitors a year, every choice matters in Yosemite. Learn Leave No Trace principles to minimize your impact and protect the wilderness.",
     "publishedAt": "2017-03-28",
-    "file": "take-photos-leave-footprints.html"
+    "file": "take-photos-leave-footprints.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/03/leave-only-footprints.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/top-5-reason-get-child-wilderness-certified",
@@ -1485,7 +3002,10 @@
     "seoTitle": "Top 5 Reasons to Get Your Child Wilderness Certified",
     "description": "Five reasons to enroll your child in a wilderness summer camp: building leadership, confidence, and unforgettable memories away from screens this summer.",
     "publishedAt": "2017-03-13",
-    "file": "top-5-reason-get-child-wilderness-certified.html"
+    "file": "top-5-reason-get-child-wilderness-certified.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/03/wilderness-certification-for-kids-6.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/baby-booties-save-soles",
@@ -1493,7 +3013,10 @@
     "seoTitle": "Baby Your Booties and Save Your Soles",
     "description": "A pair of baby booties left on the trail leads to an unexpected story of kindness, connection, and trail magic in Yosemite.",
     "publishedAt": "2017-03-06",
-    "file": "baby-booties-save-soles.html"
+    "file": "baby-booties-save-soles.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/03/take-care-of-your-feet-hiking.jpg",
+    "modifiedAt": "2025-05-09"
   },
   {
     "path": "/blog/a-month-in-the-backcountry",
@@ -1501,7 +3024,10 @@
     "seoTitle": "A Month in the Backcountry: A 30-Day Adventure",
     "description": "How a month in the backcountry can change your life. Inside the Yosemite Leadership Expedition and the transformative power of a 30-day wilderness trip.",
     "publishedAt": "2017-02-20",
-    "file": "a-month-in-the-backcountry.html"
+    "file": "a-month-in-the-backcountry.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/02/how-backpacking-changes-your-life.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/backcountry-gourmet",
@@ -1509,7 +3035,10 @@
     "seoTitle": "Backcountry Gourmet: 5 Backpacking Recipes",
     "description": "Ditch the dehydrated meals. Try 5 backcountry gourmet backpacking recipes, plus the lightweight cooking gear you need to make fresh food on the trail.",
     "publishedAt": "2017-02-06",
-    "file": "backcountry-gourmet.html"
+    "file": "backcountry-gourmet.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/02/best-backpacking-recipes.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/start-today",
@@ -1517,7 +3046,10 @@
     "seoTitle": "Start Today: Lessons from the Camino de Santiago",
     "description": "What the Camino de Santiago teaches us about taking the first step. A guide's reflection on starting your journey today, no matter where you come from.",
     "publishedAt": "2017-01-31",
-    "file": "start-today.html"
+    "file": "start-today.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/01/Camino-de-Santiago.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/no-half-dome-permit-no-problem",
@@ -1525,7 +3057,10 @@
     "seoTitle": "5 Best Yosemite Summits Without a Permit",
     "description": "No Half Dome permit? No problem. Discover five of the best Yosemite summits you can hike without a permit, complete with mileage, elevation, and difficulty.",
     "publishedAt": "2017-01-23",
-    "file": "no-half-dome-permit-no-problem.html"
+    "file": "no-half-dome-permit-no-problem.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/01/best-yosemite-hikes-no-permit.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/winter-review-oros-apparel",
@@ -1533,7 +3068,10 @@
     "seoTitle": "Oros Apparel Winter Review",
     "description": "Our winter review of Oros Apparel: how the Orion Parka's NASA-derived SolarCore aerogel insulation keeps you warmer than down on cold Yosemite trips.",
     "publishedAt": "2017-01-12",
-    "file": "winter-review-oros-apparel.html"
+    "file": "winter-review-oros-apparel.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/01/oros-apparel-review.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/featured-gear-review-gregory-jade-zulu-backpacks",
@@ -1541,7 +3079,17 @@
     "seoTitle": "Gregory Jade & Zulu Backpacks Gear Review",
     "description": "Our gear review of the Gregory Jade and Zulu backpacks after a full season guiding in Yosemite. See how these packs performed mile after mile on the trail.",
     "publishedAt": "2016-10-11",
-    "file": "featured-gear-review-gregory-jade-zulu-backpacks.html"
+    "file": "featured-gear-review-gregory-jade-zulu-backpacks.html",
+    "author": "Lasting Adventures",
+    "tags": [
+      "Gregory"
+    ],
+    "keywords": [
+      "Gregory"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2016/10/gregory-backpack-review-1.jpg",
+    "imageAlt": "Outdoor Summer Camps Olympic National Park",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/leave-no-trace-principles-backpacking-yosemite",
@@ -1549,7 +3097,16 @@
     "seoTitle": "Leave No Trace Principles For Backpacking In Yosemite",
     "description": "Our most cherished responsibility as a guide service is to be stewards of the Yosemite backcountry. Read more on our Leave No Trace background here!",
     "publishedAt": "2016-04-19",
-    "file": "leave-no-trace-principles-backpacking-yosemite.html"
+    "file": "leave-no-trace-principles-backpacking-yosemite.html",
+    "author": "Lasting Adventures",
+    "tags": [
+      "Leave No Trace"
+    ],
+    "keywords": [
+      "Leave No Trace"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/11/best-yosemite-day-hikes-4.jpg",
+    "modifiedAt": "2022-07-29"
   },
   {
     "path": "/blog/hike-half-dome-yosemite-adventure-bucket-list-permits",
@@ -1557,7 +3114,16 @@
     "seoTitle": "How to Hike Half Dome | Permits & Bucket List Tips",
     "description": "Planning to hike Half Dome? We've got Half Dome permits covered, plus tips to make this bucket-list Yosemite adventure happen.",
     "publishedAt": "2016-03-15",
-    "file": "hike-half-dome-yosemite-adventure-bucket-list-permits.html"
+    "file": "hike-half-dome-yosemite-adventure-bucket-list-permits.html",
+    "author": "Lasting Adventures",
+    "tags": [
+      "Hike Half Dome"
+    ],
+    "keywords": [
+      "Hike Half Dome"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/02/half-dome-yosemite-guided-backpacking-trips-10.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/hiking-half-dome-everything-you-need-to-know-a-clients-perspective",
@@ -1565,7 +3131,16 @@
     "seoTitle": "Hiking Half Dome: A Client's Perspective",
     "description": "Read a client's detailed take on hiking Half Dome with Lasting Adventures, from recommended gear to what to expect on the trail.",
     "publishedAt": "2015-11-16",
-    "file": "hiking-half-dome-everything-you-need-to-know-a-clients-perspective.html"
+    "file": "hiking-half-dome-everything-you-need-to-know-a-clients-perspective.html",
+    "author": "Lasting Adventures",
+    "tags": [
+      "Half Dome"
+    ],
+    "keywords": [
+      "Half Dome"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2015/11/hiking-half-dome-2.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/adventure-summer-camps-highlights",
@@ -1573,7 +3148,10 @@
     "seoTitle": "Yosemite Adventure Summer Camps: Director's Highlights",
     "description": "Highlights from our Yosemite adventure summer camps, including challenging campers to summit Half Dome and other iconic backcountry experiences.",
     "publishedAt": "2015-02-13",
-    "file": "adventure-summer-camps-highlights.html"
+    "file": "adventure-summer-camps-highlights.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/03/national-parks-outdoor-summer-camps.jpg",
+    "modifiedAt": "2026-06-14"
   },
   {
     "path": "/blog/2015-digital-detox-yosemite-backpacking",
@@ -1581,7 +3159,10 @@
     "seoTitle": "Digital Detox: Why You Need a Backpacking Trip",
     "description": "Give your mind a break from constant screen time. Discover how a Yosemite backpacking trip doubles as the ultimate digital detox.",
     "publishedAt": "2015-01-15",
-    "file": "2015-digital-detox-yosemite-backpacking.html"
+    "file": "2015-digital-detox-yosemite-backpacking.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2015/01/yosemite-digital-detox-1.jpg",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/give-gift-adventure-year-yosemite-hiking-backpacking-summer-camp-specials",
@@ -1589,7 +3170,10 @@
     "seoTitle": "Yosemite Hiking, Backpacking, Summer Camp Holiday Specials",
     "description": "Give the gift of adventure to your family this year with Yosemite hiking, backpacking, and Summer Camp specials from Lasting Adventures!",
     "publishedAt": "2014-12-17",
-    "file": "give-gift-adventure-year-yosemite-hiking-backpacking-summer-camp-specials.html"
+    "file": "give-gift-adventure-year-yosemite-hiking-backpacking-summer-camp-specials.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2014/12/give-the-gift-of-adventure-1.jpg",
+    "modifiedAt": "2025-05-13"
   },
   {
     "path": "/blog/mission-one-health-yosemite-2",
@@ -1597,7 +3181,10 @@
     "seoTitle": "Mission One Health: Yosemite Teen Science Camp",
     "description": "Mission One Health: Yosemite, a UC Davis teen enrichment camp where students backpack the backcountry exploring epidemiology, wildlife, and veterinary science.",
     "publishedAt": "2014-04-09",
-    "file": "mission-one-health-yosemite-2.html"
+    "file": "mission-one-health-yosemite-2.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2021/05/bears-in-yosemite-facts-7.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/lasting-adventures-inc-offer-50-yosemite-adventure-summer-camps-gateway-youth",
@@ -1605,7 +3192,10 @@
     "seoTitle": "Lasting Adventures, Inc. to offer 50% off",
     "description": "Lasting Adventures to offer 50% off for local Gateway youth in proximity to Yosemite National Park.",
     "publishedAt": "2014-03-17",
-    "file": "lasting-adventures-inc-offer-50-yosemite-adventure-summer-camps-gateway-youth.html"
+    "file": "lasting-adventures-inc-offer-50-yosemite-adventure-summer-camps-gateway-youth.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2014/03/lasting-adventures-1.jpg",
+    "modifiedAt": "2022-07-29"
   },
   {
     "path": "/blog/yosemite-adventure-bracelets-summer-camp-tradition",
@@ -1613,7 +3203,10 @@
     "seoTitle": "Yosemite Adventure Bracelets - A Summer Camp Tradition",
     "description": "Yosemite Adventure Bracelet is given on every Lasting Adventures youth summer camp program in Yosemite National Park as a reminder of the accomplishment.",
     "publishedAt": "2014-01-28",
-    "file": "yosemite-adventure-bracelets-summer-camp-tradition.html"
+    "file": "yosemite-adventure-bracelets-summer-camp-tradition.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/03/national-parks-outdoor-summer-camps-6.jpg",
+    "modifiedAt": "2022-07-29"
   },
   {
     "path": "/blog/yosemite-summer-camp-18-year-anniversary",
@@ -1621,7 +3214,16 @@
     "seoTitle": "Yosemite Summer Camp Reaches 18-year Anniversary",
     "description": "Lasting Adventures' Yosemite summer camp reaches its' 18th year anniversary in 2014. We are offering a 20% discount before April 1st, 2014.",
     "publishedAt": "2014-01-20",
-    "file": "yosemite-summer-camp-18-year-anniversary.html"
+    "file": "yosemite-summer-camp-18-year-anniversary.html",
+    "author": "Lasting Adventures",
+    "tags": [
+      "Yosemite Summer Camp 2014 Special"
+    ],
+    "keywords": [
+      "Yosemite Summer Camp 2014 Special"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/03/national-parks-outdoor-summer-camps.jpg",
+    "modifiedAt": "2022-09-27"
   },
   {
     "path": "/blog/lasting-adventures-season-review",
@@ -1629,7 +3231,10 @@
     "seoTitle": "Lasting Adventures: Yosemite Season in Review",
     "description": "Lasting Adventure had an unforgettable season in Yosemite, ranging from backcountry weddings to the California Rim Fire and Government-Shutdown.",
     "publishedAt": "2013-12-21",
-    "file": "lasting-adventures-season-review.html"
+    "file": "lasting-adventures-season-review.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2013/12/yosemite-season-in-review-1.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/3-yosemite-backpacking-trips-this-fall-not-to-miss-out-on-special-discounts-inside",
@@ -1637,7 +3242,10 @@
     "seoTitle": "3 Fall Yosemite Backpacking Trips Not to Miss",
     "description": "Three unforgettable fall Yosemite backpacking trips: Half Dome, Clouds Rest, and Vogelsang, with special seasonal discounts on September and October dates.",
     "publishedAt": "2013-09-20",
-    "file": "3-yosemite-backpacking-trips-this-fall-not-to-miss-out-on-special-discounts-inside.html"
+    "file": "3-yosemite-backpacking-trips-this-fall-not-to-miss-out-on-special-discounts-inside.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2017/09/best-yosemite-fall-hikes-5.jpg",
+    "modifiedAt": "2026-06-09"
   },
   {
     "path": "/blog/3-summits-3-sunsets-and-1-incredible-journey",
@@ -1645,7 +3253,23 @@
     "seoTitle": "3 Summits, 3 Sunsets: A Yosemite Backpacking Story",
     "description": "Read a guest's TripAdvisor review of our popular 3 Summits, 3 Sunsets Yosemite backpacking trip and see why guests keep coming back.",
     "publishedAt": "2013-08-15",
-    "file": "3-summits-3-sunsets-and-1-incredible-journey.html"
+    "file": "3-summits-3-sunsets-and-1-incredible-journey.html",
+    "author": "Lasting Adventures",
+    "tags": [
+      "Backpacking Yosemite",
+      "Cloud's Rest",
+      "Half Dome",
+      "TripAdvisor"
+    ],
+    "keywords": [
+      "Backpacking Yosemite",
+      "Cloud's Rest",
+      "Half Dome",
+      "TripAdvisor"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/02/Yosemite-Backpacking-Trips-Three-Summits-Half-Dome.jpg",
+    "imageAlt": "View from one of Our Yosemite Backpacking trips",
+    "modifiedAt": "2026-08-30"
   },
   {
     "path": "/blog/looking-forward-to-another-hiking-adventure-next-summer-tripadvisor-review",
@@ -1653,7 +3277,22 @@
     "seoTitle": "“Looking Forward to Another Hiking Adventure...Next Summer!” - TripAdvisor Review",
     "description": "“The core of mans’ spirit comes from new experiences.” ― Jon Krakauer, Into the Wild",
     "publishedAt": "2013-08-12",
-    "file": "looking-forward-to-another-hiking-adventure-next-summer-tripadvisor-review.html"
+    "file": "looking-forward-to-another-hiking-adventure-next-summer-tripadvisor-review.html",
+    "author": "Lasting Adventures",
+    "tags": [
+      "Summer camp",
+      "TripAdvisor review",
+      "Yosemite National Park",
+      "Yosemite youth program"
+    ],
+    "keywords": [
+      "Summer camp",
+      "TripAdvisor review",
+      "Yosemite National Park",
+      "Yosemite youth program"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/03/national-parks-outdoor-summer-camps-12.jpg",
+    "modifiedAt": "2022-07-29"
   },
   {
     "path": "/blog/overnight-trip-to-may-lake-tripadvisor-review",
@@ -1661,7 +3300,21 @@
     "seoTitle": "\"Overnight Trip To May Lake\" - TripAdvisor Review",
     "description": "“Overnight Trip To May Lake” – TripAdvisor Review",
     "publishedAt": "2013-08-07",
-    "file": "overnight-trip-to-may-lake-tripadvisor-review.html"
+    "file": "overnight-trip-to-may-lake-tripadvisor-review.html",
+    "author": "Lasting Adventures",
+    "tags": [
+      "May Lake",
+      "TripAdvisor review",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "May Lake",
+      "TripAdvisor review",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/02/yosemite-backpacking-trips-may-lake-snow-creek.jpg",
+    "imageAlt": "View of May Lake from one of our Yosemite Backpacking Trips",
+    "modifiedAt": "2022-07-29"
   },
   {
     "path": "/blog/yosemite-adventure-that-will-actually-last-a-lifetime",
@@ -1669,7 +3322,10 @@
     "seoTitle": "Yosemite Adventure That Will ACTUALLY Last A Lifetime!",
     "description": "Being able to be on the trails each week in the Yosemite backcountry with our youth camps, the staff here at Lasting Adventures are privileged to get to make an impact on the lives of many children each summer. This summer however, we had the chance to make a different type of impact – one that […]",
     "publishedAt": "2013-07-20",
-    "file": "yosemite-adventure-that-will-actually-last-a-lifetime.html"
+    "file": "yosemite-adventure-that-will-actually-last-a-lifetime.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2013/12/yosemite-season-in-review-2.jpg",
+    "modifiedAt": "2022-07-29"
   },
   {
     "path": "/blog/yosemite-summer-family-special",
@@ -1677,7 +3333,20 @@
     "seoTitle": "Yosemite Summer Family Special",
     "description": "In honor of Father’s Day and in an effort to encourage families to come out to one of the world’s most iconic natural parks, we are offering a 50% discount on any guided day hike or backpacking trip if you book before June 24th! If you and your family are looking for a memorable summer […]",
     "publishedAt": "2013-06-12",
-    "file": "yosemite-summer-family-special.html"
+    "file": "yosemite-summer-family-special.html",
+    "author": "Lasting Adventures",
+    "tags": [
+      "Yosemite Family Discount",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Yosemite Family Discount",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/02/Yosemite-Family-Adventures.jpg",
+    "modifiedAt": "2022-07-29"
   },
   {
     "path": "/blog/yosemite-national-parks-1-guide-service-gets-social-2",
@@ -1685,7 +3354,22 @@
     "seoTitle": "Yosemite National Park's #1 Guide Service Gets Social",
     "description": "Here at Lasting Adventures, we’ve been working tirelessly to improve our guided trips and summer camps each and every year. Due to the success the last several years, we have continued to expand our Yosemite Guide Staff, as well as our online presence. This spring, we rolled out a new website, and w",
     "publishedAt": "2013-06-11",
-    "file": "yosemite-national-parks-1-guide-service-gets-social-2.html"
+    "file": "yosemite-national-parks-1-guide-service-gets-social-2.html",
+    "author": "Lasting Adventures",
+    "tags": [
+      "Half Dome",
+      "Social Media Update",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "keywords": [
+      "Half Dome",
+      "Social Media Update",
+      "Yosemite Guide Service",
+      "Yosemite National Park"
+    ],
+    "image": "https://lastingadventures.com/wp-content/uploads/2020/02/yosemite-firefall-how-to-view-1.jpg",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/early-honeymoon",
@@ -1693,7 +3377,10 @@
     "seoTitle": "Early Honeymoon",
     "description": "Just returned from a three day excursion with two satisfied and smiley clients, Dan and Tami. They didn’t only accomplish their lifelong dream of peaking Cloud’s Rest and Half Dome whilst viewing Nevada and Vernal Falls, but are to be wed atop Yosemite’s Glacier Point on Tuesday the 4th of June. The",
     "publishedAt": "2013-06-04",
-    "file": "early-honeymoon.html"
+    "file": "early-honeymoon.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2013/12/yosemite-season-in-review-2.jpg",
+    "modifiedAt": "2022-07-29"
   },
   {
     "path": "/blog/tioga-pass-opens-today",
@@ -1701,7 +3388,11 @@
     "seoTitle": "Tioga Pass opens today!",
     "description": "Today at noon the Tioga Pass road will open allowing travelers to drive into the high country of Yosemite National Park. Known as one of many trans-Sierra highways, Highway 120 (referred to as Tioga Pass Road inside Yosemite) travels West to East across northern Yosemite and reaches 9,943 ft. at Tio",
     "publishedAt": "2013-05-11",
-    "file": "tioga-pass-opens-today.html"
+    "file": "tioga-pass-opens-today.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/02/Yosemite-National-Park-Tuolumne-Meadows-Guided-Day-Hike.jpg",
+    "imageAlt": "Autumn sunset at Tuolumne Meadow on Tioga Pass, Yosemite National Park.",
+    "modifiedAt": "2025-07-22"
   },
   {
     "path": "/blog/white-smoke-rises",
@@ -1709,7 +3400,10 @@
     "seoTitle": "White Smoke Rises...",
     "description": "…and we are excited to announce our new team. Check out our staff page on “Our Team” page on our website for a glimpse of some old and new faces. Because we yearly receive hundreds of resumes and applications from people around the world who would like to guide for us, we have very difficult […]",
     "publishedAt": "2013-03-14",
-    "file": "white-smoke-rises.html"
+    "file": "white-smoke-rises.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/03/Lasting-Adventures-Our-Team.jpg",
+    "modifiedAt": "2022-07-29"
   },
   {
     "path": "/blog/relax-and-avoid-the-half-dome-hassle",
@@ -1717,6 +3411,10 @@
     "seoTitle": "Relax and Avoid the Half Dome Hassle",
     "description": "For those of you who did not know, the permitting process for day hikes up Half Dome actually started this week. During the month of March you can log onto Recreation.gov to submit a lottery application to hike Half Dome. Although some of you may be successful in winning that “Golden Ticket;” I do w",
     "publishedAt": "2013-03-05",
-    "file": "relax-and-avoid-the-half-dome-hassle.html"
+    "file": "relax-and-avoid-the-half-dome-hassle.html",
+    "author": "Lasting Adventures",
+    "image": "https://lastingadventures.com/wp-content/uploads/2022/07/yosemite-backpacking-glacier-point-to-half-dome-8.jpg",
+    "imageAlt": "Soaking in the view from the summit on one of our Half Dome Backpacking trips",
+    "modifiedAt": "2022-07-29"
   }
 ]

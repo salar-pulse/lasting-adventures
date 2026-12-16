@@ -10,7 +10,8 @@ import {
   toggleReviewAction,
 } from "@/app/admin/reviews/actions";
 import type { FormState } from "@/app/admin/actions";
-import { ErrorNote, dangerButton, fieldClass, hintClass, panelBody, primaryButton, secondaryButton, searchField } from "@/components/admin/ui";
+import { Tip } from "@/components/admin/tip";
+import { ErrorNote, dangerButton, fieldClass, panelBody, primaryButton, secondaryButton, searchField } from "@/components/admin/ui";
 import { ReviewPages } from "@/components/admin/review-pages";
 import { ReviewStatus, ReviewViewPicker, disclosureClass, matchesView, summaryClass, type ReviewView } from "@/components/admin/reviews-desk";
 import type { ReviewPageChoice } from "@/lib/review-page-choices";
@@ -196,9 +197,11 @@ function SettingsForm({ settings }: { settings: GoogleReviewSettings }) {
             <input name="headline" defaultValue={settings.headline} required className={fieldClass} />
           </label>
           <label className="text-sm text-forest">
-            Introduction
+            <span>
+              Introduction
+              <Tip text="Optional. A sentence under the heading." />
+            </span>
             <textarea name="intro" defaultValue={settings.intro} rows={2} className={fieldClass} />
-            <span className={hintClass}>Optional. A sentence under the heading.</span>
           </label>
           <label className="flex items-center gap-2 text-sm text-forest">
             <input name="showOnHome" type="checkbox" defaultChecked={settings.showOnHome} className="h-4 w-4 accent-forest" />

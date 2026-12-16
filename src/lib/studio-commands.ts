@@ -33,6 +33,7 @@ export function studioCommands(role?: "admin" | "contributor"): StudioCommand[] 
     places.push(
       { href: "/admin/trips/", label: "Trips", detail: "Stories, prices, and who a trip is for", group: "Places" },
       { href: "/admin/trips/new/", label: "Add a trip", detail: "Starts as a draft", group: "Places" },
+      { href: "/admin/booking/", label: "Booking", detail: "How to add a trip, and what to update in Xola", group: "Places" },
       { href: "/admin/guide/", label: "Guide", detail: "Pages and trips the guide can use", group: "Places" },
     );
   }
@@ -47,7 +48,7 @@ export function studioCommands(role?: "admin" | "contributor"): StudioCommand[] 
     },
     { href: "/admin/media/", label: "Pictures", detail: "Upload, name, and sort photographs", group: "Places" },
     { href: "/admin/look/", label: "Look", detail: "Colors, fonts, and type size", group: "Places" },
-    { href: "/admin/office/", label: "Contact", detail: "Phone, address, and the header line", group: "Places" },
+    { href: "/admin/office/", label: "Contact", detail: "Phone, address, social icons, and the header line", group: "Places" },
     { href: "/admin/sitemap/", label: "Menus", detail: "The site menu and what search engines list", group: "Places" },
     { href: "/design-review/", label: "Design review", detail: "Notes on each page", group: "Places" },
     role === "contributor"

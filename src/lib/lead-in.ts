@@ -29,6 +29,7 @@ export function openingLead(text: string) {
   for (let i = 0; i < commas.length - 1; i += 1) {
     acc = i === 0 ? commas[0] : `${acc},${commas[i]}`;
     const candidate = acc.trim();
+    if (/FAQs$/i.test(candidate) && candidate.length >= 8 && candidate.length <= 56) return candidate;
     if (candidate.length >= 16 && candidate.length <= 56) best = candidate;
     if (candidate.length > 56) break;
   }

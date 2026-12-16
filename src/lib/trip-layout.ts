@@ -1,6 +1,6 @@
 import type { FormattedTrip, TripReview, TripSection } from "@/lib/format-body";
 
-export type TripQa = { question: string; answer: string };
+export type TripQa = { question: string; answer: string; catalogId?: string };
 export type TripDay = { title: string; meta: string; html: string };
 /** `note: null` keeps the automatic permit line. A string replaces it, and "" removes it. */
 export type TripDate = { when: string; note: string | null };
@@ -130,10 +130,11 @@ function readDate(value: unknown): TripDate | null {
 function readQa(value: unknown): TripQa | null {
   if (!value || typeof value !== "object") return null;
   const item = value as TripQa;
-  const question = clip(item.question, 200);
-  const answer = clip(item.answer, 8000);
+  const question = clip(item.question, 240);
+  const answer = clip(item.answer, 20000);
+  const catalogId = clip(item.catalogId, 96);
   if (!question) return null;
-  return { question, answer };
+  return { question, answer, ...(catalogId && /^[a-z0-9-]+$/.test(catalogId) ? { catalogId } : {}) };
 }
 
 function readModule(value: unknown): TripModule | null {

@@ -20,7 +20,7 @@ export function SectionMark({ name }: { name: IconName }) {
 
 export function SectionHeading({ id, icon, children, ruled = true }: { id?: string; icon: IconName; children: ReactNode; ruled?: boolean }) {
   return (
-    <h2 id={id} className={`flex scroll-mt-[calc(var(--site-header,6.5rem)+4.5rem)] items-center gap-3 font-serif text-2xl tracking-tight text-ink ${ruled ? "mt-12 border-t border-line pt-8" : "mt-8"}`}>
+    <h2 id={id} className={`flex scroll-mt-[calc(var(--site-header,6.5rem)+4.5rem)] items-center gap-3 font-serif text-2xl tracking-tight text-ink ${ruled ? "trip-rule mt-12 pt-8" : "mt-8"}`}>
       <SectionMark name={icon} />
       {children}
     </h2>

@@ -330,7 +330,9 @@ function JournalIndex() {
     title: post.title,
     description: post.description,
     publishedAt: post.publishedAt,
-    image: leadImage(post.path),
+    author: post.author,
+    tags: post.tags,
+    image: leadImage(post.path) || post.image || null,
   }));
   if (posts.length === 0) return null;
   return <JournalBrowser posts={posts} />;

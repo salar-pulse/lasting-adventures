@@ -1,16 +1,8 @@
 import { PhoneLink } from "@/components/phone-link";
+import { SocialLinks } from "@/components/social-links";
 import { orgNav } from "@/content/org-site";
-import { getOrg } from "@/lib/cms";
+import { getOrg, getSocialLinks } from "@/lib/cms";
 import Link from "next/link";
-
-const social = [
-  { href: "https://www.facebook.com/LastingAdventures", label: "Facebook" },
-  { href: "https://www.instagram.com/lastingadventures/", label: "Instagram" },
-  {
-    href: "https://www.tripadvisor.com/Attraction_Review-g61000-d2148199-Reviews-Lasting_Adventures-Yosemite_National_Park_California.html",
-    label: "Tripadvisor",
-  },
-];
 
 export function OrgFooter() {
   const org = getOrg();
@@ -35,13 +27,7 @@ export function OrgFooter() {
             <br />
             {org.locality}, {org.region} {org.postalCode}
           </p>
-          <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-            {social.map((item) => (
-              <a key={item.href} href={item.href} className="hover:underline" target="_blank" rel="noreferrer">
-                {item.label}
-              </a>
-            ))}
-          </p>
+          <SocialLinks links={getSocialLinks()} className="mt-5" />
         </div>
         {columns.slice(0, 3).map((column) => (
           <div key={column.label}>

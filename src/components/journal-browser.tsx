@@ -10,6 +10,8 @@ type Post = {
   title: string;
   description: string;
   publishedAt?: string;
+  author?: string;
+  tags?: string[];
   image: string | null;
 };
 
@@ -17,7 +19,7 @@ const parks = ["Yosemite", "Olympic", "Sequoia", "Joshua Tree", "Lassen"] as con
 const topics = ["Half Dome", "Backpacking", "Summer camp", "Gear"] as const;
 
 function matches(post: Post, needle: string) {
-  const hay = `${post.title} ${post.description}`.toLowerCase();
+  const hay = `${post.title} ${post.description} ${post.author ?? ""} ${(post.tags ?? []).join(" ")}`.toLowerCase();
   return hay.includes(needle.toLowerCase());
 }
 
@@ -105,10 +107,12 @@ export function JournalBrowser({ posts }: { posts: Post[] }) {
                   <Photo src={post.image} alt="" className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
                 </div>
                 <div className="flex flex-1 flex-col p-4">
-                  {post.publishedAt ? (
-                    <time dateTime={post.publishedAt} className="text-sm text-muted">
-                      {formatJournalDate(post.publishedAt)}
-                    </time>
+                  {post.publishedAt || post.author ? (
+                    <p className="text-sm text-muted">
+                      {post.publishedAt ? <time dateTime={post.publishedAt}>{formatJournalDate(post.publishedAt)}</time> : null}
+                      {post.publishedAt && post.author ? <span> · </span> : null}
+                      {post.author ? <span>{post.author}</span> : null}
+                    </p>
                   ) : null}
                   <h2 className="mt-1.5 font-serif text-xl leading-tight text-ink group-hover:underline">{post.title}</h2>
                   {post.description && post.description !== post.title ? (

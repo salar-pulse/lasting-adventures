@@ -1,5 +1,5 @@
 import { LookForm } from "@/components/admin/look-form";
-import { AdminHeading, Notice, ledeClass } from "@/components/admin/ui";
+import { AdminHeading, Notice } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/admin-auth";
 import { readStore } from "@/lib/content-store";
 import { defaultTheme } from "@/lib/theme";
@@ -12,8 +12,7 @@ export default async function LookPage({ searchParams }: { searchParams: Promise
   const theme = readStore().theme ?? defaultTheme;
   return (
     <div>
-      <AdminHeading title="Look" />
-      <p className={ledeClass}>Colors, fonts, and type size for the whole site. Saving updates every page, including the studio.</p>
+      <AdminHeading title="Look" tip="Colors, fonts, and type size for the whole site. Saving updates every page, including the studio." />
       {saved ? <Notice>Look updated.</Notice> : null}
       <LookForm theme={theme} />
     </div>

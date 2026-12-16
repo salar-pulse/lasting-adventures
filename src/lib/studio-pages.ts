@@ -9,7 +9,7 @@ import { getBlogPost } from "@/lib/blog";
 import { composeBlogHtml } from "@/lib/blog-format";
 import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getPage, getPageLayout, inSitemap, isHidden, normalizePath } from "@/lib/cms";
 import { readStore } from "@/lib/content-store";
-import { getLongformHtml, readSeedHtml } from "@/lib/longform";
+import { getLongformHtml, leadImage, readSeedHtml } from "@/lib/longform";
 import { blocksToHtml, htmlHasWords, paragraphsToHtml } from "@/lib/rich-html";
 import { keywordLine } from "@/lib/search-meta";
 import { blogPostSlug } from "@/lib/studio-nav";
@@ -201,12 +201,12 @@ export type StudioPage = {
   llmSummary: string;
 };
 
-function searchView(path: string, fallback?: { keywords?: string[]; summary?: string }) {
+function searchView(path: string, fallback?: { keywords?: string[]; summary?: string; shareImage?: string; shareImageAlt?: string }) {
   const patch = readStore().pages[path];
   return {
     indexed: readStore().placement[path]?.sitemap !== false,
-    shareImage: patch?.shareImage ?? "",
-    shareImageAlt: patch?.shareImageAlt ?? "",
+    shareImage: patch?.shareImage || fallback?.shareImage || "",
+    shareImageAlt: patch?.shareImageAlt || fallback?.shareImageAlt || "",
     keywords: keywordLine(patch?.keywords?.length ? patch.keywords : fallback?.keywords),
     llmSummary: patch?.llmSummary || fallback?.summary || "",
   };
@@ -301,8 +301,9 @@ export function editorLayout(path: string): TripLayout {
   const seeded = getLongformIndex().some((entry) => entry.path === key);
   const html = post && !seeded ? composeBlogHtml(post) : visualBody(key);
   const saved = getPageLayout(key);
-  if (!saved) return storyLayout(html);
-  if (htmlHasWords(html) && !htmlHasWords(storyHtml(saved))) {
+  let layout: TripLayout;
+  if (!saved) layout = storyLayout(html);
+  else if (htmlHasWords(html) && !htmlHasWords(storyHtml(saved))) {
     let filled = false;
     const modules = saved.modules.map((module) => {
       if (filled || module.type !== "html") return module;
@@ -310,10 +311,30 @@ export function editorLayout(path: string): TripLayout {
       return { ...module, html };
     });
     if (!filled) modules.unshift({ id: "story", hidden: false, type: "html", html });
-    return { ...saved, modules };
-  }
-  return saved;
+    layout = { ...saved, modules };
+  } else layout = saved;
+  if (!post?.faqs.length || layout.modules.some((module) => module.type === "faqs")) return layout;
+  return {
+    ...layout,
+    modules: [
+      ...layout.modules,
+      {
+        id: "faqs",
+        hidden: false,
+        type: "faqs",
+        items: post.faqs.map((item) => ({ question: item.question, answer: item.answer, ...(item.catalogId ? { catalogId: item.catalogId } : {}) })),
+      },
+    ],
+  };
 }
+
+export type JournalByline = {
+  author: string;
+  tags: string;
+  categories: string;
+  publishedAt: string;
+  modifiedAt: string;
+};
 
 export function storyEditor(path: string) {
   const key = normalizePath(path);
@@ -321,6 +342,8 @@ export function storyEditor(path: string) {
   const post = slug ? getBlogPost(slug) : null;
   const page = studioPage(key);
   const seeded = getLongformIndex().some((entry) => entry.path === key);
+  const meta = slug ? getLongformMeta(key) : null;
+  const featured = slug && !leadImage(key) ? { shareImage: meta?.image, shareImageAlt: meta?.imageAlt } : {};
   if (!page && !post) return null;
   const view: StudioPage = page ?? {
     path: key,
@@ -339,13 +362,32 @@ export function storyEditor(path: string) {
     created: true,
     visualHtml: post?.html || "<p></p>",
     note: null,
-    ...searchView(key, post ? { keywords: post.keywords, summary: post.summary } : undefined),
+    ...searchView(key, {
+      keywords: post?.keywords?.length ? post.keywords : meta?.keywords,
+      summary: post?.summary,
+      ...featured,
+    }),
   };
+  const search = searchView(key, {
+    keywords: post?.keywords?.length ? post.keywords : meta?.keywords,
+    summary: post?.summary,
+    ...featured,
+  });
   const status: "draft" | "published" = page?.removed || post?.status === "draft" ? "draft" : "published";
+  const byline: JournalByline | null = slug
+    ? {
+        author: post?.author ?? meta?.author ?? "",
+        tags: (post?.tags ?? meta?.tags ?? []).join(", "),
+        categories: (post?.categories ?? meta?.categories ?? []).join(", "),
+        publishedAt: post?.publishedAt || meta?.publishedAt || "",
+        modifiedAt: meta?.modifiedAt || "",
+      }
+    : null;
   return {
-    page: { ...view, ...searchView(key, post ? { keywords: post.keywords, summary: post.summary } : undefined) },
+    page: { ...view, ...search },
     layout: editorLayout(key),
     journal: Boolean(slug),
+    byline,
     status,
     addressLocked: addressLocked(key),
     canDelete: Boolean(post && !seeded),

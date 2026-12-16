@@ -3,6 +3,7 @@ import { Notice } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/admin-auth";
 import { blogPath } from "@/lib/blog-format";
 import { listLibrary } from "@/lib/media";
+import { listSiteFaqs } from "@/lib/site-faq-list";
 import { storyEditor } from "@/lib/studio-pages";
 import { notFound } from "next/navigation";
 
@@ -33,6 +34,8 @@ export default async function EditBlogPost({ params, searchParams }: { params: P
         addressLocked={editor.addressLocked}
         canDelete={editor.canDelete}
         deleteSlug={editor.deleteSlug}
+        byline={editor.byline}
+        faqCatalog={listSiteFaqs()}
       />
     </div>
   );

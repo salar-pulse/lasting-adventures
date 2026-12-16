@@ -6,12 +6,33 @@ import { PageView } from "@/components/page-view";
 import { TripView } from "@/components/trip-view";
 import { collections } from "@/content/site";
 import { getBlogPostByPath } from "@/lib/blog";
+import { faqsInHtml } from "@/lib/blog-format";
+import { listSiteFaqs } from "@/lib/site-faq-list";
+import { resolveSiteFaq } from "@/lib/site-faqs";
 import { activePages } from "@/lib/pages";
-import { getLongformIndex, getTrips, inSitemap, pageSearch, redirectTarget, resolvePath } from "@/lib/cms";
+import { getLongformIndex, getPageLayout, getTrips, inSitemap, pageSearch, redirectTarget, resolvePath } from "@/lib/cms";
 import { getLongformHtml, leadImage } from "@/lib/longform";
 import { articleJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
+
+function plainFaq(value: string) {
+  return value.replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/\s+/g, " ").trim();
+}
+
+function dedupeFaqs(items: { question: string; answer: string }[]) {
+  const seen = new Set<string>();
+  const faqs: { question: string; answer: string }[] = [];
+  for (const item of items) {
+    const question = plainFaq(item.question);
+    const answer = plainFaq(item.answer);
+    const id = question.toLowerCase();
+    if (!question || !answer || seen.has(id)) continue;
+    seen.add(id);
+    faqs.push({ question, answer });
+  }
+  return faqs;
+}
 
 function followRedirect(path: string) {
   const target = redirectTarget(path);
@@ -129,6 +150,18 @@ export default async function ContentPage({
     if (!html) notFound();
     const journal = entry.article.path.startsWith("/blog/");
     const post = journal ? getBlogPostByPath(entry.article.path) : null;
+    const layout = journal ? getPageLayout(entry.article.path) : null;
+    const search = pageSearch(entry.article.path);
+    const catalog = journal ? listSiteFaqs() : [];
+    const faqs = journal
+      ? dedupeFaqs(
+          [
+            ...(post?.faqs ?? []),
+            ...(layout?.modules.flatMap((module) => (module.type === "faqs" && !module.hidden ? module.items : [])) ?? []),
+            ...faqsInHtml(html),
+          ].map((item) => resolveSiteFaq(item, catalog)),
+        )
+      : [];
     return (
       <>
         {journal ? (
@@ -138,13 +171,14 @@ export default async function ContentPage({
               description: entry.article.description || entry.article.title,
               path: entry.article.path,
               publishedAt: entry.article.publishedAt,
-              updatedAt: post?.updatedAt,
-              image: pageSearch(entry.article.path).shareImage || leadImage(entry.article.path),
-              keywords: pageSearch(entry.article.path).keywords.length ? pageSearch(entry.article.path).keywords : post?.keywords,
+              updatedAt: post?.updatedAt || entry.article.modifiedAt,
+              image: search.shareImage || leadImage(entry.article.path) || entry.article.image,
+              keywords: search.keywords.length ? search.keywords : entry.article.keywords,
+              author: entry.article.author,
             })}
           />
         ) : null}
-        {post && post.faqs.length > 0 ? <JsonLd data={faqJsonLd(post.faqs)} /> : null}
+        {faqs.length > 0 ? <JsonLd data={faqJsonLd(faqs)} /> : null}
         <LongformArticle article={entry.article} html={html} />
         <PageReviewStrip path={entry.article.path} />
       </>

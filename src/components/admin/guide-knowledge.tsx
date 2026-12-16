@@ -1,6 +1,7 @@
 "use client";
 
 import { fetchGuideLinkAction, saveGuideKnowledgeAction } from "@/app/admin/actions";
+import { Tip } from "@/components/admin/tip";
 import { DockSave, primaryButton, secondaryButton } from "@/components/admin/ui";
 import type { KnowledgeRow, KnowledgeSource } from "@/lib/guide-types";
 import { useMemo, useState } from "react";
@@ -116,8 +117,10 @@ export function GuideKnowledge({ rows, sources: initialSources }: { rows: Knowle
             </button>
           </div>
           <div>
-            <h3 className="text-sm font-semibold">Add a link</h3>
-            <p className="mt-1 text-sm text-muted">The page is read once and saved here. The guide does not visit it again on each question.</p>
+            <h3 className="text-sm font-semibold">
+              Add a link
+              <Tip text="The page is read once and saved here. The guide does not visit it again on each question." />
+            </h3>
             <label className="mt-2 block text-sm">
               Address
               <input value={linkUrl} onChange={(event) => setLinkUrl(event.target.value)} placeholder="https://" className="mt-1 w-full rounded-xl border border-line bg-paper px-2 py-1.5" />
@@ -172,13 +175,16 @@ export function GuideKnowledge({ rows, sources: initialSources }: { rows: Knowle
             ))}
           </ul>
         ) : (
-          <p className="border-t border-line px-4 py-3 text-sm text-muted">No extra documents or links yet. Site pages below are included until you uncheck them.</p>
+          <p className="border-t border-line px-4 py-3 text-sm text-muted">No extra documents or links yet.</p>
         )}
       </section>
 
       <section className="overflow-hidden rounded-3xl border border-line bg-card">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
-          <h2 className="font-serif text-2xl tracking-tight text-forest">Site content</h2>
+          <h2 className="font-serif text-2xl tracking-tight text-forest">
+            Site content
+            <Tip text="Site pages below are included until you uncheck them." />
+          </h2>
           <p className="text-sm text-muted">
             {included.size} of {rows.length} included
           </p>

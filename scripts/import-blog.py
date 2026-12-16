@@ -329,15 +329,112 @@ def file_name(path: str) -> str:
     return f"{slug}.html"
 
 
+def load_terms(kind: str) -> dict[int, str]:
+    names: dict[int, str] = {}
+    page = 1
+    total_pages = 1
+    while page <= total_pages:
+        url = (
+            "https://www.lastingadventures.com/wp-json/wp/v2/"
+            f"{kind}?per_page=100&page={page}&_fields=id,name"
+        )
+        body, headers = fetch(url)
+        total_pages = int(headers.get("x-wp-totalpages") or "1")
+        for item in json.loads(body):
+            names[int(item["id"])] = clean_ws(item.get("name") or "")
+        print(f"fetched {kind} page {page}/{total_pages}")
+        page += 1
+        time.sleep(0.1)
+    return names
+
+
+def term_names(ids: list, lookup: dict[int, str]) -> list[str]:
+    names: list[str] = []
+    seen: set[str] = set()
+    for raw in ids or []:
+        try:
+            name = lookup.get(int(raw), "")
+        except (TypeError, ValueError):
+            name = ""
+        key = name.lower()
+        if not name or key in seen or key == "uncategorized":
+            continue
+        seen.add(key)
+        names.append(name)
+    return names
+
+
+def schema_nodes(yoast: dict) -> list[dict]:
+    graph = (yoast.get("schema") or {}).get("@graph") or []
+    return [node for node in graph if isinstance(node, dict)]
+
+
+def meta_from(post: dict, tags: dict[int, str], categories: dict[int, str]) -> dict:
+    yoast = post.get("yoast_head_json") or {}
+    article = next((node for node in schema_nodes(yoast) if node.get("@type") == "Article"), {})
+    image = next((node for node in schema_nodes(yoast) if node.get("@type") == "ImageObject"), {})
+    keywords = article.get("keywords") or []
+    if isinstance(keywords, str):
+        keywords = [part.strip() for part in keywords.split(",")]
+    keyword_names = []
+    seen: set[str] = set()
+    for item in keywords:
+        name = clean_ws(str(item))
+        key = name.lower()
+        if not name or key in seen:
+            continue
+        seen.add(key)
+        keyword_names.append(name[:80])
+        if len(keyword_names) == 12:
+            break
+    pictures = yoast.get("og_image") or []
+    picture = pictures[0] if pictures and isinstance(pictures[0], dict) else {}
+    author = clean_ws(yoast.get("author") or "")
+    if not author and isinstance(article.get("author"), dict):
+        author = clean_ws(article["author"].get("name") or "")
+    src = clean_ws(picture.get("url") or image.get("url") or "").split("?")[0]
+    return {
+        "author": author[:80],
+        "tags": term_names(post.get("tags") or [], tags),
+        "categories": term_names(post.get("categories") or [], categories),
+        "keywords": keyword_names,
+        "image": src[:500],
+        "imageAlt": clean_ws(image.get("caption") or "")[:180],
+        "modifiedAt": (post.get("modified") or "")[:10],
+    }
+
+
+def apply_meta(index: list[dict], posts: list[dict], tags: dict[int, str], categories: dict[int, str]) -> int:
+    by_path = {}
+    for post in posts:
+        path = normalize_path(post.get("link") or f"/blog/{post.get('slug', '')}/")
+        if path.startswith("/blog/"):
+            by_path[path] = meta_from(post, tags, categories)
+    updated = 0
+    keys = ("author", "tags", "categories", "keywords", "image", "imageAlt", "modifiedAt")
+    for item in index:
+        meta = by_path.get(item.get("path"))
+        if not meta:
+            continue
+        for key in keys:
+            value = meta.get(key)
+            if value:
+                item[key] = value
+            else:
+                item.pop(key, None)
+        updated += 1
+    return updated
+
+
 def load_posts() -> list[dict]:
     posts: list[dict] = []
     page = 1
     total_pages = 1
     while page <= total_pages:
         url = (
-            "https://lastingadventures.com/wp-json/wp/v2/posts"
+            "https://www.lastingadventures.com/wp-json/wp/v2/posts"
             f"?per_page=20&page={page}&status=publish"
-            "&_fields=slug,link,date,title,excerpt,content,yoast_head_json,status"
+            "&_fields=slug,link,date,modified,title,excerpt,content,yoast_head_json,status,tags,categories"
         )
         body, headers = fetch(url)
         total_pages = int(headers.get("x-wp-totalpages") or "1")
@@ -365,9 +462,25 @@ def localize_existing_links() -> int:
     return changed
 
 
+def sync_meta() -> None:
+    index_path = OUT / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    tags = load_terms("tags")
+    categories = load_terms("categories")
+    posts = load_posts()
+    updated = apply_meta(index, posts, tags, categories)
+    index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"updated metadata on {updated} of {len(index)} posts")
+
+
 def main() -> None:
+    if "--meta-only" in sys.argv:
+        sync_meta()
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     posts = load_posts()
+    tags = load_terms("tags")
+    categories = load_terms("categories")
     index = []
     seen: set[str] = set()
     thin = []
@@ -397,16 +510,18 @@ def main() -> None:
         name = file_name(path)
         (OUT / name).write_text(body + ("\n" if body else ""), encoding="utf-8")
         published = (post.get("date") or "")[:10]
-        index.append(
-            {
-                "path": path,
-                "title": title,
-                "seoTitle": seo_title,
-                "description": description,
-                "publishedAt": published,
-                "file": name,
-            }
-        )
+        entry = {
+            "path": path,
+            "title": title,
+            "seoTitle": seo_title,
+            "description": description,
+            "publishedAt": published,
+            "file": name,
+        }
+        for key, value in meta_from(post, tags, categories).items():
+            if value:
+                entry[key] = value
+        index.append(entry)
     index.sort(key=lambda item: (item["publishedAt"], item["title"]), reverse=True)
     kept_files = {item["file"] for item in index}
     for old in OUT.glob("*.html"):

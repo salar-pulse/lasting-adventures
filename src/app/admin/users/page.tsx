@@ -1,5 +1,5 @@
 import { UsersDesk } from "@/components/admin/users-desk";
-import { AdminHeading, Notice, ledeClass } from "@/components/admin/ui";
+import { AdminHeading, Notice } from "@/components/admin/ui";
 import { currentSession, requireAdmin } from "@/lib/admin-auth";
 import { ENV_ADMIN_ID, listStudioUsers } from "@/lib/studio-users";
 
@@ -16,12 +16,14 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
   const adminCount = users.filter((user) => user.role === "admin").length;
   return (
     <div>
-      <AdminHeading title={admin ? "Users" : "Account"} />
-      <p className={ledeClass}>
-        {admin
-          ? "Admins can add people, remove them, change roles, and set passwords. Contributors can edit the studio and change their own password."
-          : "Change the password for your studio sign-in."}
-      </p>
+      <AdminHeading
+        title={admin ? "Users" : "Account"}
+        tip={
+          admin
+            ? "Admins can add people, remove them, change roles, and set passwords. Contributors can edit the studio and change their own password."
+            : "Change the password for your studio sign-in."
+        }
+      />
       {session.id === ENV_ADMIN_ID ? (
         <Notice tone="warn">
           You are signed in with the server password. Add a person below, including yourself if you want an email and a password you can change. This server password keeps working in this browser until you log out. The next sign-in uses an email and password.

@@ -1,3 +1,4 @@
+import type { TripLayout } from "@/lib/trip-layout";
 import {
   availabilityWindows,
   departureIsos,
@@ -7,7 +8,7 @@ import {
   todayInCalifornia,
   type DeparturePlan,
 } from "@/lib/xola-departures";
-import type { TripLayout } from "@/lib/trip-layout";
+import { durationMinutes, readListings, type XolaListing } from "@/lib/xola-catalog";
 
 const API = "https://xola.com/api";
 const VERSION = "2025-07-07";
@@ -121,7 +122,7 @@ export async function createXolaExperience(input: {
 }) {
   if (!xolaKey()) return { ok: false as const, error: "Add XOLA_API_KEY on the server before creating a Xola listing. Notes were left as they are." };
   if (!input.sellerId.trim()) return { ok: false as const, error: "The Xola seller id is missing. Notes were left as they are." };
-  const minutes = Math.min(60, Math.max(1, input.durationDays)) * 24 * 60;
+  const minutes = durationMinutes(input.durationDays);
   const excerpt = (input.summary || input.name).slice(0, 500);
   const created = await xolaSend("/experiences", {
     name: input.name.slice(0, 255),
@@ -140,6 +141,30 @@ export async function createXolaExperience(input: {
   const id = readId(created.body);
   if (!id) return { ok: false as const, error: "Xola created a listing but did not return its id. Notes were left as they are." };
   return { ok: true as const, id };
+}
+
+export async function updateXolaExperience(experienceId: string, patch: Record<string, unknown>) {
+  if (!xolaKey()) return { ok: false as const, error: "Add XOLA_API_KEY on the server before updating a Xola listing. The website was saved." };
+  if (!experienceIdSafe(experienceId)) return { ok: false as const, error: "The Xola listing number does not look right. The website was saved." };
+  const wrote = await xolaSend(`/experiences/${encodeURIComponent(experienceId)}`, patch, "PUT");
+  if (!wrote.ok) return { ok: false as const, error: `${wrote.error} The website was saved.` };
+  return { ok: true as const };
+}
+
+export async function listSellerExperiences(sellerId: string) {
+  if (!xolaKey()) return { ok: false as const, error: "Add XOLA_API_KEY on the server before checking Xola." };
+  if (!sellerId.trim()) return { ok: false as const, error: "The Xola seller id is missing." };
+  const listings: XolaListing[] = [];
+  let skip = 0;
+  for (let page = 0; page < 10; page += 1) {
+    const loaded = await xolaSend(`/experiences?seller=${encodeURIComponent(sellerId)}&limit=100&skip=${skip}`, undefined, "GET", "2018-02-26");
+    if (!loaded.ok) return loaded;
+    const batch = readListings(loaded.body);
+    listings.push(...batch);
+    if (batch.length < 100) break;
+    skip += batch.length;
+  }
+  return { ok: true as const, listings };
 }
 
 async function writeSchedule(experienceId: string, schedule: RemoteSchedule, plan: DeparturePlan) {
@@ -192,7 +217,7 @@ async function xolaGet(path: string) {
   return xolaSend(path, undefined, "GET");
 }
 
-async function xolaSend(path: string, payload?: unknown, method = "POST") {
+async function xolaSend(path: string, payload?: unknown, method = "POST", version = VERSION) {
   const key = xolaKey();
   if (!key) return { ok: false as const, error: "Add XOLA_API_KEY on the server before talking to Xola." };
   try {
@@ -202,7 +227,7 @@ async function xolaSend(path: string, payload?: unknown, method = "POST") {
         Accept: "application/json",
         "Content-Type": "application/json",
         "X-API-KEY": key,
-        "x-api-version": VERSION,
+        "x-api-version": version,
       },
       body: payload === undefined ? undefined : JSON.stringify(payload),
       cache: "no-store",

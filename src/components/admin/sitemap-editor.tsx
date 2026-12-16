@@ -1,6 +1,7 @@
 "use client";
 
 import { saveSitemapAction } from "@/app/admin/actions";
+import { Tip } from "@/components/admin/tip";
 import { DockSave, primaryButton } from "@/components/admin/ui";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
@@ -121,13 +122,17 @@ export function SitemapEditor({ rows }: { rows: Row[] }) {
           placeholder="Search the sitemap"
           className="w-full rounded-full border border-line bg-paper px-2 py-1 sm:w-64"
         />
-        <span className="text-muted">{items.filter((row) => row.included).length} in the sitemap</span>
+        <span className="text-muted">
+          {items.filter((row) => row.included).length} in the sitemap
+          <Tip
+            text={
+              filtering
+                ? "Clear the search to drag pages. Drop on the top or bottom of a row to reorder. Drop in the middle to nest a page underneath."
+                : "Drag the handle to move a page. Drop on the top or bottom edge to reorder. Drop in the middle of a row to nest it underneath. Page addresses stay the same."
+            }
+          />
+        </span>
       </div>
-      <p className="mb-3 text-sm text-muted">
-        {filtering
-          ? "Clear the search to drag pages. Drop on the top or bottom of a row to reorder. Drop in the middle to nest a page underneath."
-          : "Drag the handle to move a page. Drop on the top or bottom edge to reorder. Drop in the middle of a row to nest it underneath. Page addresses stay the same."}
-      </p>
       <ul className="overflow-hidden rounded-3xl border border-line bg-card">
         {visible.map((row) => {
           const marker = drop?.path === row.path ? drop.place : null;

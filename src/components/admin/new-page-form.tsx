@@ -1,7 +1,8 @@
 "use client";
 
 import { createPageAction, type FormState } from "@/app/admin/actions";
-import { DockSave, ErrorNote, fieldClass, hintClass, panelBody, panelClass, panelHeading, primaryButton, titleField } from "@/components/admin/ui";
+import { Tip } from "@/components/admin/tip";
+import { DockSave, ErrorNote, editorAside, fieldClass, hintClass, panelBody, panelClass, panelHeading, primaryButton, titleField } from "@/components/admin/ui";
 import { ArticleField } from "@/components/admin/piece-editor";
 import { useActionState, useState } from "react";
 
@@ -29,7 +30,7 @@ export function NewPageForm({
           <ArticleField html="<p></p>" media={media} />
         </div>
       </div>
-      <aside className="grid gap-4 lg:sticky lg:top-16 lg:self-start">
+      <aside className={editorAside}>
         <section className={panelClass}>
           <h2 className={panelHeading}>On the site</h2>
           <div className={`${panelBody} text-sm`}>
@@ -69,9 +70,11 @@ export function NewPageForm({
               <span className={hintClass}>{address}</span>
             </label>
             <label className="block text-sm">
-              <span>Description</span>
+              <span>
+                Description
+                <Tip text="The short summary used by search engines." />
+              </span>
               <textarea name="description" required rows={4} className={fieldClass} />
-              <span className={hintClass}>The short summary used by search engines.</span>
             </label>
           </div>
         </section>

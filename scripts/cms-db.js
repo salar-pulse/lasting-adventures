@@ -40,6 +40,7 @@ function emptyStore() {
     pageLayouts: {},
     redirects: {},
     theme: null,
+    xolaCatalog: null,
   };
 }
 
@@ -162,6 +163,7 @@ async function saveStore(conn, site, store) {
       await replaceSetting(conn, site, "tripadvisor_reviews", store.tripadvisorReviews);
       await replaceSetting(conn, site, "homepage", store.homepage);
       await replaceSetting(conn, site, "theme", store.theme);
+      await replaceSetting(conn, site, "xola_catalog", store.xolaCatalog);
     }
     await conn.commit();
   } catch (error) {
@@ -215,6 +217,7 @@ async function loadStore(conn, site) {
     if (row.name === "theme") store.theme = body;
     if (row.name === "page_layouts" && body && typeof body === "object") store.pageLayouts = body;
     if (row.name === "redirects" && body && typeof body === "object") store.redirects = body;
+    if (row.name === "xola_catalog") store.xolaCatalog = body;
   }
   if (site === "com") {
     const [trips] = await conn.query("SELECT id, body FROM trips");

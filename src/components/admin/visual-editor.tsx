@@ -74,11 +74,24 @@ function askForMediaName(editor: TinyEditor, filename: string) {
   });
 }
 
-export function VisualEditor({ html, media }: { html: string; media: MediaItem[] }) {
+export function VisualEditor({
+  html,
+  media,
+  submit = true,
+  onChange,
+  onPasteCommit,
+}: {
+  html: string;
+  media: MediaItem[];
+  submit?: boolean;
+  onChange?: (html: string) => void;
+  onPasteCommit?: (html: string) => void;
+}) {
   const [value, setValue] = useState(html);
   const [ready, setReady] = useState(false);
   const library = useRef(media);
   const editorRef = useRef<TinyEditor | null>(null);
+  const skipChange = useRef(false);
   const [message, setMessage] = useState("");
 
   useEffect(() => setReady(true), []);
@@ -137,7 +150,7 @@ export function VisualEditor({ html, media }: { html: string; media: MediaItem[]
 
   return (
     <div className="overflow-hidden rounded-3xl border border-line bg-card">
-      <input type="hidden" name="article" value={value} />
+      {submit ? <input type="hidden" name="article" value={value} /> : null}
       {message ? <p className="border-b border-line px-4 py-2 text-sm text-clay">{message}</p> : null}
       {ready ? (
         <Editor
@@ -148,7 +161,9 @@ export function VisualEditor({ html, media }: { html: string; media: MediaItem[]
             editorRef.current = editor;
           }}
           onEditorChange={(content, editor) => {
-            if (editor.isDirty()) setValue(content);
+            if (skipChange.current || !editor.isDirty()) return;
+            setValue(content);
+            onChange?.(content);
           }}
           init={{
             height: 560,
@@ -191,6 +206,12 @@ export function VisualEditor({ html, media }: { html: string; media: MediaItem[]
             content_style: "body { font-family: Georgia, 'Iowan Old Style', serif; font-size: 17px; line-height: 1.65; color: #1c241f; margin: 18px; } img { max-width: 100%; height: auto; } table { border-collapse: collapse; width: 100%; } td, th { border: 1px solid #d0d7de; padding: 6px 8px; }",
             setup: (editor) => {
               editorRef.current = editor;
+              if (onPasteCommit) {
+                editor.on("PastePostProcess", () => {
+                  skipChange.current = true;
+                  window.setTimeout(() => onPasteCommit(editor.getContent()), 0);
+                });
+              }
               editor.ui.registry.addButton("medialibrary", {
                 text: "Library",
                 tooltip: "Insert a picture from the library",

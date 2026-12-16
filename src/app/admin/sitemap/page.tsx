@@ -17,8 +17,7 @@ export default async function SitemapPage({
   const model = resolveIa();
   return (
     <div>
-      <AdminHeading title="Menus" />
-      <p className="mb-5 max-w-2xl text-sm leading-relaxed text-muted">The map is the site menu. The tree is the same pages in the order search engines see. Change either one and the other follows.</p>
+      <AdminHeading title="Menus" tip="The map is the site menu. The tree is the same pages in the order search engines see. Change either one and the other follows." />
       {saved ? <Notice>Menu updated.</Notice> : null}
       <SitemapShell tab={tab} rows={sitemapCatalog()} model={model} showMap initialSection={section} initialSub={sub} />
     </div>

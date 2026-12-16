@@ -34,7 +34,7 @@ const allowedTags = new Set([
   "dl", "dt", "dd", "sup", "sub", "iframe",
 ]);
 
-const allowedAttrs = new Set(["href", "src", "alt", "title", "class", "target", "rel", "colspan", "rowspan", "id", "loading", "allow", "allowfullscreen", "frameborder"]);
+const allowedAttrs = new Set(["href", "src", "alt", "title", "class", "target", "rel", "colspan", "rowspan", "id", "loading", "allow", "allowfullscreen", "frameborder", "data-catalog"]);
 
 function safeUrl(value: string) {
   const trimmed = value.trim();

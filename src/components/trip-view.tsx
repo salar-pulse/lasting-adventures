@@ -163,7 +163,7 @@ export async function TripView({ trip }: { trip: Trip }) {
 
       {related.length > 0 ? (
         <section className="mx-auto max-w-6xl px-4 pb-4 lg:px-6">
-          <h2 className="border-t border-line pt-8 font-serif text-2xl tracking-tight text-ink">Other trips like this</h2>
+          <h2 className="trip-rule pt-8 font-serif text-2xl tracking-tight text-ink">Other trips like this</h2>
           <div className="mt-4 grid gap-4">
             {related.map((item) => (
               <PackageCard key={item.id} trip={item} seller={org.xolaSeller} />

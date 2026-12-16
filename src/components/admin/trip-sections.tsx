@@ -1,10 +1,15 @@
 "use client";
 
+import { BlogFaqPicker } from "@/components/admin/blog-faq-picker";
+import { EditorTabs } from "@/components/admin/blog-composer";
 import { ControlButton } from "@/components/admin/control-icons";
-import { PieceEditor } from "@/components/admin/piece-editor";
+import { normalizeBlockHtml, PieceEditor } from "@/components/admin/piece-editor";
 import { SectionDesk } from "@/components/admin/section-desk";
+import { Tip } from "@/components/admin/tip";
 import { fieldClass, hintClass } from "@/components/admin/ui";
+import { VisualEditor } from "@/components/admin/visual-editor";
 import { datesYear, permitStatus } from "@/lib/departure-note";
+import type { SiteFaq } from "@/lib/site-faqs";
 import { blankTripModule, type TripDate, type TripLayout, type TripModule, type TripQa } from "@/lib/trip-layout";
 import { useState, type ReactNode } from "react";
 
@@ -30,24 +35,82 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+const journalTypes = ["html", "faqs", "photos", "reviews", "note"] as const;
+const tripTypes = ["html", "dates", "days", "details", "prepare", "faqs", "photos", "permits", "reviews", "note"] as const;
+
+function storySource(layout: TripLayout) {
+  return layout.modules
+    .filter((module): module is Extract<TripModule, { type: "html" }> => module.type === "html" && !module.hidden)
+    .map((module) => module.html)
+    .join("");
+}
+
+function applyStory(layout: TripLayout, html: string): TripLayout {
+  const normalized = normalizeBlockHtml(html);
+  let used = false;
+  const modules: TripModule[] = [];
+  for (const module of layout.modules) {
+    if (module.type !== "html" || module.hidden) {
+      modules.push(module);
+      continue;
+    }
+    if (used) continue;
+    used = true;
+    modules.push({ ...module, html: normalized || "<p></p>" });
+  }
+  if (!used) modules.unshift({ id: "story", hidden: false, type: "html", html: normalized || "<p></p>" });
+  return { ...layout, modules };
+}
+
 export function TripSections({
   initial,
   media,
   showMeeting = true,
+  variant = "trip",
+  faqCatalog = [],
 }: {
   initial: TripLayout;
   media: { name: string; url: string }[];
   showMeeting?: boolean;
+  variant?: "trip" | "journal";
+  faqCatalog?: SiteFaq[];
 }) {
   const [layout, setLayout] = useState(initial);
+  const [mode, setMode] = useState<"blocks" | "write">("blocks");
+  const [writeHtml, setWriteHtml] = useState("");
+  const [writeKey, setWriteKey] = useState(0);
+  const [blocksKey, setBlocksKey] = useState(0);
+  const journal = variant === "journal";
+  const catalog = journal ? journalTypes : tripTypes;
+
+  function openWrite() {
+    if (mode === "write") return;
+    setWriteHtml(storySource(layout));
+    setWriteKey((value) => value + 1);
+    setMode("write");
+  }
+
+  function openBlocks(html: string) {
+    setLayout((current) => applyStory(current, html));
+    setBlocksKey((value) => value + 1);
+    setMode("blocks");
+  }
+
+  const submitted = journal && mode === "write" ? applyStory(layout, writeHtml) : layout;
+
   return (
     <div className="mt-4 grid gap-4">
-      <input type="hidden" name="layout" value={JSON.stringify(layout)} />
+      <input type="hidden" name="layout" value={JSON.stringify(submitted)} />
+      {journal ? <EditorTabs mode={mode} onBlocks={() => (mode === "write" ? openBlocks(writeHtml) : undefined)} onWrite={openWrite} /> : null}
+      {journal && mode === "write" ? (
+        <VisualEditor key={writeKey} html={writeHtml} media={media} submit={false} onChange={setWriteHtml} onPasteCommit={openBlocks} />
+      ) : null}
+      <div className={journal && mode === "write" ? "hidden" : "grid gap-4"}>
       {showMeeting ? <section className="grid gap-3 rounded-3xl border border-line bg-card px-4 py-4">
         <h2 className="font-serif text-2xl tracking-tight text-forest">Meeting and map</h2>
         <Field label="Where and when the group meets">
           <input value={layout.meeting} onChange={(event) => setLayout({ ...layout, meeting: event.target.value })} className={fieldClass} />
-          <span className={hintClass}>Shown with the quick facts. Leave it blank to hide that tile.</span>
+          <Tip text="Shown with the quick facts. Leave it blank to hide that tile." />
         </Field>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Map link">
@@ -59,13 +122,14 @@ export function TripSections({
         </div>
       </section> : null}
       <SectionDesk
+        key={blocksKey}
         sections={layout.modules}
         onChange={(modules) => setLayout({ ...layout, modules })}
         nameFor={(module) => (module.type === "note" ? module.title : names[module.type])}
         blurbFor={blurb}
-        catalog={(["html", "dates", "days", "details", "prepare", "faqs", "photos", "permits", "reviews", "note"] as const).map((type) => ({
+        catalog={catalog.map((type) => ({
           type,
-          label: names[type].toLowerCase(),
+          label: names[type],
           create: () => blankTripModule(type),
         }))}
       >
@@ -75,9 +139,13 @@ export function TripSections({
             update={update}
             media={media}
             permitThrough={permitThrough(layout)}
+            faqBlocks={journal && module.type === "html"}
+            faqCatalog={journal ? faqCatalog : []}
+            tips
           />
         )}
       </SectionDesk>
+      </div>
     </div>
   );
 }
@@ -117,16 +185,26 @@ function permitThrough(layout: TripLayout) {
   return permit?.type === "permits" ? permit.through : "";
 }
 
+function Note({ tips, text }: { tips: boolean; text: string }) {
+  return tips ? <Tip text={text} /> : <span className={hintClass}>{text}</span>;
+}
+
 function ModuleFields({
   module,
   update,
   media,
   permitThrough: through,
+  faqBlocks = false,
+  faqCatalog = [],
+  tips = false,
 }: {
   module: TripModule;
   update: (next: TripModule) => void;
   media: { name: string; url: string }[];
   permitThrough: string;
+  faqBlocks?: boolean;
+  faqCatalog?: SiteFaq[];
+  tips?: boolean;
 }) {
   if (module.type === "html" || module.type === "details" || module.type === "note" || module.type === "permits") {
     return (
@@ -139,10 +217,10 @@ function ModuleFields({
         {module.type === "permits" ? (
           <Field label="Fully permitted through">
             <input value={module.through} onChange={(event) => update({ ...module, through: event.target.value })} placeholder="May 8, 2027" className={fieldClass} />
-            <span className={hintClass}>Dates after this say Permit pending, until a departure has its own note.</span>
+            <Note tips={tips} text="Dates after this say Permit pending, until a departure has its own note." />
           </Field>
         ) : null}
-        <PieceEditor html={module.html} media={media} suggestLeads={module.type === "details"} onChange={(html) => update({ ...module, html })} />
+        <PieceEditor html={module.html} media={media} suggestLeads={module.type === "details"} faqBlocks={faqBlocks && module.type === "html"} faqCatalog={faqBlocks && module.type === "html" ? faqCatalog : []} tips={tips} onChange={(html) => update({ ...module, html })} />
       </>
     );
   }
@@ -151,7 +229,7 @@ function ModuleFields({
       <>
         <Field label="Heading">
           <input value={module.title} onChange={(event) => update({ ...module, title: event.target.value })} className={fieldClass} />
-          <span className={hintClass}>Include the year, such as 2027 departures, so these dates can match Xola.</span>
+          <Note tips={tips} text="Include the year, such as 2027 departures, so these dates can match Xola." />
         </Field>
         {module.months.map((month, index) => (
           <fieldset key={`${month.label}-${index}`} className="grid gap-2 rounded-2xl border border-line p-3">
@@ -199,9 +277,7 @@ function ModuleFields({
                 </div>
               ))}
             </div>
-            <span className={hintClass}>
-              The note stays on this date. It is not sent to Xola. It starts as Fully permitted or Permit pending. Change it, or clear it to remove the line. Open seats and sold out follow Xola when this trip is connected.
-            </span>
+            <Note tips={tips} text="The note stays on this date. It is not sent to Xola. It starts as Fully permitted or Permit pending. Change it, or clear it to remove the line. Open seats and sold out follow Xola when this trip is connected." />
             <button
               type="button"
               className="text-sm font-semibold text-pine"
@@ -250,6 +326,16 @@ function ModuleFields({
       </>
     );
   }
+  if (module.type === "faqs" && faqCatalog.length) {
+    return (
+      <BlogFaqPicker
+        catalog={faqCatalog}
+        items={module.items}
+        onChange={(items) => update({ ...module, items })}
+        answerEditor={(item, _index, updateAnswer) => <PieceEditor html={item.answer || "<p></p>"} media={media} tips={tips} onChange={updateAnswer} />}
+      />
+    );
+  }
   if (module.type === "prepare" || module.type === "faqs") {
     return <Questions items={module.items} media={media} onChange={(items) => update({ ...module, items })} />;
   }
@@ -280,7 +366,7 @@ function ModuleFields({
             ) : null}
             <Field label="Alt text">
               <input value={photo.alt} onChange={(event) => update({ ...module, photos: module.photos.map((item, itemIndex) => (itemIndex === index ? { ...item, alt: event.target.value } : item)) })} className={fieldClass} />
-              <span className={hintClass}>Describe the picture for search and for people who cannot see it.</span>
+              <Note tips={tips} text="Describe the picture for search and for people who cannot see it." />
             </Field>
             <div className="flex justify-end">
               <ControlButton label="Remove photo" name="remove" onClick={() => update({ ...module, photos: module.photos.filter((_, itemIndex) => itemIndex !== index) })} />

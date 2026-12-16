@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getOrg } from "@/lib/cms";
+import { getOrg, getSocialLinks } from "@/lib/cms";
 import { googleReviewFacts } from "@/lib/google-reviews";
 import { isOrgSite } from "@/lib/site-mode";
 
@@ -92,6 +92,7 @@ export function organizationJsonLd() {
       "Sequoia and Kings Canyon National Parks",
       "Lassen Volcanic National Park",
     ],
+    sameAs: getSocialLinks().map((link) => link.href),
     ...(reviews
       ? {
           aggregateRating: {
@@ -166,6 +167,7 @@ export function articleJsonLd(input: {
   updatedAt?: string;
   image?: string | null;
   keywords?: string[];
+  author?: string;
 }) {
   const org = getOrg();
   const logo = `${org.url}/${isOrgSite() ? "lasting-adventures-org-logo.png" : "lasting-adventures-logo.webp"}`;
@@ -180,7 +182,9 @@ export function articleJsonLd(input: {
     url: absoluteUrl(input.path),
     image: input.image || undefined,
     keywords: input.keywords?.length ? input.keywords.join(", ") : undefined,
-    author: { "@type": "Organization", name: org.legalName, url: org.url },
+    author: input.author
+      ? { "@type": "Person", name: input.author }
+      : { "@type": "Organization", name: org.legalName, url: org.url },
     publisher: {
       "@type": "Organization",
       name: org.legalName,

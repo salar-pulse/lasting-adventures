@@ -1,8 +1,11 @@
 "use client";
 
 import { saveOfficeAction, saveTripAction, type FormState } from "@/app/admin/actions";
-import { ErrorNote, DockSave, fieldClass, hintClass, linkClass, panelBody, panelClass, panelHeading, primaryButton, titleField } from "@/components/admin/ui";
+import { Tip } from "@/components/admin/tip";
+import { ErrorNote, DockSave, editorAside320, fieldClass, linkClass, panelBody, panelClass, panelHeading, primaryButton, titleField } from "@/components/admin/ui";
 import { SearchExtras } from "@/components/admin/search-fields";
+import { SocialFields } from "@/components/admin/social-fields";
+import type { SocialLink } from "@/lib/social";
 import { TripSections } from "@/components/admin/trip-sections";
 import type { TripLayout } from "@/lib/trip-layout";
 import { audienceLabel, destinationName, difficultyLabel, typeLabel } from "@/lib/format";
@@ -40,13 +43,15 @@ function TripField({
 }) {
   return (
     <label className="block text-sm">
-      <span>{label}</span>
+      <span>
+        {label}
+        {hint ? <Tip text={hint} /> : null}
+      </span>
       {rows ? (
         <textarea name={name} defaultValue={defaultValue ?? ""} rows={rows} required={required} className={field} />
       ) : (
         <input name={name} defaultValue={defaultValue ?? ""} required={required} className={field} />
       )}
-      {hint ? <span className={hintClass}>{hint}</span> : null}
     </label>
   );
 }
@@ -87,16 +92,18 @@ export function TripForm({
         </label>
         <TripSections initial={layout} media={media} />
       </div>
-      <aside className="grid gap-4 lg:sticky lg:top-16 lg:self-start">
+      <aside className={editorAside320}>
         <MetaBox title="On the site">
           <label className="block text-sm">
-            <span>Status</span>
+            <span>
+              Status
+              <Tip text="Length, price, and the booking box stay on the public page. The sections on the left are the story. Hide a section to take it off the page, or remove it." />
+            </span>
             <select name="status" defaultValue={trip?.status ?? "draft"} className={field}>
               <option value="draft">Draft, hidden from the site</option>
               <option value="published">Published</option>
             </select>
           </label>
-          <p className="text-sm text-muted">Length, price, and the booking box stay on the public page. The sections on the left are the story. Hide a section to take it off the page, or remove it.</p>
           <div className="flex flex-wrap items-center gap-3">
             <button type="submit" disabled={pending} className={primaryButton}>
               {pending ? "Saving…" : "Save"}
@@ -186,8 +193,8 @@ export function TripForm({
             <span className="inline-flex items-center gap-2">
               <input type="checkbox" name="featured" value="1" defaultChecked={trip?.featured} />
               Show on the homepage
+              <Tip text="Adds this trip to the homepage trip list. Reorder or remove it on the Homepage screen." />
             </span>
-            <span className={hintClass}>Adds this trip to the homepage trip list. Reorder or remove it on the Homepage screen.</span>
           </label>
           <TripField label="Line under the title" name="fit" defaultValue={trip?.fit} rows={3} hint="Leave blank if the trip does not have one." />
         </MetaBox>
@@ -202,13 +209,18 @@ export function TripForm({
             defaultValue={trip?.xolaId}
             hint={
               canSyncXola
-                ? "Saving adds these departures to that Xola listing and brings back any new dates for this season. Notes stay on each date. Blank means the page asks for a call instead of opening checkout."
-                : "The public page reads open seats from this listing. Add the API key on the server to send departures and bring new dates back. Notes stay on each date. Blank means the page asks for a call instead of opening checkout."
+                ? "Leave this blank on a new scheduled trip. Save creates it in Xola and sends the name, Price from, and the dates. Paste a number only when the listing is already in Xola. The note on a date stays here."
+                : "Leave this blank until Xola is connected. Then a save can create the listing. The note on a date stays here."
             }
           />
           {trip?.xolaOptions?.length ? (
             <p className="text-sm text-muted">This trip also sells {trip.xolaOptions.map((option) => option.label).join(", ")}. Those extra listings stay attached when you save.</p>
           ) : null}
+          <p className="text-sm">
+            <Link href="/admin/booking/" className={linkClass}>
+              What to update on the website and in Xola
+            </Link>
+          </p>
         </MetaBox>
         <MetaBox title="Search">
           <TripField label="Card summary" name="summary" defaultValue={trip?.summary} rows={4} required hint="The short description on cards and in search." />
@@ -246,13 +258,15 @@ function OfficeField({
 }) {
   return (
     <label className="block text-sm">
-      <span>{label}</span>
+      <span>
+        {label}
+        {hint ? <Tip text={hint} /> : null}
+      </span>
       {rows ? (
         <textarea name={name} defaultValue={defaultValue ?? ""} rows={rows} required={required} className={officeField} />
       ) : (
         <input name={name} defaultValue={defaultValue ?? ""} required={required} className={officeField} />
       )}
-      {hint ? <span className={hintClass}>{hint}</span> : null}
     </label>
   );
 }
@@ -285,6 +299,7 @@ export function OfficeForm({
     heroImage: string;
     permitLine: string;
     xolaSeller: string;
+    social: SocialLink[];
   };
 }) {
   const [state, action, pending] = useActionState(saveOfficeAction, {} as FormState);
@@ -302,6 +317,9 @@ export function OfficeForm({
         <OfficeField label="City" name="locality" defaultValue={office.locality} required />
         <OfficeField label="State" name="region" defaultValue={office.region} required />
         <OfficeField label="ZIP" name="postalCode" defaultValue={office.postalCode} required />
+      </OfficeBox>
+      <OfficeBox title="Social">
+        <SocialFields links={office.social} />
       </OfficeBox>
       <OfficeBox title="On the site">
         <div className="sm:col-span-2">

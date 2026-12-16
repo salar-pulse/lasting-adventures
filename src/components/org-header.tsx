@@ -1,12 +1,14 @@
 "use client";
 
 import { PhoneLink } from "@/components/phone-link";
+import { SocialLinks } from "@/components/social-links";
 import { Photo } from "@/components/photo";
 import { orgNav, orgProgramByPath } from "@/content/org-site";
+import type { SocialLink } from "@/lib/social";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-export function OrgHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; phoneTel: string }) {
+export function OrgHeader({ phoneDisplay, phoneTel, social }: { phoneDisplay: string; phoneTel: string; social: SocialLink[] }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -25,10 +27,13 @@ export function OrgHeader({ phoneDisplay, phoneTel }: { phoneDisplay: string; ph
     <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
       <div className="relative">
       <div className="border-b border-white/10 bg-forest text-paper">
-        <div className="mx-auto flex max-w-6xl items-center gap-x-4 px-4 py-2 lg:px-6">
+        <div className="mx-auto flex max-w-6xl items-center gap-x-3 px-4 py-2 lg:gap-x-4 lg:px-6">
           <span className="w-[118px] shrink-0 sm:w-[119px]" aria-hidden />
-          <p className="min-w-0 flex-1 truncate text-sm text-paper/80">Youth, school, scout, and family programs · since 1997</p>
-          <PhoneLink className="shrink-0 text-lg md:text-xl" phoneDisplay={phoneDisplay} phoneTel={phoneTel} />
+          <p className="hidden min-w-0 flex-1 truncate text-sm text-paper/80 sm:block">Youth, school, scout, and family programs · since 1997</p>
+          <div className="ml-auto flex min-w-0 flex-1 flex-wrap items-center justify-end gap-x-3 gap-y-1.5 sm:flex-none">
+            <PhoneLink className="order-1 shrink-0 text-lg md:text-xl" phoneDisplay={phoneDisplay} phoneTel={phoneTel} />
+            <SocialLinks links={social} size="sm" className="order-2 sm:order-first" />
+          </div>
         </div>
       </div>
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 lg:px-6">

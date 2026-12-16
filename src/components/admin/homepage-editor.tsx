@@ -5,7 +5,8 @@ import { saveHomepageAction } from "@/app/admin/home/actions";
 import { ControlButton } from "@/components/admin/control-icons";
 import { SectionDesk } from "@/components/admin/section-desk";
 import { SearchExtras } from "@/components/admin/search-fields";
-import { AdminHeading, DockSave, ErrorNote, fieldClass, hintClass, ledeClass, panelBody, panelClass, panelHeading, primaryButton, secondaryButton } from "@/components/admin/ui";
+import { Tip } from "@/components/admin/tip";
+import { AdminHeading, DockSave, ErrorNote, editorAside, fieldClass, panelBody, panelClass, panelHeading, primaryButton, secondaryButton } from "@/components/admin/ui";
 import type { HomeSearch } from "@/lib/homepage";
 import { homeSearchDefaults } from "@/lib/homepage";
 import { keywordLine } from "@/lib/search-meta";
@@ -29,10 +30,13 @@ const names: Record<HomeSection["type"], string> = {
   text: "Text",
 };
 
-function Field({ label, children }: { label: string; children: ReactNode }) {
+function Field({ label, tip, children }: { label: string; tip?: string; children: ReactNode }) {
   return (
     <label className="block text-sm text-forest">
-      {label}
+      <span>
+        {label}
+        {tip ? <Tip text={tip} /> : null}
+      </span>
       {children}
     </label>
   );
@@ -43,48 +47,52 @@ export function HomepageEditor({ sections: initial, trips, search }: { sections:
   const [sections, setSections] = useState(initial);
 
   return (
-    <form action={action} className="grid gap-4 pb-24">
+    <form action={action} className="grid items-start gap-6 pb-24 lg:grid-cols-[minmax(0,1fr)_280px] lg:pb-0">
       <input type="hidden" name="sections" value={JSON.stringify(sections)} />
-      <AdminHeading title="Homepage">
-        <HomepageActions pending={pending} />
-      </AdminHeading>
-      <p className={ledeClass}>
-        The homepage is a short list of sections: a hero, a search, three ways in, a few trips, the parks, and the story. Open a section to edit it. The + adds another. Hide turns one off without deleting it. Saving puts the list live.
-      </p>
-      {state.error ? <ErrorNote>{state.error}</ErrorNote> : null}
-      <SectionDesk
-        sections={sections}
-        onChange={setSections}
-        nameFor={(section) => names[section.type]}
-        blurbFor={(section) => blurb(section)}
-        catalog={(["hero", "search", "trips", "tiles", "feature", "parks", "wizard", "reviews", "story", "text"] as const).map((type) => ({
-          type,
-          label: names[type].toLowerCase(),
-          once: type === "hero" || type === "search" || type === "parks" || type === "wizard" || type === "reviews",
-          create: () => blankHomeSection(type),
-        }))}
-      >
-        {(section, update) => <SectionFields section={section} update={update} trips={trips} />}
-      </SectionDesk>
-      <section className={panelClass}>
-        <h2 className={panelHeading}>Search</h2>
-        <div className={panelBody}>
-          <Field label="Search title">
-            <input name="seoTitle" defaultValue={search?.seoTitle || homeSearchDefaults.seoTitle} className={fieldClass} />
-          </Field>
-          <Field label="Search description">
+      <div>
+        <AdminHeading title="Homepage" tip="The homepage is a short list of sections: a hero, a search, three ways in, a few trips, the parks, and the story. Open a section to edit it. The + adds another. Hide turns one off without deleting it. Saving puts the list live." />
+        {state.error ? <ErrorNote>{state.error}</ErrorNote> : null}
+        <SectionDesk
+          sections={sections}
+          onChange={setSections}
+          nameFor={(section) => names[section.type]}
+          blurbFor={(section) => blurb(section)}
+          catalog={(["hero", "search", "trips", "tiles", "feature", "parks", "wizard", "reviews", "story", "text"] as const).map((type) => ({
+            type,
+            label: names[type].toLowerCase(),
+            once: type === "hero" || type === "search" || type === "parks" || type === "wizard" || type === "reviews",
+            create: () => blankHomeSection(type),
+          }))}
+        >
+          {(section, update) => <SectionFields section={section} update={update} trips={trips} />}
+        </SectionDesk>
+      </div>
+      <aside className={editorAside}>
+        <section className={panelClass}>
+          <h2 className={panelHeading}>On the site</h2>
+          <div className={panelBody}>
+            <HomepageActions pending={pending} />
+          </div>
+        </section>
+        <section className={panelClass}>
+          <h2 className={panelHeading}>Search</h2>
+          <div className={panelBody}>
+            <Field label="Search title">
+              <input name="seoTitle" defaultValue={search?.seoTitle || homeSearchDefaults.seoTitle} className={fieldClass} />
+            </Field>
+            <Field label="Search description" tip="The short summary search engines show under the title.">
             <textarea name="seoDescription" defaultValue={search?.seoDescription || homeSearchDefaults.seoDescription} rows={4} className={fieldClass} />
-            <span className={hintClass}>The short summary search engines show under the title.</span>
-          </Field>
-          <SearchExtras
-            indexed={search?.indexed !== false}
-            shareImage={search?.shareImage ?? ""}
-            shareImageAlt={search?.shareImageAlt ?? ""}
-            keywords={keywordLine(search?.keywords)}
-            llmSummary={search?.llmSummary ?? ""}
-          />
-        </div>
-      </section>
+            </Field>
+            <SearchExtras
+              indexed={search?.indexed !== false}
+              shareImage={search?.shareImage ?? ""}
+              shareImageAlt={search?.shareImageAlt ?? ""}
+              keywords={keywordLine(search?.keywords)}
+              llmSummary={search?.llmSummary ?? ""}
+            />
+          </div>
+        </section>
+      </aside>
       <DockSave>
         <HomepageActions pending={pending} />
       </DockSave>
@@ -122,8 +130,8 @@ function blurb(section: HomeSection) {
 }
 
 function SectionFields({ section, update, trips }: { section: HomeSection; update: (next: HomeSection) => void; trips: TripChoice[] }) {
-  if (section.type === "search") return <p className={hintClass}>The homepage search shows the live trip count in the field, quick search, and a link to find a trip. Hide this section to take it off the homepage.</p>;
-  if (section.type === "reviews") return <p className={hintClass}>The quotes themselves are edited on the Reviews screen. Google and Tripadvisor each have their own quotes. Hide this section to take them off the homepage.</p>;
+  if (section.type === "search") return <Tip text="The homepage search shows the live trip count in the field, quick search, and a link to find a trip. Hide this section to take it off the homepage." />;
+  if (section.type === "reviews") return <Tip text="The quotes themselves are edited on the Reviews screen. Google and Tripadvisor each have their own quotes. Hide this section to take them off the homepage." />;
   if (section.type === "hero") return <HeroFields section={section} update={update} />;
   if (section.type === "trips") {
     return (
@@ -135,7 +143,10 @@ function SectionFields({ section, update, trips }: { section: HomeSection; updat
           <input value={section.title} onChange={(event) => update({ ...section, title: event.target.value })} required className={fieldClass} />
         </Field>
         <fieldset>
-          <legend className="text-sm">Cards</legend>
+          <legend className="text-sm">
+            Cards
+            <Tip text={section.cards === "wide" ? "One trip per row, photo beside the details." : "Three trips across. The photo sits on top."} />
+          </legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {(
               [
@@ -149,7 +160,6 @@ function SectionFields({ section, update, trips }: { section: HomeSection; updat
               </label>
             ))}
           </div>
-          <span className={hintClass}>{section.cards === "wide" ? "One trip per row, photo beside the details." : "Three trips across. The photo sits on top."}</span>
         </fieldset>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Link label">
@@ -218,7 +228,7 @@ function SectionFields({ section, update, trips }: { section: HomeSection; updat
         <Field label="Sentence">
           <textarea value={section.text} onChange={(event) => update({ ...section, text: event.target.value })} rows={3} className={fieldClass} />
         </Field>
-        <p className={hintClass}>Park names and trip counts come from the published trips.</p>
+        <Tip text="Park names and trip counts come from the published trips." />
       </>
     );
   }
@@ -239,9 +249,8 @@ function SectionFields({ section, update, trips }: { section: HomeSection; updat
             <input value={section.primaryHref} onChange={(event) => update({ ...section, primaryHref: event.target.value })} className={fieldClass} />
           </Field>
         </div>
-        <Field label="Guide button">
+        <Field label="Guide button" tip="Opens the guide. Leave it blank to hide that button.">
           <input value={section.secondaryLabel} onChange={(event) => update({ ...section, secondaryLabel: event.target.value })} className={fieldClass} />
-          <span className={hintClass}>Opens the guide. Leave it blank to hide that button.</span>
         </Field>
       </>
     );
@@ -318,7 +327,7 @@ function HeroFields({ section, update }: { section: Extract<HomeSection, { type:
 
   return (
     <>
-      <Field label="Seconds on each message">
+      <Field label="Seconds on each message" tip="One message with one video stays on that film. Extra messages rotate. Extra videos on a message play in order behind that headline.">
         <input
           type="number"
           min={4}
@@ -327,7 +336,6 @@ function HeroFields({ section, update }: { section: Extract<HomeSection, { type:
           onChange={(event) => update({ ...section, pace: Number(event.target.value) || 8 })}
           className={fieldClass}
         />
-        <span className={hintClass}>One message with one video stays on that film. Extra messages rotate. Extra videos on a message play in order behind that headline.</span>
       </Field>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Overlay color">
@@ -342,7 +350,7 @@ function HeroFields({ section, update }: { section: Extract<HomeSection, { type:
             <span className="text-sm text-muted">{section.overlayColor}</span>
           </span>
         </Field>
-        <Field label="Overlay opacity">
+        <Field label="Overlay opacity" tip="The color covers the homepage photo and the film behind the headline. 0 leaves the picture clear. 100 hides it.">
           <span className="mt-1 flex items-center gap-3">
             <input
               type="range"
@@ -357,7 +365,6 @@ function HeroFields({ section, update }: { section: Extract<HomeSection, { type:
           </span>
         </Field>
       </div>
-      <span className={hintClass}>The color covers the homepage photo and the film behind the headline. 0 leaves the picture clear. 100 hides it.</span>
       {section.slides.map((slide, index) => (
         <fieldset key={`${slide.title}-${index}`} className="grid gap-3 rounded-2xl border border-line p-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -455,9 +462,8 @@ function TileFields({ tile, onChange, onRemove }: { tile: HomeTile; onChange: (t
       <Field label="Link">
         <input value={tile.href} onChange={(event) => onChange({ ...tile, href: event.target.value })} className={fieldClass} />
       </Field>
-      <Field label="Photo address">
+      <Field label="Photo address" tip="Sits across the top of the tile. Copy an address from Pictures.">
         <input value={tile.image} onChange={(event) => onChange({ ...tile, image: event.target.value })} className={fieldClass} />
-        <span className={hintClass}>Sits across the top of the tile. Copy an address from Pictures.</span>
       </Field>
     </fieldset>
   );
@@ -475,9 +481,8 @@ function FeatureFields({ feature, onChange }: { feature: HomeFeature; onChange: 
       <Field label="Sentence">
         <textarea value={feature.text} onChange={(event) => onChange({ ...feature, text: event.target.value })} rows={3} className={fieldClass} />
       </Field>
-      <Field label="Photo address">
+      <Field label="Photo address" tip="Copy an address from Pictures.">
         <input value={feature.image} onChange={(event) => onChange({ ...feature, image: event.target.value })} className={fieldClass} />
-        <span className={hintClass}>Copy an address from Pictures.</span>
       </Field>
       <Field label="Photo description">
         <input value={feature.imageAlt} onChange={(event) => onChange({ ...feature, imageAlt: event.target.value })} className={fieldClass} />

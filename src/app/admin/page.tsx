@@ -1,5 +1,6 @@
 import { CommandButton } from "@/components/admin/command-palette";
 import { requireAdmin } from "@/lib/admin-auth";
+import { isOrgSite } from "@/lib/site-mode";
 import { getAllTrips } from "@/lib/cms";
 import { listStudioBlog } from "@/lib/studio-blog";
 import { listMediaFolders, listLibrary } from "@/lib/media";
@@ -20,6 +21,7 @@ export default async function AdminHome() {
   const postHidden = posts.filter((post) => post.status === "hidden").length;
   const postLive = posts.length - postDrafts - postHidden;
   const pictures = listLibrary().length;
+  const tripSite = !isOrgSite();
   const folders = listMediaFolders().length;
 
   return (
@@ -45,7 +47,8 @@ export default async function AdminHome() {
         <p className="mt-1 text-sm text-muted">These apply across the whole site.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           <Tile href="/admin/look/" title="Look" text="Colors, fonts, and type size." />
-          <Tile href="/admin/office/" title="Contact" text="Phone, email, address, and the header line." />
+          <Tile href="/admin/office/" title="Contact" text="Phone, email, address, social icons, and the header line." />
+          {tripSite ? <Tile href="/admin/booking/" title="Booking" text="How to add a trip, and what to update in Xola." /> : null}
           <Tile href="/admin/sitemap/" title="Menus" text="The site menu and what search engines list." />
           <Tile href="/admin/guide/" title="Guide" text="Pages and trips the guide can talk about." />
           {session.role === "admin" ? (

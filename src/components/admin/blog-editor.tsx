@@ -1,15 +1,18 @@
 "use client";
 
 import { deleteBlogAction, saveBlogAction, type BlogFormState } from "@/app/admin/blog/actions";
-import { dangerButton, DockSave, ErrorNote, fieldClass, hintClass, linkClass, panelBody, panelClass, panelHeading, primaryButton, secondaryButton, titleField } from "@/components/admin/ui";
-import { ArticleField } from "@/components/admin/piece-editor";
+import { BlogFaqPicker } from "@/components/admin/blog-faq-picker";
+import { dangerButton, DockSave, ErrorNote, editorAside300, fieldClass, hintClass, linkClass, panelBody, panelClass, panelHeading, primaryButton, secondaryButton, titleField } from "@/components/admin/ui";
+import { BlogComposer } from "@/components/admin/blog-composer";
+import { Tip } from "@/components/admin/tip";
 import { blogPath, type BlogDraft, type BlogFaq, type BlogPost } from "@/lib/blog-format";
+import type { SiteFaq } from "@/lib/site-faqs";
 import Link from "next/link";
 import { useActionState, useRef, useState } from "react";
 
 type MediaItem = { name: string; url: string };
 
-export function BlogEditor({ post, media }: { post: BlogPost | null; media: MediaItem[] }) {
+export function BlogEditor({ post, media, faqCatalog }: { post: BlogPost | null; media: MediaItem[]; faqCatalog: SiteFaq[] }) {
   const [state, action, pending] = useActionState(saveBlogAction, {} as BlogFormState);
   const formRef = useRef<HTMLFormElement>(null);
   const published = post?.status === "published";
@@ -25,6 +28,10 @@ export function BlogEditor({ post, media }: { post: BlogPost | null; media: Medi
   const [summary, setSummary] = useState(post?.summary ?? "");
   const [facts, setFacts] = useState(post?.facts.join("\n") ?? "");
   const [faqs, setFaqs] = useState<BlogFaq[]>(post?.faqs ?? []);
+  const [author, setAuthor] = useState(post?.author ?? "");
+  const [tags, setTags] = useState(post?.tags?.join(", ") ?? "");
+  const [categories, setCategories] = useState(post?.categories?.join(", ") ?? "");
+  const [publishedOn, setPublishedOn] = useState(post?.publishedAt ?? "");
   const [html, setHtml] = useState(post?.html || "<p></p>");
   const [editorKey, setEditorKey] = useState(0);
   const [writing, setWriting] = useState<"draft" | "optimize" | "">("");
@@ -79,58 +86,40 @@ export function BlogEditor({ post, media }: { post: BlogPost | null; media: Medi
           <input name="title" required value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Post title" className={titleField} />
         </label>
         <div className="mt-4">
-          <ArticleField key={editorKey} html={html} media={media} />
+          <BlogComposer key={editorKey} html={html} media={media} faqCatalog={faqCatalog} />
         </div>
         <section className={`${panelClass} mt-4`}>
           <h2 className={panelHeading}>On the live page</h2>
           <div className={panelBody}>
+            <input type="hidden" name="faqs" value={JSON.stringify(faqs)} />
             <label className="block text-sm">
-              <span>Short answer</span>
+              <span>
+                Short answer
+                <Tip text="Shown at the top of the post, and quoted by search and answer engines." />
+              </span>
               <textarea name="summary" value={summary} onChange={(event) => setSummary(event.target.value)} rows={3} placeholder="Two or three sentences that answer the topic first." className={fieldClass} />
-              <span className={hintClass}>Shown at the top of the post, and quoted by search and answer engines.</span>
             </label>
             <label className="block text-sm">
               <span>Key facts, one per line</span>
               <textarea name="facts" value={facts} onChange={(event) => setFacts(event.target.value)} rows={5} className={fieldClass} />
             </label>
             <div className="grid gap-3">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm">Questions</p>
-                <button type="button" className={secondaryButton} onClick={() => setFaqs((current) => [...current, { question: "", answer: "" }].slice(0, 5))}>
-                  Add a question
-                </button>
-              </div>
-              {faqs.map((faq, index) => (
-                <div key={index} className="grid gap-2 rounded-2xl border border-line p-3">
-                  <input
-                    name="faqQuestion"
-                    value={faq.question}
-                    onChange={(event) => setFaqs((current) => current.map((item, itemIndex) => (itemIndex === index ? { ...item, question: event.target.value } : item)))}
-                    placeholder="Question"
-                    className={fieldClass}
-                  />
-                  <textarea
-                    name="faqAnswer"
-                    value={faq.answer}
-                    onChange={(event) => setFaqs((current) => current.map((item, itemIndex) => (itemIndex === index ? { ...item, answer: event.target.value } : item)))}
-                    rows={2}
-                    placeholder="Answer"
-                    className={fieldClass}
-                  />
-                  <button type="button" className="justify-self-start text-sm text-clay" onClick={() => setFaqs((current) => current.filter((_, itemIndex) => itemIndex !== index))}>
-                    Remove
-                  </button>
-                </div>
-              ))}
+              <p className="text-sm">
+                Questions at the end of the page
+                <Tip text="Pick from the site FAQ list, or write a question that belongs only on this post. For questions inside the story, add a questions block above." />
+              </p>
+              <BlogFaqPicker catalog={faqCatalog} items={faqs} onChange={setFaqs} />
             </div>
           </div>
         </section>
       </div>
-      <aside className="grid gap-4 lg:sticky lg:top-16 lg:max-h-[calc(100vh-5.5rem)] lg:self-start lg:overflow-y-auto">
+      <aside className={editorAside300}>
         <section className={panelClass}>
-          <h2 className={panelHeading}>{published ? "On the site" : "Draft"}</h2>
+          <h2 className={panelHeading}>
+            {published ? "On the site" : "Draft"}
+            <Tip text={published ? "Published posts are on the blog, in the sitemap, and open to search." : "A draft stays off the site until you publish it."} />
+          </h2>
           <div className={`${panelBody} text-sm`}>
-            <p className="text-muted">{published ? "Published posts are on the blog, in the sitemap, and open to search." : "A draft stays off the site until you publish it."}</p>
             <div className="flex flex-wrap gap-2">
               {published ? (
                 <>
@@ -172,7 +161,10 @@ export function BlogEditor({ post, media }: { post: BlogPost | null; media: Medi
           </div>
         </section>
         <section className={panelClass}>
-          <h2 className={panelHeading}>Write</h2>
+          <h2 className={panelHeading}>
+            Write
+            <Tip text="Optimize refreshes the search title, description, summary, facts, and questions from the story. Publishing puts those on the live page." />
+          </h2>
           <div className={panelBody}>
             <label className="block text-sm">
               <span>Topic</span>
@@ -200,7 +192,30 @@ export function BlogEditor({ post, media }: { post: BlogPost | null; media: Medi
             <button type="button" disabled={writing !== ""} className={secondaryButton} onClick={() => askWriter("optimize")}>
               {writing === "optimize" ? "Optimizing…" : "Optimize for search"}
             </button>
-            <p className={hintClass}>Optimize refreshes the search title, description, summary, facts, and questions from the story. Publishing puts those on the live page.</p>
+          </div>
+        </section>
+        <section className={panelClass}>
+          <h2 className={panelHeading}>Post</h2>
+          <div className={panelBody}>
+            <label className="block text-sm">
+              <span>Author</span>
+              <input name="author" value={author} onChange={(event) => setAuthor(event.target.value)} placeholder="Kara" className={fieldClass} />
+            </label>
+            <label className="block text-sm">
+              <span>
+                Tags
+                <Tip text="Separate topics with commas. They show on the post." />
+              </span>
+              <input name="tags" value={tags} onChange={(event) => setTags(event.target.value)} placeholder="Sequoias, Yosemite" className={fieldClass} />
+            </label>
+            <label className="block text-sm">
+              <span>Categories</span>
+              <input name="categories" value={categories} onChange={(event) => setCategories(event.target.value)} placeholder="Backpacking, Summer Camp" className={fieldClass} />
+            </label>
+            <label className="block text-sm">
+              <span>Published</span>
+              <input name="publishedAt" type="date" value={publishedOn} onChange={(event) => setPublishedOn(event.target.value)} className={fieldClass} />
+            </label>
           </div>
         </section>
         <section className={panelClass}>
@@ -229,14 +244,18 @@ export function BlogEditor({ post, media }: { post: BlogPost | null; media: Medi
               <input name="seoTitle" value={seoTitle} onChange={(event) => setSeoTitle(event.target.value)} className={fieldClass} />
             </label>
             <label className="block text-sm">
-              <span>Description</span>
+              <span>
+                Description
+                <Tip text={`${description.length} characters. Snippets read best around 150.`} />
+              </span>
               <textarea name="description" value={description} onChange={(event) => setDescription(event.target.value)} rows={4} className={fieldClass} />
-              <span className={hintClass}>{description.length} characters. Snippets read best around 150.</span>
             </label>
             <label className="block text-sm">
-              <span>Keywords</span>
+              <span>
+                Keywords
+                <Tip text="Separate phrases with commas." />
+              </span>
               <input name="keywords" value={keywords} onChange={(event) => setKeywords(event.target.value)} placeholder="sequoias in yosemite, mariposa grove" className={fieldClass} />
-              <span className={hintClass}>Separate phrases with commas.</span>
             </label>
           </div>
         </section>

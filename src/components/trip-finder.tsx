@@ -251,6 +251,7 @@ export function TripFinder({
           onJump={(index) => (index < step ? forgetAfter(index) : setStep(index))}
           picked={picked.includes(flow[Math.min(step, flow.length - 1)]?.key ?? "")}
           onSee={showTrips}
+          onStartOver={startOver}
           onClearExtras={() => update(clearExtras())}
         />
       ) : null}
@@ -293,6 +294,7 @@ function Guide({
   onJump,
   picked,
   onSee,
+  onStartOver,
   onClearExtras,
 }: {
   trips: Trip[];
@@ -306,12 +308,21 @@ function Guide({
   onBack: () => void;
   onJump: (step: number) => void;
   onSee: () => void;
+  onStartOver: () => void;
   onClearExtras: () => void;
 }) {
   const current = flow[step] ?? flow[0];
   const options = optionsFor(current.key, trips, filters, picked);
   const extras = extraFilters(filters);
-  const last = step >= flow.length - 1;
+  const startOverButton = (
+    <button
+      type="button"
+      className="shrink-0 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-forest hover:border-moss"
+      onClick={onStartOver}
+    >
+      Start over
+    </button>
+  );
 
   return (
     <section className="rounded-3xl border border-line bg-card p-4 sm:p-6" aria-labelledby="finder-step-title">
@@ -332,26 +343,13 @@ function Guide({
           </li>
         ))}
       </ol>
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sage text-forest">
-            <Icon name={current.icon} />
-          </span>
-          <h2 id="finder-step-title" className="font-serif text-3xl tracking-tight text-forest sm:text-4xl">
-            {current.title}
-          </h2>
-        </div>
-        {last ? (
-          <button
-            type="button"
-            className="flex shrink-0 items-center gap-3 rounded-full bg-forest px-4 py-2 text-paper hover:bg-pine disabled:opacity-40"
-            onClick={onSee}
-            disabled={count === 0}
-          >
-            <span className="text-sm font-semibold">{count === 0 ? "No trips match yet" : "Show me the trips"}</span>
-            {count === 0 ? null : <span className="text-sm font-semibold text-sage">{count === 1 ? "1 trip" : `${count} trips`}</span>}
-          </button>
-        ) : null}
+      <div className="mt-6 flex min-w-0 items-center gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sage text-forest">
+          <Icon name={current.icon} />
+        </span>
+        <h2 id="finder-step-title" className="font-serif text-3xl tracking-tight text-forest sm:text-4xl">
+          {current.title}
+        </h2>
       </div>
       {current.hint ? <p className="mt-3 max-w-2xl text-muted">{current.hint}</p> : null}
       {answered.length > 0 ? (
@@ -398,7 +396,8 @@ function Guide({
           >
             Back
           </button>
-          {last ? null : (
+          <div className="flex flex-wrap items-center gap-3">
+            {step > 0 ? startOverButton : null}
             <button
               type="button"
               className="rounded-full bg-forest px-4 py-2 text-sm font-semibold text-paper disabled:opacity-40"
@@ -407,7 +406,7 @@ function Guide({
             >
               {count === 0 ? "No trips match yet" : `See ${count} ${count === 1 ? "trip" : "trips"}`}
             </button>
-          )}
+          </div>
         </div>
       </div>
     </section>

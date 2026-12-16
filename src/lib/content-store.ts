@@ -8,6 +8,7 @@ import { isHomepageSettings, type HomepageSettings } from "@/lib/homepage";
 import { siteKind } from "@/lib/site-mode";
 import { parseTheme, type Theme } from "@/lib/theme";
 import type { SiteKind } from "@/lib/site-host";
+import type { SocialLink } from "@/lib/social";
 import type { Audience, Block, BookingMode, DestinationId, Difficulty, Trip, TripStatus, TripType } from "@/lib/types";
 import { callDatabase, databaseEnabled } from "@/lib/database";
 import { cache } from "react";
@@ -26,6 +27,7 @@ export type OfficePatch = Partial<{
   heroImage: string;
   permitLine: string;
   xolaSeller: string;
+  social: SocialLink[];
 }>;
 
 export type ContentPatch = {
@@ -80,6 +82,13 @@ export type CmsStore = {
   pageLayouts: Record<string, unknown>;
   redirects: Record<string, string>;
   theme: Theme | null;
+  /** Listings already known in Xola. Null until the studio has looked once. */
+  xolaCatalog: XolaCatalog | null;
+};
+
+export type XolaCatalog = {
+  seen: string[];
+  checkedAt: number;
 };
 
 const destinationIds = new Set<DestinationId>(["yosemite", "olympic", "joshua-tree", "sequoia", "lassen"]);
@@ -159,7 +168,7 @@ function readPosts(value: unknown) {
 }
 
 function emptyStore(): CmsStore {
-  return { trips: {}, org: {}, pages: {}, articles: {}, placement: {}, knowledge: emptyKnowledge(), media: emptyMedia(), posts: {}, googleReviews: emptyGoogleReviews(), tripadvisorReviews: emptyTripadvisorReviews(), homepage: null, tripLayouts: {}, pageLayouts: {}, redirects: {}, theme: null };
+  return { trips: {}, org: {}, pages: {}, articles: {}, placement: {}, knowledge: emptyKnowledge(), media: emptyMedia(), posts: {}, googleReviews: emptyGoogleReviews(), tripadvisorReviews: emptyTripadvisorReviews(), homepage: null, tripLayouts: {}, pageLayouts: {}, redirects: {}, theme: null, xolaCatalog: null };
 }
 
 function storeSite(file: string): SiteKind {
@@ -186,6 +195,7 @@ function readParsed(file: string): CmsStore {
         pageLayouts: readTripLayouts(loaded.pageLayouts),
         redirects: readRedirects(loaded.redirects),
         theme: parseTheme(loaded.theme),
+        xolaCatalog: readXolaCatalog(loaded.xolaCatalog),
       };
     }
   }
@@ -207,7 +217,29 @@ function readParsed(file: string): CmsStore {
     pageLayouts: readTripLayouts(parsed.pageLayouts),
     redirects: readRedirects(parsed.redirects),
     theme: parseTheme(parsed.theme),
+    xolaCatalog: readXolaCatalog(parsed.xolaCatalog),
   };
+}
+
+function readXolaCatalog(value: unknown): XolaCatalog | null {
+  if (!value || typeof value !== "object") return null;
+  const record = value as { seen?: unknown; checkedAt?: unknown };
+  if (!Array.isArray(record.seen)) return null;
+  return {
+    seen: record.seen.filter((item): item is string => typeof item === "string" && item.length > 0),
+    checkedAt: typeof record.checkedAt === "number" && Number.isFinite(record.checkedAt) ? record.checkedAt : 0,
+  };
+}
+
+export function saveXolaImport(catalog: XolaCatalog, imported: { trip: Trip; layout: unknown }[]) {
+  const current = readStore();
+  const trips = { ...current.trips };
+  const tripLayouts = { ...current.tripLayouts };
+  for (const item of imported) {
+    trips[item.trip.id] = item.trip;
+    tripLayouts[item.trip.id] = item.layout;
+  }
+  writeStore({ ...current, trips, tripLayouts, xolaCatalog: catalog });
 }
 
 function readRedirects(value: unknown) {
@@ -248,6 +280,7 @@ function readStoreFor(site: SiteKind): CmsStore {
     posts: nonprofit.posts,
     pageLayouts: nonprofit.pageLayouts,
     redirects: nonprofit.redirects,
+    xolaCatalog: shared.xolaCatalog,
   };
 }
 
