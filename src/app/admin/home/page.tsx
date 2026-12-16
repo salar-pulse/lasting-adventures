@@ -36,7 +36,7 @@ export default async function EditHomePage({ searchParams }: { searchParams: Pro
   return (
     <div>
       {saved ? <Notice>Homepage updated.</Notice> : null}
-      <HomepageEditor sections={sections} trips={choices} search={readHomeSearch(stored)} alerts={alertOptions("/")} />
+      <HomepageEditor sections={sections} trips={choices} search={readHomeSearch(stored)} alerts={alertOptions()} />
     </div>
   );
 }

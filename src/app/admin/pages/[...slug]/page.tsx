@@ -49,7 +49,7 @@ export default async function EditContentPage({
         addressLocked={editor.addressLocked}
         canDelete={editor.canDelete}
         deleteSlug={editor.deleteSlug}
-        alerts={alertOptions(path)}
+        alerts={alertOptions()}
       />
     </div>
   );

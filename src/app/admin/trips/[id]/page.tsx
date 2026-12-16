@@ -56,7 +56,7 @@ export default async function EditTripPage({
           </span>
         </form>
       )}
-      <TripForm trip={trip} media={listLibrary()} layout={layout} indexed={readStore().placement[trip.path]?.sitemap !== false} canSyncXola={connected} alerts={alertOptions(trip.path)} />
+      <TripForm trip={trip} media={listLibrary()} layout={layout} indexed={readStore().placement[trip.path]?.sitemap !== false} canSyncXola={connected} alerts={alertOptions()} />
     </div>
   );
 }

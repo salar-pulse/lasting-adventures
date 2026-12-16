@@ -62,6 +62,10 @@ export function SectionDesk<T extends { id: string; hidden: boolean; type: strin
   );
 }
 
+function menuLabel(label: string) {
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
 function AddMenu<T extends { type: string }>({
   catalog,
   sections,
@@ -74,6 +78,7 @@ function AddMenu<T extends { type: string }>({
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const full = sections.length >= 24;
+  const items = [...catalog].sort((a, b) => menuLabel(a.label).localeCompare(menuLabel(b.label), undefined, { sensitivity: "base" }));
 
   useEffect(() => {
     if (!open) return;
@@ -108,9 +113,9 @@ function AddMenu<T extends { type: string }>({
       </button>
       {open ? (
         <div role="menu" aria-label="Add a section" className="absolute bottom-12 left-0 z-10 max-h-80 min-w-52 overflow-auto rounded-2xl border border-line bg-card py-1 shadow-lg">
-          {catalog.map((item) => {
+          {items.map((item) => {
             const taken = Boolean(item.once && sections.some((section) => (item.taken ? item.taken(section) : section.type === item.type)));
-            const label = item.label.charAt(0).toUpperCase() + item.label.slice(1);
+            const label = menuLabel(item.label);
             return (
               <button
                 key={item.key ?? String(item.type)}

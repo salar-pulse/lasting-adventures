@@ -59,6 +59,8 @@ assert(placedAlertIds([{ type: "alert", hidden: false, alertId: "a-permits" }, {
 
 const home = parseHomeSections([{ id: "note", hidden: false, type: "alert", alertId: "a-permits" }]);
 assert("sections" in home && home.sections[0]?.type === "alert", "a homepage section can be an alert");
+const waiting = parseHomeSections([{ id: "note", hidden: false, type: "alert", alertId: "" }]);
+assert("sections" in waiting && waiting.sections[0]?.type === "alert" && waiting.sections[0].alertId === "", "an alert section can wait for a choice");
 const tripLayout = parseTripLayout({ meeting: "", mapHref: "", mapLabel: "", modules: [{ id: "story", hidden: false, type: "html", html: "<p>Hi</p>" }, { id: "note", hidden: false, type: "alert", alertId: "a-permits" }] });
 assert("layout" in tripLayout && tripLayout.layout.modules[1]?.type === "alert", "a page section can be an alert");
 

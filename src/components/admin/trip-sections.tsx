@@ -8,7 +8,7 @@ import { SectionDesk } from "@/components/admin/section-desk";
 import { Tip } from "@/components/admin/tip";
 import { fieldClass, hintClass } from "@/components/admin/ui";
 import { VisualEditor } from "@/components/admin/visual-editor";
-import { AlertNotice } from "@/components/alert-notice";
+import { AlertChoice } from "@/components/admin/alert-choice";
 import { datesYear, permitStatus } from "@/lib/departure-note";
 import type { AlertOption } from "@/lib/alerts";
 import type { SiteFaq } from "@/lib/site-faqs";
@@ -130,23 +130,13 @@ export function TripSections({
         key={blocksKey}
         sections={layout.modules}
         onChange={(modules) => setLayout({ ...layout, modules })}
-        nameFor={(module) => (module.type === "alert" ? alerts.find((alert) => alert.id === module.alertId)?.name || "Alert" : module.type === "note" ? module.title : names[module.type])}
+        nameFor={(module) => (module.type === "note" ? module.title : names[module.type])}
         blurbFor={(module) => blurb(module, alerts)}
-        catalog={[
-          ...catalog.map((type) => ({
-            type,
-            label: names[type],
-            create: () => blankTripModule(type),
-          })),
-          ...alerts.map((alert) => ({
-            type: "alert" as const,
-            key: alert.id,
-            label: alert.name,
-            once: true,
-            taken: (module: TripModule) => module.type === "alert" && module.alertId === alert.id,
-            create: () => blankTripModule("alert", alert.id),
-          })),
-        ]}
+        catalog={[...catalog, "alert" as const].map((type) => ({
+          type,
+          label: names[type],
+          create: () => blankTripModule(type),
+        }))}
       >
         {(module, update) => (
           <ModuleFields
@@ -167,11 +157,7 @@ export function TripSections({
 }
 
 function blurb(module: TripModule, alerts: AlertOption[]) {
-  if (module.type === "alert") {
-    const alert = alerts.find((item) => item.id === module.alertId);
-    const line = alert?.message.split("\n").find((item) => item.trim())?.trim() ?? "";
-    return line.slice(0, 80) || "Alert";
-  }
+  if (module.type === "alert") return alerts.find((item) => item.id === module.alertId)?.name || "Choose an alert";
   if (module.type === "html" || module.type === "details" || module.type === "permits") return module.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) || "Empty";
   if (module.type === "dates") return module.title;
   if (module.type === "days") return `${module.days.length} days`;
@@ -229,16 +215,7 @@ function ModuleFields({
   alerts?: AlertOption[];
   tips?: boolean;
 }) {
-  if (module.type === "alert") {
-    const alert = alerts.find((item) => item.id === module.alertId);
-    if (!alert) return <p className="text-sm text-muted">This alert is no longer published. Remove this section, or turn the alert back on.</p>;
-    return (
-      <div className="grid gap-3">
-        <p className="text-sm text-muted">The words are edited on Alerts. Move this section to choose where it sits.</p>
-        <AlertNotice alerts={[{ id: alert.id, message: alert.message, linkWord: alert.linkWord, details: alert.details }]} />
-      </div>
-    );
-  }
+  if (module.type === "alert") return <AlertChoice alertId={module.alertId} alerts={alerts} onChange={(alertId) => update({ ...module, alertId })} />;
   if (module.type === "html" || module.type === "details" || module.type === "note" || module.type === "permits") {
     return (
       <>

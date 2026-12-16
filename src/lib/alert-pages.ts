@@ -24,13 +24,16 @@ export function alertsForPath(path: string, alerts: SiteAlert[] = readAlerts()) 
   return alerts.filter((alert) => alertMatches(alert, page));
 }
 
-/** Alerts a page editor can place with Add a section. */
-export function alertOptions(path: string): AlertOption[] {
-  return alertsForPath(path).map((alert) => ({
-    id: alert.id,
-    name: alert.name,
-    message: alert.message,
-    linkWord: alert.linkWord,
-    details: alert.details,
-  }));
+/** Published alerts an editor can choose inside an Alert section. */
+export function alertOptions(): AlertOption[] {
+  return readAlerts()
+    .filter((alert) => alert.enabled && alert.message.trim())
+    .map((alert) => ({
+      id: alert.id,
+      name: alert.name,
+      message: alert.message,
+      linkWord: alert.linkWord,
+      details: alert.details,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
 }

@@ -154,7 +154,7 @@ function readModule(value: unknown): TripModule | null {
   if (type === "permits") return { id, hidden, type, html: clip((value as { html?: unknown }).html, 8000), through: clip((value as { through?: unknown }).through, 40) };
   if (type === "alert") {
     const alertId = clip((value as { alertId?: unknown }).alertId, 40).toLowerCase();
-    if (!/^[a-z0-9-]{4,40}$/.test(alertId)) return null;
+    if (alertId && !/^[a-z0-9-]{4,40}$/.test(alertId)) return null;
     return { id, hidden, type, alertId };
   }
   if (type === "dates") {

@@ -7,7 +7,7 @@ import { DockSave, fieldClass, panelClass, primaryButton, secondaryButton, dange
 import type { AlertChoice, AlertSurface, SiteAlert } from "@/lib/alerts";
 import { destinationShort, typeLabel } from "@/lib/format";
 import type { DestinationId, TripType } from "@/lib/types";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 
 const surfaces: { id: AlertSurface; label: string; note: string; trips?: boolean }[] = [
   { id: "home", label: "Homepage", note: "The first page of the site" },
@@ -86,14 +86,9 @@ export function AlertsDesk({ alerts: initial, pages, tripSite }: { alerts: SiteA
     setAlerts(next);
   }
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    const input = event.currentTarget.elements.namedItem("alerts");
-    if (input instanceof HTMLInputElement) input.value = JSON.stringify(alerts);
-  }
-
   return (
-    <form action={saveAlertsAction} onSubmit={onSubmit} className="pb-24">
-      <input type="hidden" name="alerts" defaultValue="" />
+    <form action={saveAlertsAction} className="pb-24">
+      <input type="hidden" name="alerts" value={JSON.stringify(alerts)} />
       <div className="mb-4 flex justify-end">
         <button type="submit" className={primaryButton}>
           Save alerts

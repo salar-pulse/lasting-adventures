@@ -247,7 +247,7 @@ function readSection(value: unknown): HomeSection | null {
   }
   if (type === "alert") {
     const alertId = text((value as { alertId?: unknown }).alertId, 40).toLowerCase();
-    if (!/^[a-z0-9-]{4,40}$/.test(alertId)) return null;
+    if (alertId && !/^[a-z0-9-]{4,40}$/.test(alertId)) return null;
     return { id, hidden, type, alertId };
   }
   const block = value as { eyebrow?: unknown; title?: unknown; text?: unknown; linkLabel?: unknown; linkHref?: unknown };

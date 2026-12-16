@@ -37,7 +37,7 @@ export default async function EditBlogPost({ params, searchParams }: { params: P
         deleteSlug={editor.deleteSlug}
         byline={editor.byline}
         faqCatalog={listSiteFaqs()}
-        alerts={alertOptions(editor.page.path)}
+        alerts={alertOptions()}
       />
     </div>
   );
