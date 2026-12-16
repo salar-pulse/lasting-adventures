@@ -1,0 +1,166 @@
+import type { DestinationId, TripType } from "@/lib/types";
+
+/** Where an alert is allowed to show, before any specific page is added. */
+export const alertSurfaces = ["home", "trips", "guides", "pages", "blog", "finder"] as const;
+
+export type AlertSurface = (typeof alertSurfaces)[number];
+
+export type SiteAlert = {
+  id: string;
+  name: string;
+  enabled: boolean;
+  /** Short notice. A line break starts a new line. The link word opens the window. */
+  message: string;
+  /** The word in the notice that opens the window, such as HERE. */
+  linkWord: string;
+  /** Longer note. A blank line starts a new paragraph. *Words* are bold. */
+  details: string;
+  surfaces: AlertSurface[];
+  /** Empty means every trip type, when trip pages are included. */
+  tripTypes: TripType[];
+  /** Empty means every park, when trip pages are included. */
+  destinations: DestinationId[];
+  /** Always included, even when the page type is not. */
+  paths: string[];
+};
+
+export type AlertChoice = { path: string; title: string; kind: string };
+
+export type AlertPage = {
+  path: string;
+  kind: "home" | "trip" | "guide" | "page" | "blog" | "finder";
+  tripType?: TripType;
+  destination?: DestinationId;
+};
+
+export type BannerPiece = { text: string; link: boolean };
+
+const surfaceSet = new Set<string>(alertSurfaces);
+const tripTypeSet = new Set<TripType>(["backpacking", "day-hike", "youth-camp", "camping", "lodging", "winter"]);
+const destinationSet = new Set<DestinationId>(["yosemite", "olympic", "joshua-tree", "sequoia", "lassen"]);
+
+function clip(value: unknown, max: number) {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+export function cleanAlertPath(value: unknown) {
+  if (typeof value !== "string") return "";
+  const text = value.trim();
+  if (!text.startsWith("/") || text.startsWith("//") || text.includes("..") || text.length > 180 || /[?#\s]/.test(text)) return "";
+  return text === "/" ? "/" : text.replace(/\/+$/, "");
+}
+
+function alertId(value: unknown, used: Set<string>) {
+  const raw = typeof value === "string" ? value.trim().toLowerCase() : "";
+  let id = /^[a-z0-9-]{4,40}$/.test(raw) ? raw : `a-${Math.random().toString(36).slice(2, 10)}`;
+  while (used.has(id)) id = `a-${Math.random().toString(36).slice(2, 10)}`;
+  used.add(id);
+  return id;
+}
+
+/** Reads stored alerts. Returns null when the value is not a list. */
+export function parseAlerts(value: unknown): SiteAlert[] | null {
+  if (value == null) return [];
+  if (!Array.isArray(value)) return null;
+  const used = new Set<string>();
+  const alerts: SiteAlert[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== "object") continue;
+    const record = item as Partial<SiteAlert>;
+    const surfaces = Array.isArray(record.surfaces)
+      ? record.surfaces.filter((entry): entry is AlertSurface => typeof entry === "string" && surfaceSet.has(entry))
+      : [];
+    const tripTypes = Array.isArray(record.tripTypes)
+      ? record.tripTypes.filter((entry): entry is TripType => typeof entry === "string" && tripTypeSet.has(entry as TripType))
+      : [];
+    const destinations = Array.isArray(record.destinations)
+      ? record.destinations.filter((entry): entry is DestinationId => typeof entry === "string" && destinationSet.has(entry as DestinationId))
+      : [];
+    const paths: string[] = [];
+    const seenPaths = new Set<string>();
+    if (Array.isArray(record.paths)) {
+      for (const entry of record.paths) {
+        const path = cleanAlertPath(entry);
+        if (!path || seenPaths.has(path)) continue;
+        seenPaths.add(path);
+        paths.push(path);
+        if (paths.length >= 80) break;
+      }
+    }
+    alerts.push({
+      id: alertId(record.id, used),
+      name: clip(record.name, 80) || "Alert",
+      enabled: record.enabled !== false,
+      message: clip(record.message, 800),
+      linkWord: clip(record.linkWord, 40) || "HERE",
+      details: clip(record.details, 6000),
+      surfaces: [...new Set(surfaces)],
+      tripTypes: [...new Set(tripTypes)],
+      destinations: [...new Set(destinations)],
+      paths,
+    });
+    if (alerts.length >= 24) break;
+  }
+  return alerts;
+}
+
+export function alertMatches(alert: SiteAlert, page: AlertPage) {
+  if (!alert.enabled || !alert.message.trim()) return false;
+  if (alert.paths.includes(page.path)) return true;
+  if (page.kind === "home") return alert.surfaces.includes("home");
+  if (page.kind === "finder") return alert.surfaces.includes("finder");
+  if (page.kind === "guide") return alert.surfaces.includes("guides");
+  if (page.kind === "page") return alert.surfaces.includes("pages");
+  if (page.kind === "blog") return alert.surfaces.includes("blog");
+  if (page.kind !== "trip" || !alert.surfaces.includes("trips")) return false;
+  if (alert.tripTypes.length > 0 && (!page.tripType || !alert.tripTypes.includes(page.tripType))) return false;
+  if (alert.destinations.length > 0 && (!page.destination || !alert.destinations.includes(page.destination))) return false;
+  return true;
+}
+
+function linkExpression(word: string) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|\\b)(${escaped})(\\b|$)`, "i");
+}
+
+/** Splits the notice into lines. The first link word becomes the button when details exist. */
+export function bannerLines(message: string, linkWord: string, linked: boolean): BannerPiece[][] {
+  let source = message.trim();
+  if (!source) return [];
+  const word = linkWord.trim() || "HERE";
+  if (linked && !linkExpression(word).test(source)) source = `${source}\nSee ${word} for more info.`;
+  let used = false;
+  return source.split("\n").map((line) => {
+    if (!linked || used) return [{ text: line, link: false }];
+    const match = line.match(linkExpression(word));
+    if (!match || match.index == null) return [{ text: line, link: false }];
+    used = true;
+    const start = match.index + match[1].length;
+    const end = start + match[2].length;
+    const parts: BannerPiece[] = [];
+    if (start > 0) parts.push({ text: line.slice(0, start), link: false });
+    parts.push({ text: match[2], link: true });
+    if (end < line.length) parts.push({ text: line.slice(end), link: false });
+    return parts;
+  });
+}
+
+function escapeHtml(value: string) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/** Plain details become centered paragraphs. Asterisks mark a bold line. */
+export function detailsHtml(details: string) {
+  return details
+    .trim()
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .map((block) => {
+      const html = escapeHtml(block)
+        .replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br>");
+      return `<p>${html}</p>`;
+    })
+    .join("");
+}

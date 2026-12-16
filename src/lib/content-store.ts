@@ -1,5 +1,6 @@
 import "server-only";
 
+import { parseAlerts, type SiteAlert } from "@/lib/alerts";
 import { isStoredBlogPost, type BlogPost } from "@/lib/blog-format";
 import { emptyGoogleReviews, normalizeGoogleReviews, type GoogleReviewRecord } from "@/lib/google-review-types";
 import { emptyTripadvisorReviews, normalizeTripadvisorReviews, type TripadvisorReviewRecord } from "@/lib/tripadvisor-review-types";
@@ -84,6 +85,7 @@ export type CmsStore = {
   theme: Theme | null;
   /** Listings already known in Xola. Null until the studio has looked once. */
   xolaCatalog: XolaCatalog | null;
+  alerts: SiteAlert[];
 };
 
 export type XolaCatalog = {
@@ -168,7 +170,7 @@ function readPosts(value: unknown) {
 }
 
 function emptyStore(): CmsStore {
-  return { trips: {}, org: {}, pages: {}, articles: {}, placement: {}, knowledge: emptyKnowledge(), media: emptyMedia(), posts: {}, googleReviews: emptyGoogleReviews(), tripadvisorReviews: emptyTripadvisorReviews(), homepage: null, tripLayouts: {}, pageLayouts: {}, redirects: {}, theme: null, xolaCatalog: null };
+  return { trips: {}, org: {}, pages: {}, articles: {}, placement: {}, knowledge: emptyKnowledge(), media: emptyMedia(), posts: {}, googleReviews: emptyGoogleReviews(), tripadvisorReviews: emptyTripadvisorReviews(), homepage: null, tripLayouts: {}, pageLayouts: {}, redirects: {}, theme: null, xolaCatalog: null, alerts: [] };
 }
 
 function storeSite(file: string): SiteKind {
@@ -196,6 +198,7 @@ function readParsed(file: string): CmsStore {
         redirects: readRedirects(loaded.redirects),
         theme: parseTheme(loaded.theme),
         xolaCatalog: readXolaCatalog(loaded.xolaCatalog),
+        alerts: parseAlerts(loaded.alerts) ?? [],
       };
     }
   }
@@ -218,6 +221,7 @@ function readParsed(file: string): CmsStore {
     redirects: readRedirects(parsed.redirects),
     theme: parseTheme(parsed.theme),
     xolaCatalog: readXolaCatalog(parsed.xolaCatalog),
+    alerts: parseAlerts(parsed.alerts) ?? [],
   };
 }
 
@@ -281,6 +285,7 @@ function readStoreFor(site: SiteKind): CmsStore {
     pageLayouts: nonprofit.pageLayouts,
     redirects: nonprofit.redirects,
     xolaCatalog: shared.xolaCatalog,
+    alerts: nonprofit.alerts,
   };
 }
 
@@ -330,6 +335,7 @@ function writeStore(store: CmsStore) {
     posts: store.posts,
     pageLayouts: store.pageLayouts,
     redirects: store.redirects,
+    alerts: store.alerts,
   };
   const previousPages = {
     pages: nonprofit.pages,
@@ -339,6 +345,7 @@ function writeStore(store: CmsStore) {
     posts: nonprofit.posts,
     pageLayouts: nonprofit.pageLayouts,
     redirects: nonprofit.redirects,
+    alerts: nonprofit.alerts,
   };
   if (!sameJson(previousPages, nextPages)) {
     writeJson(storeFile("org"), { ...emptyStore(), ...nextPages });
@@ -404,6 +411,11 @@ export function saveArticle(path: string, article: string) {
   if (article) articles[path] = article;
   else delete articles[path];
   writeStore({ ...current, articles });
+}
+
+export function saveAlerts(alerts: SiteAlert[]) {
+  const current = readStore();
+  writeStore({ ...current, alerts: parseAlerts(alerts) ?? [] });
 }
 
 export function saveTheme(theme: Theme) {

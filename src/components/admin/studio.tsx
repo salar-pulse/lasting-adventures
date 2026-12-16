@@ -17,6 +17,7 @@ const contentNav: NavItem[] = [
   { href: "/admin/pages/", label: "Pages" },
   { href: "/admin/trips/", label: "Trips" },
   { href: "/admin/blog/", label: "Blog" },
+  { href: "/admin/alerts/", label: "Alerts" },
   { href: "/admin/reviews/", label: "Reviews" },
   { href: "/admin/media/", label: "Pictures" },
 ];

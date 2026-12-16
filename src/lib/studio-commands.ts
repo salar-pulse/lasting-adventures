@@ -18,6 +18,7 @@ export function studioCommands(role?: "admin" | "contributor"): StudioCommand[] 
     { href: "/admin/pages/", label: "All pages", detail: "Browse the site by section", group: "Places" },
     { href: "/admin/pages/new/", label: "Add a page", detail: "New page on the site", group: "Places" },
     { href: "/admin/blog/", label: "Blog", detail: "Drafts and published posts", group: "Places" },
+    { href: "/admin/alerts/", label: "Alerts", detail: "Notes that open a window", group: "Places" },
     { href: "/admin/blog/new/", label: "New blog post", detail: "Start from a topic", group: "Places" },
   ];
 

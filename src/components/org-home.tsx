@@ -1,3 +1,4 @@
+import { PageAlerts } from "@/components/page-alerts";
 import { HeroVideo } from "@/components/hero-video";
 import { Longform } from "@/components/longform";
 import { OrgProgramGrid } from "@/components/org-programs";
@@ -19,6 +20,7 @@ export function OrgHome() {
 
   return (
     <>
+      <PageAlerts path="/" className="mx-auto max-w-6xl px-4 pt-6 lg:px-6" />
       <section className="relative bg-forest">
         <HeroVideo src="/video/summer-camp.mp4" poster={orgHeroImage} />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(23,53,42,0.93)_0%,rgba(23,53,42,0.76)_48%,rgba(23,53,42,0.46)_100%)]" />

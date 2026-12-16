@@ -16,6 +16,7 @@ export function OverviewPage({
   tripCount,
   emptyNote,
   children,
+  notice,
   footer,
 }: {
   crumbs: Crumb[];
@@ -26,6 +27,7 @@ export function OverviewPage({
   tripCount: number;
   emptyNote?: string;
   children: ReactNode;
+  notice?: ReactNode;
   footer?: ReactNode;
 }) {
   const org = getOrg();
@@ -49,6 +51,7 @@ export function OverviewPage({
         </div>
       )}
       <div className="mx-auto max-w-6xl px-4 pb-8 pt-12 lg:px-6">
+        {notice}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="min-w-0 lg:col-start-1">{children}</div>
           <aside className="order-first h-fit min-w-0 overflow-hidden rounded-3xl border border-line bg-card shadow-[0_10px_28px_-22px_rgba(23,53,42,0.7)] lg:sticky lg:top-[calc(var(--site-header,9rem)+1rem)] lg:order-none">

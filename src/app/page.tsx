@@ -1,3 +1,4 @@
+import { PageAlerts } from "@/components/page-alerts";
 import { HomeBlocks } from "@/components/home-blocks";
 import { OrgHome } from "@/components/org-home";
 import { JsonLd } from "@/components/json-ld";
@@ -50,6 +51,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={itemListJsonLd(featured.map((trip) => ({ name: trip!.name, path: trip!.path })))} />
+      <PageAlerts path="/" className="mx-auto max-w-6xl px-4 pt-6 lg:px-6" />
       <HomeBlocks sections={sections} trips={trips} org={org} reviews={reviews} tripadvisor={tripadvisor} />
     </>
   );

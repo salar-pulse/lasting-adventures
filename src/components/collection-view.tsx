@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/json-ld";
 import { Longform } from "@/components/longform";
+import { PageAlerts } from "@/components/page-alerts";
 import { OverviewPage } from "@/components/overview-page";
 import { TripFinder } from "@/components/trip-finder";
 import { TripStory } from "@/components/trip-story";
@@ -36,6 +37,7 @@ export function CollectionView({ collection, trips }: { collection: CollectionDe
         title={collection.title}
         tripCount={trips.length}
         emptyNote={collection.empty}
+        notice={<PageAlerts path={collection.path} className="mb-8" />}
       >
         {structured && layout ? (
           <TripStory layout={layout} tripName={collection.title} seller={getOrg().xolaSeller} />

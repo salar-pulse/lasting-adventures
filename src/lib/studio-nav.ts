@@ -37,6 +37,7 @@ export function normalizeAdminPath(pathname: string) {
 const sections: { prefix: string; href: string; label: string }[] = [
   { prefix: "/admin/pages/", href: "/admin/pages/", label: "Pages" },
   { prefix: "/admin/blog/", href: "/admin/blog/", label: "Blog" },
+  { prefix: "/admin/alerts/", href: "/admin/alerts/", label: "Alerts" },
   { prefix: "/admin/trips/", href: "/admin/trips/", label: "Trips" },
   { prefix: "/admin/media/", href: "/admin/media/", label: "Pictures" },
   { prefix: "/admin/office/", href: "/admin/office/", label: "Contact" },

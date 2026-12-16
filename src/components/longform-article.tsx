@@ -1,3 +1,4 @@
+import { PageAlerts } from "@/components/page-alerts";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Accordion, SectionHeading } from "@/components/controls";
 import { Longform } from "@/components/longform";
@@ -72,6 +73,7 @@ export function LongformArticle({ article, html }: { article: LongformMeta; html
       <Breadcrumbs crumbs={crumbs} />
       <h1 className="mt-6 max-w-3xl font-serif text-4xl tracking-tight text-forest sm:text-5xl">{article.title}</h1>
       {journal ? <JournalByline article={article} /> : null}
+      <PageAlerts path={article.path} />
       <div className={journal ? "mt-8" : "mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]"}>
         {tripadvisor ? (
           <div>

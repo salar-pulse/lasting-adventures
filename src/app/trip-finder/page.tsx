@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/json-ld";
 import { PageReviewStrip } from "@/components/page-review-strip";
+import { PageAlerts } from "@/components/page-alerts";
 import { TripFinder } from "@/components/trip-finder";
 import { getOrg, getTrips } from "@/lib/cms";
 import { itemListJsonLd, pageMetadata } from "@/lib/seo";
@@ -62,6 +63,7 @@ export default async function TripFinderPage({
       <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
         Where you want to go, what you want to do, how long you have, and who’s coming.
       </p>
+      <PageAlerts path="/trip-finder" />
       <div className="mt-8">
         <TripFinder trips={trips} initial={initial} heading="Matching trips" experience={browse ? "filters" : "guide"} seller={getOrg().xolaSeller} />
       </div>

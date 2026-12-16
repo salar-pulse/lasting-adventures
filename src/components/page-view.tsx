@@ -1,3 +1,4 @@
+import { PageAlerts } from "@/components/page-alerts";
 import { Accordion } from "@/components/controls";
 import { Icon } from "@/components/icon";
 import { FaqStory } from "@/components/faq-story";
@@ -53,6 +54,7 @@ export function PageView({ page, initialTripId }: { page: PageDef; initialTripId
       <Breadcrumbs crumbs={crumbs} />
       {page.kicker ? <p className="mt-6 text-xs uppercase tracking-[0.16em] text-moss">{page.kicker}</p> : null}
       <h1 className="mt-2 max-w-3xl font-serif text-4xl tracking-tight text-forest sm:text-5xl">{page.title}</h1>
+      <PageAlerts path={page.path} />
       {program ? <OrgProgramPhotos program={program} /> : null}
       {programIndex ? (
         <div className="mt-8">
