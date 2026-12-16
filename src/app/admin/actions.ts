@@ -533,6 +533,7 @@ function layoutHasVisibleContent(layout: TripLayout) {
     if (module.type === "dates") return module.months.some((month) => month.label.trim().length > 0);
     if (module.type === "prepare" || module.type === "faqs") return module.items.some((item) => item.question.trim() || htmlHasContent(item.answer));
     if (module.type === "photos") return module.photos.length > 0;
+    if (module.type === "alert") return true;
     return module.reviews.length > 0;
   });
 }

@@ -1,5 +1,6 @@
 import { StoryForm } from "@/components/admin/story-form";
 import { Notice } from "@/components/admin/ui";
+import { alertOptions } from "@/lib/alert-pages";
 import { requireAdmin } from "@/lib/admin-auth";
 import { getBlogPostByPath } from "@/lib/blog";
 import { getAllTrips } from "@/lib/cms";
@@ -48,6 +49,7 @@ export default async function EditContentPage({
         addressLocked={editor.addressLocked}
         canDelete={editor.canDelete}
         deleteSlug={editor.deleteSlug}
+        alerts={alertOptions(path)}
       />
     </div>
   );

@@ -15,7 +15,7 @@ export function SectionDesk<T extends { id: string; hidden: boolean; type: strin
   onChange: (next: T[]) => void;
   nameFor: (section: T) => string;
   blurbFor: (section: T) => string;
-  catalog: { type: T["type"]; label: string; once?: boolean; create: () => T }[];
+  catalog: { type: T["type"]; label: string; once?: boolean; key?: string; taken?: (section: T) => boolean; create: () => T }[];
   children: (section: T, update: (next: T) => void) => ReactNode;
 }) {
   function updateAt(id: string, next: T) {
@@ -67,7 +67,7 @@ function AddMenu<T extends { type: string }>({
   sections,
   onChange,
 }: {
-  catalog: { type: T["type"]; label: string; once?: boolean; create: () => T }[];
+  catalog: { type: T["type"]; label: string; once?: boolean; key?: string; taken?: (section: T) => boolean; create: () => T }[];
   sections: T[];
   onChange: (next: T[]) => void;
 }) {
@@ -107,13 +107,13 @@ function AddMenu<T extends { type: string }>({
         </svg>
       </button>
       {open ? (
-        <div role="menu" aria-label="Add a section" className="absolute bottom-12 left-0 z-10 min-w-52 rounded-2xl border border-line bg-card py-1 shadow-lg">
+        <div role="menu" aria-label="Add a section" className="absolute bottom-12 left-0 z-10 max-h-80 min-w-52 overflow-auto rounded-2xl border border-line bg-card py-1 shadow-lg">
           {catalog.map((item) => {
-            const taken = Boolean(item.once && sections.some((section) => section.type === item.type));
+            const taken = Boolean(item.once && sections.some((section) => (item.taken ? item.taken(section) : section.type === item.type)));
             const label = item.label.charAt(0).toUpperCase() + item.label.slice(1);
             return (
               <button
-                key={item.type}
+                key={item.key ?? String(item.type)}
                 type="button"
                 role="menuitem"
                 disabled={taken}

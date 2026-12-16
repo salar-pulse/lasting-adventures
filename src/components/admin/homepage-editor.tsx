@@ -10,7 +10,9 @@ import { AdminHeading, DockSave, ErrorNote, editorAside, fieldClass, panelBody, 
 import type { HomeSearch } from "@/lib/homepage";
 import { homeSearchDefaults } from "@/lib/homepage";
 import { keywordLine } from "@/lib/search-meta";
+import { AlertNotice } from "@/components/alert-notice";
 import { blankHeroSlide, blankHomeSection, heroVideoChoices, type HeroSlide, type HomeSection } from "@/lib/home-sections";
+import type { AlertOption } from "@/lib/alerts";
 import type { HomeFeature, HomeTile } from "@/lib/homepage";
 import Link from "next/link";
 import { useActionState, useState, type ReactNode } from "react";
@@ -28,6 +30,7 @@ const names: Record<HomeSection["type"], string> = {
   reviews: "Reviews",
   story: "Nonprofit story",
   text: "Text",
+  alert: "Alert",
 };
 
 function Field({ label, tip, children }: { label: string; tip?: string; children: ReactNode }) {
@@ -42,9 +45,25 @@ function Field({ label, tip, children }: { label: string; tip?: string; children
   );
 }
 
-export function HomepageEditor({ sections: initial, trips, search }: { sections: HomeSection[]; trips: TripChoice[]; search: HomeSearch | null }) {
+export function HomepageEditor({ sections: initial, trips, search, alerts }: { sections: HomeSection[]; trips: TripChoice[]; search: HomeSearch | null; alerts: AlertOption[] }) {
   const [state, action, pending] = useActionState(saveHomepageAction, {} as FormState);
   const [sections, setSections] = useState(initial);
+  const catalog = [
+    ...(["hero", "search", "trips", "tiles", "feature", "parks", "wizard", "reviews", "story", "text"] as const).map((type) => ({
+      type,
+      label: names[type].toLowerCase(),
+      once: type === "hero" || type === "search" || type === "parks" || type === "wizard" || type === "reviews",
+      create: () => blankHomeSection(type),
+    })),
+    ...alerts.map((alert) => ({
+      type: "alert" as const,
+      key: alert.id,
+      label: alert.name,
+      once: true,
+      taken: (section: HomeSection) => section.type === "alert" && section.alertId === alert.id,
+      create: () => blankHomeSection("alert", alert.id),
+    })),
+  ];
 
   return (
     <form action={action} className="grid items-start gap-6 pb-24 lg:grid-cols-[minmax(0,1fr)_280px] lg:pb-0">
@@ -55,16 +74,11 @@ export function HomepageEditor({ sections: initial, trips, search }: { sections:
         <SectionDesk
           sections={sections}
           onChange={setSections}
-          nameFor={(section) => names[section.type]}
-          blurbFor={(section) => blurb(section)}
-          catalog={(["hero", "search", "trips", "tiles", "feature", "parks", "wizard", "reviews", "story", "text"] as const).map((type) => ({
-            type,
-            label: names[type].toLowerCase(),
-            once: type === "hero" || type === "search" || type === "parks" || type === "wizard" || type === "reviews",
-            create: () => blankHomeSection(type),
-          }))}
+          nameFor={(section) => (section.type === "alert" ? alerts.find((alert) => alert.id === section.alertId)?.name || "Alert" : names[section.type])}
+          blurbFor={(section) => blurb(section, alerts)}
+          catalog={catalog}
         >
-          {(section, update) => <SectionFields section={section} update={update} trips={trips} />}
+          {(section, update) => <SectionFields section={section} update={update} trips={trips} alerts={alerts} />}
         </SectionDesk>
       </div>
       <aside className={editorAside}>
@@ -113,7 +127,12 @@ function HomepageActions({ pending }: { pending: boolean }) {
   );
 }
 
-function blurb(section: HomeSection) {
+function blurb(section: HomeSection, alerts: AlertOption[]) {
+  if (section.type === "alert") {
+    const alert = alerts.find((item) => item.id === section.alertId);
+    const line = alert?.message.split("\n").find((item) => item.trim())?.trim() ?? "";
+    return line.slice(0, 80) || "Alert";
+  }
   if (section.type === "hero") {
     const title = section.slides[0]?.title || "Hero";
     return section.slides.length > 1 ? `${section.slides.length} messages · ${title}` : title;
@@ -129,7 +148,17 @@ function blurb(section: HomeSection) {
   return section.title || "Text block";
 }
 
-function SectionFields({ section, update, trips }: { section: HomeSection; update: (next: HomeSection) => void; trips: TripChoice[] }) {
+function SectionFields({ section, update, trips, alerts }: { section: HomeSection; update: (next: HomeSection) => void; trips: TripChoice[]; alerts: AlertOption[] }) {
+  if (section.type === "alert") {
+    const alert = alerts.find((item) => item.id === section.alertId);
+    if (!alert) return <p className="text-sm text-muted">This alert is no longer published. Remove this section, or turn the alert back on.</p>;
+    return (
+      <div className="grid gap-3">
+        <p className="text-sm text-muted">The words are edited on Alerts. Move this section to choose where it sits.</p>
+        <AlertNotice alerts={[{ id: alert.id, message: alert.message, linkWord: alert.linkWord, details: alert.details }]} />
+      </div>
+    );
+  }
   if (section.type === "search") return <Tip text="The homepage search shows the live trip count in the field, quick search, and a link to find a trip. Hide this section to take it off the homepage." />;
   if (section.type === "reviews") return <Tip text="The quotes themselves are edited on the Reviews screen. Google and Tripadvisor each have their own quotes. Hide this section to take them off the homepage." />;
   if (section.type === "hero") return <HeroFields section={section} update={update} />;

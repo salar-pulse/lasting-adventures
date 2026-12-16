@@ -16,7 +16,8 @@ export type TripModule =
   | { id: string; hidden: boolean; type: "photos"; photos: { src: string; alt: string }[] }
   | { id: string; hidden: boolean; type: "permits"; html: string; through: string }
   | { id: string; hidden: boolean; type: "reviews"; reviews: TripReview[] }
-  | { id: string; hidden: boolean; type: "note"; title: string; html: string };
+  | { id: string; hidden: boolean; type: "note"; title: string; html: string }
+  | { id: string; hidden: boolean; type: "alert"; alertId: string };
 
 export type TripLayout = {
   meeting: string;
@@ -25,7 +26,7 @@ export type TripLayout = {
   modules: TripModule[];
 };
 
-const moduleTypes = new Set(["html", "dates", "days", "details", "prepare", "faqs", "photos", "permits", "reviews", "note"]);
+const moduleTypes = new Set(["html", "dates", "days", "details", "prepare", "faqs", "photos", "permits", "reviews", "note", "alert"]);
 
 export function layoutFromFormatted(formatted: FormattedTrip): TripLayout {
   const modules: TripModule[] = [];
@@ -151,6 +152,11 @@ function readModule(value: unknown): TripModule | null {
     return { id, hidden, type, title, html: clip((value as { html?: unknown }).html, 8000) };
   }
   if (type === "permits") return { id, hidden, type, html: clip((value as { html?: unknown }).html, 8000), through: clip((value as { through?: unknown }).through, 40) };
+  if (type === "alert") {
+    const alertId = clip((value as { alertId?: unknown }).alertId, 40).toLowerCase();
+    if (!/^[a-z0-9-]{4,40}$/.test(alertId)) return null;
+    return { id, hidden, type, alertId };
+  }
   if (type === "dates") {
     const title = clip((value as { title?: unknown }).title, 80);
     const months = Array.isArray((value as { months?: unknown }).months)
@@ -240,8 +246,9 @@ export function parseTripLayout(value: unknown): { error: string } | { layout: T
   };
 }
 
-export function blankTripModule(type: TripModule["type"]): TripModule {
+export function blankTripModule(type: TripModule["type"], alertId = ""): TripModule {
   const id = `m-${Math.random().toString(36).slice(2, 8)}`;
+  if (type === "alert") return { id, hidden: false, type, alertId };
   if (type === "html") return { id, hidden: false, type, html: "<p></p>" };
   if (type === "dates") return { id, hidden: false, type, title: "Departure dates", months: [{ label: "May", dates: [] }] };
   if (type === "days") return { id, hidden: false, type, note: "", days: [{ title: "Day 1", meta: "", html: "" }] };

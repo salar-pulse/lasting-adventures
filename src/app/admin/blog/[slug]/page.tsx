@@ -1,5 +1,6 @@
 import { StoryForm } from "@/components/admin/story-form";
 import { Notice } from "@/components/admin/ui";
+import { alertOptions } from "@/lib/alert-pages";
 import { requireAdmin } from "@/lib/admin-auth";
 import { blogPath } from "@/lib/blog-format";
 import { listLibrary } from "@/lib/media";
@@ -36,6 +37,7 @@ export default async function EditBlogPost({ params, searchParams }: { params: P
         deleteSlug={editor.deleteSlug}
         byline={editor.byline}
         faqCatalog={listSiteFaqs()}
+        alerts={alertOptions(editor.page.path)}
       />
     </div>
   );

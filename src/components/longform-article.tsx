@@ -10,6 +10,7 @@ import { formatHubBody } from "@/lib/format-hub";
 import { getCollection, getLongformIndex, getOrg, getPage, getPageLayout, type LongformMeta } from "@/lib/cms";
 import { listSiteFaqs } from "@/lib/site-faq-list";
 import { faqBody, resolveSiteFaq, type ChosenFaq } from "@/lib/site-faqs";
+import { placedAlertIds } from "@/lib/alerts";
 import { layoutHasSections, type TripLayout } from "@/lib/trip-layout";
 import { isOrgSite } from "@/lib/site-mode";
 import { tripadvisorPageQuotes } from "@/lib/tripadvisor-reviews";
@@ -73,7 +74,7 @@ export function LongformArticle({ article, html }: { article: LongformMeta; html
       <Breadcrumbs crumbs={crumbs} />
       <h1 className="mt-6 max-w-3xl font-serif text-4xl tracking-tight text-forest sm:text-5xl">{article.title}</h1>
       {journal ? <JournalByline article={article} /> : null}
-      <PageAlerts path={article.path} />
+      <PageAlerts path={article.path} skip={structured && layout ? placedAlertIds(layout.modules) : []} />
       <div className={journal ? "mt-8" : "mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]"}>
         {tripadvisor ? (
           <div>

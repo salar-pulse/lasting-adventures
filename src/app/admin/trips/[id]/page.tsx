@@ -2,6 +2,7 @@ import { createXolaListingAction } from "@/app/admin/actions";
 import { Tip } from "@/components/admin/tip";
 import { Notice, secondaryButton } from "@/components/admin/ui";
 import { TripForm } from "@/components/admin/forms";
+import { alertOptions } from "@/lib/alert-pages";
 import { requireAdmin } from "@/lib/admin-auth";
 import { getAllTrips, getTripLayout } from "@/lib/cms";
 import { readStore } from "@/lib/content-store";
@@ -55,7 +56,7 @@ export default async function EditTripPage({
           </span>
         </form>
       )}
-      <TripForm trip={trip} media={listLibrary()} layout={layout} indexed={readStore().placement[trip.path]?.sitemap !== false} canSyncXola={connected} />
+      <TripForm trip={trip} media={listLibrary()} layout={layout} indexed={readStore().placement[trip.path]?.sitemap !== false} canSyncXola={connected} alerts={alertOptions(trip.path)} />
     </div>
   );
 }

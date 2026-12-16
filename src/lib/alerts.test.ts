@@ -1,4 +1,6 @@
-import { alertMatches, bannerLines, detailsHtml, parseAlerts, type AlertPage, type SiteAlert } from "./alerts";
+import { alertMatches, bannerLines, detailsHtml, parseAlerts, placedAlertIds, type AlertPage, type SiteAlert } from "./alerts";
+import { parseHomeSections } from "./home-sections";
+import { parseTripLayout } from "./trip-layout";
 
 function assert(condition: unknown, message: string) {
   if (!condition) throw new Error(message);
@@ -53,5 +55,11 @@ const html = detailsHtml("First paragraph.\n\n*We are fully permitted*\n\n<scrip
 assert(html.includes("<strong>We are fully permitted</strong>"), "asterisks become bold");
 assert(html.includes("&lt;script&gt;"), "details stay as text");
 assert(!html.includes("<script>"), "details are not treated as HTML");
+assert(placedAlertIds([{ type: "alert", hidden: false, alertId: "a-permits" }, { type: "alert", hidden: true, alertId: "a-hidden" }, { type: "hero" }]).join() === "a-permits", "a placed alert is the one sitting in the page");
+
+const home = parseHomeSections([{ id: "note", hidden: false, type: "alert", alertId: "a-permits" }]);
+assert("sections" in home && home.sections[0]?.type === "alert", "a homepage section can be an alert");
+const tripLayout = parseTripLayout({ meeting: "", mapHref: "", mapLabel: "", modules: [{ id: "story", hidden: false, type: "html", html: "<p>Hi</p>" }, { id: "note", hidden: false, type: "alert", alertId: "a-permits" }] });
+assert("layout" in tripLayout && tripLayout.layout.modules[1]?.type === "alert", "a page section can be an alert");
 
 console.log("alerts ok");

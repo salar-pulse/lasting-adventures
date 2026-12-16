@@ -24,9 +24,10 @@ export type HomeSection =
   | { id: string; hidden: boolean; type: "wizard"; title: string; text: string; primaryLabel: string; primaryHref: string; secondaryLabel: string }
   | { id: string; hidden: boolean; type: "reviews" }
   | { id: string; hidden: boolean; type: "story"; story: HomeStory }
-  | { id: string; hidden: boolean; type: "text"; eyebrow: string; title: string; text: string; linkLabel: string; linkHref: string };
+  | { id: string; hidden: boolean; type: "text"; eyebrow: string; title: string; text: string; linkLabel: string; linkHref: string }
+  | { id: string; hidden: boolean; type: "alert"; alertId: string };
 
-const sectionTypes = new Set(["hero", "search", "trips", "tiles", "feature", "parks", "wizard", "reviews", "story", "text"]);
+const sectionTypes = new Set(["hero", "search", "trips", "tiles", "feature", "parks", "wizard", "reviews", "story", "text", "alert"]);
 
 export function defaultHomeSections(settings: HomepageSettings, tripIds: string[]): HomeSection[] {
   const base = defaultHomepage();
@@ -244,6 +245,11 @@ function readSection(value: unknown): HomeSection | null {
     if (!story) return null;
     return { id, hidden, type, story };
   }
+  if (type === "alert") {
+    const alertId = text((value as { alertId?: unknown }).alertId, 40).toLowerCase();
+    if (!/^[a-z0-9-]{4,40}$/.test(alertId)) return null;
+    return { id, hidden, type, alertId };
+  }
   const block = value as { eyebrow?: unknown; title?: unknown; text?: unknown; linkLabel?: unknown; linkHref?: unknown };
   const title = text(block.title, 140);
   const body = text(block.text, 800);
@@ -299,9 +305,10 @@ export function homepageFromSections(sections: HomeSection[]): HomepageSettings 
   };
 }
 
-export function blankHomeSection(type: HomeSection["type"]): HomeSection {
+export function blankHomeSection(type: HomeSection["type"], alertId = ""): HomeSection {
   const id = `s-${Math.random().toString(36).slice(2, 8)}`;
   const base = defaultHomepage();
+  if (type === "alert") return { id, hidden: false, type, alertId };
   if (type === "hero") return { id, hidden: false, type, pace: 8, overlayColor: defaultOverlayColor, overlayOpacity: defaultOverlayOpacity, slides: [blankHeroSlide()] };
   if (type === "search") return { id, hidden: false, type };
   if (type === "trips") return { id, hidden: false, type, eyebrow: "", title: "More trips", linkLabel: "See all trips", linkHref: "/trip-finder/", tripIds: [], cards: "tiles" };

@@ -9,6 +9,7 @@ import { Tip } from "@/components/admin/tip";
 import { DockSave, ErrorNote, dangerButton, editorAside, fieldClass, hintClass, linkClass, panelBody, panelClass, panelHeading, primaryButton, titleField } from "@/components/admin/ui";
 import { publicPath, studioEditHref } from "@/lib/studio-nav";
 import type { JournalByline, StudioPage } from "@/lib/studio-pages";
+import type { AlertOption } from "@/lib/alerts";
 import type { SiteFaq } from "@/lib/site-faqs";
 import type { TripLayout } from "@/lib/trip-layout";
 import Link from "next/link";
@@ -25,6 +26,7 @@ export function StoryForm({
   deleteSlug,
   byline = null,
   faqCatalog = [],
+  alerts = [],
 }: {
   page: StudioPage;
   media: { name: string; url: string }[];
@@ -36,6 +38,7 @@ export function StoryForm({
   deleteSlug: string;
   byline?: JournalByline | null;
   faqCatalog?: SiteFaq[];
+  alerts?: AlertOption[];
 }) {
   const [state, action, pending] = useActionState(saveStoryAction, {} as FormState);
   const back = page.path === "/" ? "/admin/" : journal ? "/admin/blog/" : "/admin/pages/";
@@ -64,7 +67,7 @@ export function StoryForm({
           <span className="sr-only">Title</span>
           <input name="title" defaultValue={page.title} required placeholder="Page title" className={titleField} />
         </label>
-        <TripSections initial={layout} media={media} showMeeting={false} variant={journal ? "journal" : "trip"} faqCatalog={faqCatalog} />
+        <TripSections initial={layout} media={media} showMeeting={false} variant={journal ? "journal" : "trip"} faqCatalog={faqCatalog} alerts={alerts} />
       </div>
       <aside className={editorAside}>
         <section className={panelClass}>

@@ -5,6 +5,7 @@ import { TripStory } from "@/components/trip-story";
 import { PackageCard, TripFacts } from "@/components/package-card";
 import { Icon, type IconName } from "@/components/icon";
 import { PageAlerts } from "@/components/page-alerts";
+import { placedAlertIds } from "@/lib/alerts";
 import { PageBanner } from "@/components/page-banner";
 import { XolaBook } from "@/components/xola-book";
 import { bookingPolicies } from "@/content/org";
@@ -102,7 +103,7 @@ export async function TripView({ trip }: { trip: Trip }) {
           cards
         />
       </div>
-      <PageAlerts path={trip.path} className="mx-auto max-w-6xl px-4 pt-6 lg:px-6" />
+      <PageAlerts path={trip.path} skip={layout ? placedAlertIds(layout.modules) : []} className="mx-auto max-w-6xl px-4 pt-6 lg:px-6" />
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-6 lg:pb-10 lg:pt-8">
         <div className="contents lg:block">
           <div className="order-2 min-w-0 lg:order-none">

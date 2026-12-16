@@ -1,4 +1,5 @@
 import { Accordion, DateList, SectionHeading, SectionNav } from "@/components/controls";
+import { PlacedAlert } from "@/components/page-alerts";
 import type { IconName } from "@/components/icon";
 import { Longform } from "@/components/longform";
 import { PhotoGallery } from "@/components/photo-gallery";
@@ -40,6 +41,7 @@ export function TripStory({
           return <Longform key={module.id} html={module.html} />;
         }
         if (module.type === "permits") return <PermitNotice key={module.id} html={module.html} through={module.through || null} />;
+        if (module.type === "alert") return <PlacedAlert key={module.id} alertId={module.alertId} className="my-8" />;
         if (module.type === "dates") {
           return (
             <div key={module.id} id={module.id === firstDates ? "trip-dates" : undefined}>

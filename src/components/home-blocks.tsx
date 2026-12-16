@@ -1,3 +1,4 @@
+import { PlacedAlert } from "@/components/page-alerts";
 import { HeroRotator } from "@/components/hero-rotator";
 import { HeroSearch } from "@/components/hero-search";
 import { HomeReviews } from "@/components/home-reviews";
@@ -47,6 +48,13 @@ export function HomeBlocks({
     <>
       {visible.map((section, index) => {
         const previous = visible[index - 1];
+        if (section.type === "alert") {
+          return (
+            <div key={section.id} className="mx-auto max-w-6xl px-4 pt-6 lg:px-6">
+              <PlacedAlert alertId={section.alertId} />
+            </div>
+          );
+        }
         if (section.type === "hero") {
           return (
             <HeroRotator

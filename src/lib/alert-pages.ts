@@ -1,6 +1,6 @@
 import "server-only";
 
-import { alertMatches, parseAlerts, type AlertPage, type SiteAlert } from "@/lib/alerts";
+import { alertMatches, parseAlerts, type AlertOption, type AlertPage, type SiteAlert } from "@/lib/alerts";
 import { getCollection, getTrip, normalizePath } from "@/lib/cms";
 import { readStore, type CmsStore } from "@/lib/content-store";
 
@@ -22,4 +22,15 @@ export function classifyAlertPage(path: string): AlertPage {
 export function alertsForPath(path: string, alerts: SiteAlert[] = readAlerts()) {
   const page = classifyAlertPage(path);
   return alerts.filter((alert) => alertMatches(alert, page));
+}
+
+/** Alerts a page editor can place with Add a section. */
+export function alertOptions(path: string): AlertOption[] {
+  return alertsForPath(path).map((alert) => ({
+    id: alert.id,
+    name: alert.name,
+    message: alert.message,
+    linkWord: alert.linkWord,
+    details: alert.details,
+  }));
 }

@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/admin-auth";
 import { getAllTrips } from "@/lib/cms";
 import { readStore } from "@/lib/content-store";
 import { destinationShort, typeLabel } from "@/lib/format";
+import { alertOptions } from "@/lib/alert-pages";
 import { readHomeSections } from "@/lib/home-sections";
 import { featuredTripIds, readHomeSearch, resolveHomepage } from "@/lib/homepage";
 import { listLibrary } from "@/lib/media";
@@ -35,7 +36,7 @@ export default async function EditHomePage({ searchParams }: { searchParams: Pro
   return (
     <div>
       {saved ? <Notice>Homepage updated.</Notice> : null}
-      <HomepageEditor sections={sections} trips={choices} search={readHomeSearch(stored)} />
+      <HomepageEditor sections={sections} trips={choices} search={readHomeSearch(stored)} alerts={alertOptions("/")} />
     </div>
   );
 }

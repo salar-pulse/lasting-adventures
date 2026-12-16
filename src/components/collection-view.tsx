@@ -5,6 +5,7 @@ import { OverviewPage } from "@/components/overview-page";
 import { TripFinder } from "@/components/trip-finder";
 import { TripStory } from "@/components/trip-story";
 import { getOrg, getPageLayout, getTrips } from "@/lib/cms";
+import { placedAlertIds } from "@/lib/alerts";
 import { layoutHasSections } from "@/lib/trip-layout";
 import { formatHubPage, fullSizeSrc } from "@/lib/format-hub";
 import { getLongformHtml } from "@/lib/longform";
@@ -37,7 +38,7 @@ export function CollectionView({ collection, trips }: { collection: CollectionDe
         title={collection.title}
         tripCount={trips.length}
         emptyNote={collection.empty}
-        notice={<PageAlerts path={collection.path} className="mb-8" />}
+        notice={<PageAlerts path={collection.path} skip={structured && layout ? placedAlertIds(layout.modules) : []} className="mb-8" />}
       >
         {structured && layout ? (
           <TripStory layout={layout} tripName={collection.title} seller={getOrg().xolaSeller} />

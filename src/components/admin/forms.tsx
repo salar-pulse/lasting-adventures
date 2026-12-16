@@ -7,6 +7,7 @@ import { SearchExtras } from "@/components/admin/search-fields";
 import { SocialFields } from "@/components/admin/social-fields";
 import type { SocialLink } from "@/lib/social";
 import { TripSections } from "@/components/admin/trip-sections";
+import type { AlertOption } from "@/lib/alerts";
 import type { TripLayout } from "@/lib/trip-layout";
 import { audienceLabel, destinationName, difficultyLabel, typeLabel } from "@/lib/format";
 import { keywordLine } from "@/lib/search-meta";
@@ -71,12 +72,14 @@ export function TripForm({
   layout,
   indexed = true,
   canSyncXola = false,
+  alerts = [],
 }: {
   trip?: Trip;
   media: { name: string; url: string }[];
   layout: TripLayout;
   indexed?: boolean;
   canSyncXola?: boolean;
+  alerts?: AlertOption[];
 }) {
   const [state, action, pending] = useActionState(saveTripAction, {} as FormState);
   const creating = !trip;
@@ -90,7 +93,7 @@ export function TripForm({
           <span className="sr-only">Name</span>
           <input name="name" defaultValue={trip?.name} required placeholder="Trip name" className={titleField} />
         </label>
-        <TripSections initial={layout} media={media} />
+        <TripSections initial={layout} media={media} alerts={alerts} />
       </div>
       <aside className={editorAside320}>
         <MetaBox title="On the site">

@@ -23,6 +23,7 @@ import { getLongformHtml, leadImage } from "@/lib/longform";
 import { JournalBrowser } from "@/components/journal-browser";
 import { difficultyLabel, difficultyRank } from "@/lib/format";
 import { faqJsonLd } from "@/lib/seo";
+import { placedAlertIds } from "@/lib/alerts";
 import { layoutHasSections } from "@/lib/trip-layout";
 import type { PageDef } from "@/lib/types";
 import Link from "next/link";
@@ -54,7 +55,7 @@ export function PageView({ page, initialTripId }: { page: PageDef; initialTripId
       <Breadcrumbs crumbs={crumbs} />
       {page.kicker ? <p className="mt-6 text-xs uppercase tracking-[0.16em] text-moss">{page.kicker}</p> : null}
       <h1 className="mt-2 max-w-3xl font-serif text-4xl tracking-tight text-forest sm:text-5xl">{page.title}</h1>
-      <PageAlerts path={page.path} />
+      <PageAlerts path={page.path} skip={structured && layout ? placedAlertIds(layout.modules) : []} />
       {program ? <OrgProgramPhotos program={program} /> : null}
       {programIndex ? (
         <div className="mt-8">

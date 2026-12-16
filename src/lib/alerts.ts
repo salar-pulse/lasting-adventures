@@ -104,6 +104,24 @@ export function parseAlerts(value: unknown): SiteAlert[] | null {
   return alerts;
 }
 
+export type AlertOption = {
+  id: string;
+  name: string;
+  message: string;
+  linkWord: string;
+  details: string;
+};
+
+/** Alert sections already sitting in a page. The automatic notice skips these. */
+export function placedAlertIds(items: readonly { type?: string; hidden?: boolean; alertId?: string }[]) {
+  const ids: string[] = [];
+  for (const item of items) {
+    if (item.type !== "alert" || item.hidden || !item.alertId || ids.includes(item.alertId)) continue;
+    ids.push(item.alertId);
+  }
+  return ids;
+}
+
 export function alertMatches(alert: SiteAlert, page: AlertPage) {
   if (!alert.enabled || !alert.message.trim()) return false;
   if (alert.paths.includes(page.path)) return true;
