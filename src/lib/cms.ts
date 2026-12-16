@@ -14,7 +14,7 @@ import { orgHomePage } from "@/content/org-site";
 import { collections } from "@/content/site";
 import { getBlogPost, publishedBlogPosts } from "@/lib/blog";
 import { blogListing } from "@/lib/blog-format";
-import { isStoredTrip, readStore, type OfficePatch } from "@/lib/content-store";
+import { isStoredTrip, readStore } from "@/lib/content-store";
 import { destinationName, typeLabel } from "@/lib/format";
 import { activePages } from "@/lib/pages";
 import { filterTrips } from "@/lib/query";
@@ -29,7 +29,7 @@ import { cache } from "react";
 
 const trips = tripsJson as Trip[];
 
-const officeKeys: (keyof OfficePatch)[] = [
+const officeKeys = [
   "phoneDisplay",
   "phoneTel",
   "email",
@@ -41,7 +41,7 @@ const officeKeys: (keyof OfficePatch)[] = [
   "heroImage",
   "permitLine",
   "xolaSeller",
-];
+] as const;
 
 export function getHomeLayout() {
   const home = resolveHomepage(readStore().homepage);
