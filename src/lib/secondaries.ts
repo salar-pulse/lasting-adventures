@@ -292,7 +292,7 @@ const seedSecondaries: SecondaryDef[] = [
     story: {
       kicker: "The guides",
       title: "History, ecology, and geology on the trail.",
-      text: "On all of our Yosemite hiking tours, our experienced and fun guides will teach you about some of the history, ecology, and geology of the Yosemite area. Guides will also introduce you to some wilderness ethics and Leave No Trace principles. If two hikes both look right, call with the pace you want and the weeks that work.",
+      text: "On all of our Yosemite hiking tours, our experienced and fun guides will teach you about some of the history, ecology, and geology of the Yosemite area. Guides will also introduce you to some wilderness ethics and Leave No Trace principles. Still trying to figure out which Yosemite hiking tours are best for you? You can feel free to contact us regarding different Yosemite hiking tours that would best suit your needs or altering any specific itinerary listed below.",
       image: "/pictures/2023-04-yosemite-guided-tours-5-2.jpg",
       imageAlt: "A guided group on a Yosemite day hike",
       href: "/about-lasting-adventures/contact/",
