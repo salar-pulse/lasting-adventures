@@ -26,6 +26,10 @@ import { isOrgSite } from "@/lib/site-mode";
 import { socialLinksFromForm } from "@/lib/social";
 import { bodyFonts, bodySizes, colorTokens, defaultTheme, headingFonts, headingScales, type Theme } from "@/lib/theme";
 import { addressLocked, studioPage, visualBody } from "@/lib/studio-pages";
+import { blankLanding, landingFor, parseLanding } from "@/lib/landings";
+import { blankSecondary, parseSecondary, secondaryFor } from "@/lib/secondaries";
+import { normalizeLandingLook } from "@/lib/landing-look";
+import type { StoredLanding } from "@/lib/content-store";
 import { blogPostSlug, studioEditHref } from "@/lib/studio-nav";
 import type { Area, Audience, BookingMode, DestinationId, Difficulty, Trip, TripStatus, TripType, XolaOption } from "@/lib/types";
 import { xolaFieldPatch } from "@/lib/xola-catalog";
@@ -572,27 +576,71 @@ export async function saveStoryAction(_state: FormState, formData: FormData): Pr
   if (!known) return { error: "That page is not in the studio." };
   if (getAllTrips().some((trip) => trip.path === from)) return { error: "Open this trip from the trip list." };
 
-  let raw: unknown;
-  try {
-    raw = JSON.parse(String(formData.get("layout") ?? ""));
-  } catch {
-    return { error: "The sections could not be read. Try again." };
+  const secondaryPage = Boolean(secondaryFor(from) || secondaryFor(to) || text(formData, "secondary"));
+  const landingPage = !secondaryPage && Boolean(landingFor(from) || landingFor(to) || text(formData, "landing"));
+  let layout: TripLayout | undefined;
+  let article = "";
+  let landing: StoredLanding | undefined;
+  let secondary: StoredLanding | undefined;
+  if (secondaryPage) {
+    let rawSecondary: unknown;
+    try {
+      rawSecondary = JSON.parse(String(formData.get("secondary") ?? ""));
+    } catch {
+      return { error: "The secondary sections could not be read. Try again." };
+    }
+    const parsedSecondary = parseSecondary(rawSecondary, to);
+    if (!parsedSecondary) return { error: "The secondary page needs a headline." };
+    secondary = {
+      ...normalizeLandingLook({
+        overlayColor: text(formData, "overlayColor"),
+        overlayOpacity: text(formData, "overlayOpacity"),
+      }),
+      content: parsedSecondary,
+      catalog: parsedSecondary.catalog,
+      hidden: parsedSecondary.hidden,
+    };
+  } else if (landingPage) {
+    let rawLanding: unknown;
+    try {
+      rawLanding = JSON.parse(String(formData.get("landing") ?? ""));
+    } catch {
+      return { error: "The landing sections could not be read. Try again." };
+    }
+    const parsedLanding = parseLanding(rawLanding, to);
+    if (!parsedLanding) return { error: "The landing page needs a headline." };
+    landing = {
+      ...normalizeLandingLook({
+        overlayColor: text(formData, "overlayColor"),
+        overlayOpacity: text(formData, "overlayOpacity"),
+      }),
+      content: parsedLanding,
+      catalog: parsedLanding.catalog,
+      hidden: parsedLanding.hidden,
+    };
+  } else {
+    let raw: unknown;
+    try {
+      raw = JSON.parse(String(formData.get("layout") ?? ""));
+    } catch {
+      return { error: "The sections could not be read. Try again." };
+    }
+    const parsed = parseTripLayout(raw);
+    if ("error" in parsed) return parsed;
+    layout = sanitizeLayout(parsed.layout);
+    if (!layoutHasVisibleContent(layout)) return { error: "The page needs some text or a picture." };
+    const story = storyHtml(layout);
+    const seed = readSeedHtml(to);
+    article = !htmlHasContent(story) || (seed && !layoutHasSections(layout) && comparableHtml(story) === comparableHtml(seed)) ? "" : story;
   }
-  const parsed = parseTripLayout(raw);
-  if ("error" in parsed) return parsed;
-  const layout = sanitizeLayout(parsed.layout);
-  if (!layoutHasVisibleContent(layout)) return { error: "The page needs some text or a picture." };
-
-  const story = storyHtml(layout);
-  const seed = readSeedHtml(to);
-  const article = !htmlHasContent(story) || (seed && !layoutHasSections(layout) && comparableHtml(story) === comparableHtml(seed)) ? "" : story;
 
   let post: BlogPost | null = null;
   const slug = blogPostSlug(to);
-  if (slug) {
+  if (slug && layout) {
     const existing = currentSlug ? getBlogPost(currentSlug) : null;
     const status = text(formData, "status") === "draft" ? "draft" : "published";
     const publishedOn = publishedDay(text(formData, "publishedAt"));
+    const story = storyHtml(layout);
     post = {
       slug,
       title,
@@ -630,6 +678,8 @@ export async function saveStoryAction(_state: FormState, formData: FormData): Pr
     layout,
     post,
     indexed: search.search.indexed,
+    landing,
+    secondary,
   });
   revalidatePath("/", "layout");
   redirect(`${studioEditHref(to)}?saved=1`);
@@ -658,14 +708,36 @@ export async function createPageAction(_state: FormState, formData: FormData): P
     return { error: "That address already belongs to another page." };
   }
 
-  const article = sanitizeHtml(String(formData.get("article") ?? ""));
+  const landingTemplate = text(formData, "template") === "landing";
+  const secondaryTemplate = text(formData, "template") === "secondary";
+  const article = landingTemplate || secondaryTemplate ? "" : sanitizeHtml(String(formData.get("article") ?? ""));
   const ia = isOrgSite() ? defaultOrgIaForPath(path) : defaultIaForPath(path);
+  const landing = landingTemplate ? blankLanding({ path, title, text: description }) : null;
+  const secondary = secondaryTemplate ? blankSecondary({ path, title, text: description }) : null;
   createPage(
     path,
     { title, seoTitle: title, description, kicker: "", blocks: [{ type: "paragraph", text: description }] },
     formData.get("sitemap") === "1",
     htmlHasContent(article) ? article : undefined,
     ia,
+    landing
+      ? {
+          overlayColor: "#17352a",
+          overlayOpacity: 48,
+          content: landing,
+          catalog: landing.catalog,
+          hidden: landing.hidden,
+        }
+      : undefined,
+    secondary
+      ? {
+          overlayColor: "#17352a",
+          overlayOpacity: 48,
+          content: secondary,
+          catalog: secondary.catalog,
+          hidden: secondary.hidden,
+        }
+      : undefined,
   );
   revalidatePath("/", "layout");
   redirect(`/admin/pages${path}/`);

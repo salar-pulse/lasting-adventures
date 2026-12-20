@@ -13,6 +13,8 @@ import { getLongformHtml, leadImage, readSeedHtml } from "@/lib/longform";
 import { blocksToHtml, htmlHasWords, paragraphsToHtml } from "@/lib/rich-html";
 import { keywordLine } from "@/lib/search-meta";
 import { blogPostSlug } from "@/lib/studio-nav";
+import { landingFor } from "@/lib/landings";
+import { secondaryFor } from "@/lib/secondaries";
 import { storyHtml, storyLayout, type TripLayout } from "@/lib/trip-layout";
 import type { Block } from "@/lib/types";
 
@@ -102,7 +104,7 @@ export function contentSections(): StudioSection[] {
   for (const collection of collections) {
     if (tripPaths.has(collection.path) || !keptOnOrgStudio(collection.path, false)) continue;
     const current = getCollection(collection.path);
-    records.set(collection.path, { path: collection.path, title: current?.title ?? collection.title, kind: "Guide", section: sectionFor(collection.path), created: false });
+    records.set(collection.path, { path: collection.path, title: current?.title ?? collection.title, kind: secondaryFor(collection.path) ? "Secondary" : landingFor(collection.path) ? "Landing" : "Guide", section: sectionFor(collection.path), created: false });
   }
   for (const page of activePages()) {
     if (tripPaths.has(page.path) || records.has(page.path) || !keptOnOrgStudio(page.path, false)) continue;
@@ -123,7 +125,7 @@ export function contentSections(): StudioSection[] {
   for (const [path, patch] of Object.entries(readStore().pages)) {
     const key = normalizePath(path);
     if (!patch.created || tripPaths.has(key) || records.has(key) || !keptOnOrgStudio(key, true)) continue;
-    records.set(key, { path: key, title: patch.title, kind: "Page", section: sectionFor(key), created: true });
+    records.set(key, { path: key, title: patch.title, kind: secondaryFor(key) ? "Secondary" : landingFor(key) ? "Landing" : "Page", section: sectionFor(key), created: true });
   }
 
   const known = new Set(records.keys());
@@ -254,7 +256,7 @@ export function studioPage(path: string): StudioPage | null {
     seoTitle,
     description,
     kicker,
-    kind: collection ? "Guide" : page ? "Page" : key.startsWith("/blog/") ? "Journal" : "Article",
+    kind: secondaryFor(key) ? "Secondary" : landingFor(key) ? "Landing" : collection ? "Guide" : page ? "Page" : key.startsWith("/blog/") ? "Journal" : "Article",
     article: showArticle ? html : null,
     paragraphs: collection && !showArticle ? collection.paragraphs.join("\n\n") : null,
     blocks: blockSet.fields,
@@ -267,7 +269,11 @@ export function studioPage(path: string): StudioPage | null {
     ...searchView(key),
     note: key === "/"
       ? "The program grid stays on the homepage. This is the headline, the introduction, the story, and the quotes. Write a quote as its own note: the words, a space, an em dash, and the speaker."
-      : templateNote(collection ? "Guide" : page?.template),
+      : secondaryFor(key)
+        ? "This is a secondary page: the hero, the facts, the notes, the trips, and the story."
+        : landingFor(key)
+          ? "This is a landing page: the hero, the search, the intro, the parks, the trip list, and any pricing on the page."
+          : templateNote(collection ? "Guide" : page?.template),
   };
 }
 

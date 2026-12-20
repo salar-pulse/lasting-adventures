@@ -5,6 +5,7 @@ import { OrgProgramGrid } from "@/components/org-programs";
 import { Photo } from "@/components/photo";
 import { orgHeroImage, orgPrograms, orgQuotes } from "@/content/org-site";
 import { getOrg, getPage } from "@/lib/cms";
+import { sentenceHeading } from "@/lib/heading";
 import { getLongformHtml } from "@/lib/longform";
 import { blocksToHtml } from "@/lib/rich-html";
 import type { Block } from "@/lib/types";
@@ -28,7 +29,7 @@ export function OrgHome() {
           <p className="text-xs uppercase tracking-[0.16em] text-gold">
             {home.kicker || "501(c)(3)"} · youth programs since {org.founded}
           </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl leading-[1.08] tracking-tight text-paper sm:text-6xl">{home.title}</h1>
+          <h1 className="mt-3 max-w-3xl font-serif text-4xl leading-[1.08] tracking-tight text-paper sm:text-6xl">{sentenceHeading(home.title)}</h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-paper/90 sm:text-lg">{home.description}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#programs" className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-ink hover:bg-[#efb43a]">

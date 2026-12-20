@@ -24,7 +24,7 @@ export function GearPage({ initial = "lists" }: { initial?: Section }) {
 
   return (
     <div>
-      <div className="grid gap-3 sm:grid-cols-2" role="tablist" aria-label="Gear & Packing">
+      <div className="grid gap-3 sm:grid-cols-2" role="tablist" aria-label="Gear & packing">
         <SectionButton
           selected={section === "lists"}
           title="Packing lists"

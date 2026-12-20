@@ -1,9 +1,12 @@
 import { StoryForm } from "@/components/admin/story-form";
 import { Notice } from "@/components/admin/ui";
 import { alertOptions } from "@/lib/alert-pages";
+import { landingLook } from "@/lib/landing-look";
+import { landingFor } from "@/lib/landings";
+import { secondaryFor, secondaryLook } from "@/lib/secondaries";
 import { requireAdmin } from "@/lib/admin-auth";
 import { getBlogPostByPath } from "@/lib/blog";
-import { getAllTrips } from "@/lib/cms";
+import { getAllTrips, getCollection } from "@/lib/cms";
 import { listLibrary } from "@/lib/media";
 import { storyEditor, studioPage } from "@/lib/studio-pages";
 import { notFound, redirect } from "next/navigation";
@@ -35,6 +38,8 @@ export default async function EditContentPage({
   if (trip) redirect(`/admin/trips/${trip.id}/`);
   const editor = storyEditor(path);
   if (!editor) notFound();
+  const secondary = secondaryFor(path);
+  const landing = secondary ? null : landingFor(path);
 
   return (
     <div>
@@ -50,6 +55,10 @@ export default async function EditContentPage({
         canDelete={editor.canDelete}
         deleteSlug={editor.deleteSlug}
         alerts={alertOptions()}
+        landingLook={landing ? landingLook(path) : secondary ? secondaryLook(path) : null}
+        landing={landing}
+        secondary={secondary}
+        catalogLocked={Boolean(getCollection(path))}
       />
     </div>
   );

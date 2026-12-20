@@ -5,6 +5,7 @@ import { OrgHeader } from "@/components/org-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getOrg, getSocialLinks } from "@/lib/cms";
+import { getSiteMenus } from "@/lib/menus";
 import { organizationJsonLd } from "@/lib/seo";
 import { readStore } from "@/lib/content-store";
 import { siteFontClass } from "@/lib/site-fonts";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   const organization = getOrg();
   const social = getSocialLinks();
   const nonprofit = isOrgSite();
+  const menus = getSiteMenus();
   const theme = readStore().theme;
   return (
     <html lang="en" className={siteFontClass}>
@@ -59,9 +61,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <PublicChrome
           header={
             nonprofit ? (
-              <OrgHeader phoneDisplay={organization.phoneDisplay} phoneTel={organization.phoneTel} social={social} />
+              <OrgHeader menu={menus.header} phoneDisplay={organization.phoneDisplay} phoneTel={organization.phoneTel} social={social} />
             ) : (
-              <SiteHeader reviews={organization.reviews} phoneDisplay={organization.phoneDisplay} phoneTel={organization.phoneTel} social={social} />
+              <SiteHeader menu={menus.header} reviews={organization.reviews} phoneDisplay={organization.phoneDisplay} phoneTel={organization.phoneTel} social={social} />
             )
           }
           footer={nonprofit ? <OrgFooter /> : <SiteFooter />}

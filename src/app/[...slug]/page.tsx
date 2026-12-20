@@ -1,7 +1,10 @@
 import { CollectionView } from "@/components/collection-view";
+import { LandingView } from "@/components/landing-view";
 import { PageReviewStrip } from "@/components/page-review-strip";
 import { JsonLd } from "@/components/json-ld";
 import { LongformArticle } from "@/components/longform-article";
+import { ParksView } from "@/components/parks-view";
+import { PlanVisitView } from "@/components/plan-visit-view";
 import { PageView } from "@/components/page-view";
 import { TripView } from "@/components/trip-view";
 import { collections } from "@/content/site";
@@ -11,6 +14,11 @@ import { listSiteFaqs } from "@/lib/site-faq-list";
 import { resolveSiteFaq } from "@/lib/site-faqs";
 import { activePages } from "@/lib/pages";
 import { getLongformIndex, getPageLayout, getTrips, inSitemap, pageSearch, redirectTarget, resolvePath } from "@/lib/cms";
+import { landingFor, tripsForLanding } from "@/lib/landings";
+import { PARKS_PATH } from "@/lib/park-page";
+import { PLAN_VISIT_PATH } from "@/lib/plan-visit-page";
+import { secondaryFor, tripsForSecondary } from "@/lib/secondaries";
+import { SecondaryView } from "@/components/secondary-view";
 import { getLongformHtml, leadImage } from "@/lib/longform";
 import { articleJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -181,6 +189,42 @@ export default async function ContentPage({
         {faqs.length > 0 ? <JsonLd data={faqJsonLd(faqs)} /> : null}
         <LongformArticle article={entry.article} html={html} />
         <PageReviewStrip path={entry.article.path} />
+      </>
+    );
+  }
+  const secondary = secondaryFor(entry.page.path);
+  if (secondary) {
+    const trips = tripsForSecondary(entry.page.path, secondary);
+    return (
+      <>
+        <SecondaryView page={secondary} collection={{ path: entry.page.path, title: entry.page.title, empty: "No trips match this view." }} trips={trips} />
+        <PageReviewStrip path={entry.page.path} />
+      </>
+    );
+  }
+  const landing = landingFor(entry.page.path);
+  if (landing) {
+    const trips = tripsForLanding(entry.page.path, landing);
+    return (
+      <>
+        <LandingView landing={landing} collection={{ path: entry.page.path, title: entry.page.title, empty: "No trips match this view." }} trips={trips} />
+        <PageReviewStrip path={entry.page.path} />
+      </>
+    );
+  }
+  if (entry.page.path === PARKS_PATH) {
+    return (
+      <>
+        <ParksView />
+        <PageReviewStrip path={entry.page.path} />
+      </>
+    );
+  }
+  if (entry.page.path === PLAN_VISIT_PATH) {
+    return (
+      <>
+        <PlanVisitView />
+        <PageReviewStrip path={entry.page.path} />
       </>
     );
   }

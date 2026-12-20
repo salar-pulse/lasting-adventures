@@ -75,11 +75,13 @@ export function buildLlmsTxt() {
     `- [Youth camps](${absoluteUrl("/outdoor-summer-camps")}): backpacking camps from 6 days to a 20-day leadership expedition.`,
     `- [Backpacking](${absoluteUrl("/guided-backpacking-trips")}): scheduled routes that can also be reserved privately.`,
     `- [Day hikes](${absoluteUrl("/guided-day-hikes")}): private guided days in Yosemite and Olympic.`,
+    `- [Private and group trips](${absoluteUrl("/private-group-trips")}): a backpack, camping trip, or lodge week reserved for your household, friends, or team.`,
     `- [Half Dome](${absoluteUrl("/half-dome")}): one-day hike and multi-day backpacks.`,
     `- [Request dates](${absoluteUrl("/trip-request-form")}): email the office. Trip pages also open Xola checkout for a listed departure.`,
     "",
     "## Parks",
     "",
+    `- [All parks](${absoluteUrl("/parks")}): the five parks the guide service runs trips in.`,
     ...destinations.map(
       (destination) =>
         `- [${destination.name}](${absoluteUrl(destination.path)}): ${destination.summary}`,

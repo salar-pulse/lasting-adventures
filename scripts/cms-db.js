@@ -42,6 +42,9 @@ function emptyStore() {
     theme: null,
     xolaCatalog: null,
     alerts: [],
+    landings: {},
+    secondaries: {},
+    menus: null,
   };
 }
 
@@ -157,6 +160,9 @@ async function saveStore(conn, site, store) {
     await replaceSetting(conn, site, "page_layouts", store.pageLayouts || {});
     await replaceSetting(conn, site, "redirects", store.redirects || {});
     await replaceSetting(conn, site, "alerts", store.alerts || []);
+    await replaceSetting(conn, site, "landings", store.landings || {});
+    await replaceSetting(conn, site, "secondaries", store.secondaries || {});
+    await replaceSetting(conn, site, "menus", store.menus || null);
     if (site === "com") {
       await replaceTrips(conn, store.trips, store.tripLayouts);
       await replaceSetting(conn, site, "org", store.org || {});
@@ -221,6 +227,9 @@ async function loadStore(conn, site) {
     if (row.name === "redirects" && body && typeof body === "object") store.redirects = body;
     if (row.name === "xola_catalog") store.xolaCatalog = body;
     if (row.name === "alerts" && Array.isArray(body)) store.alerts = body;
+    if (row.name === "landings" && body && typeof body === "object") store.landings = body;
+    if (row.name === "secondaries" && body && typeof body === "object") store.secondaries = body;
+    if (row.name === "menus" && body && typeof body === "object") store.menus = body;
   }
   if (site === "com") {
     const [trips] = await conn.query("SELECT id, body FROM trips");

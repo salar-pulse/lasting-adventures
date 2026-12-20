@@ -7,6 +7,7 @@ import { TripStory } from "@/components/trip-story";
 import { getBlogPostByPath } from "@/lib/blog";
 import { formatJournalDate } from "@/lib/format";
 import { formatHubBody } from "@/lib/format-hub";
+import { sentenceHeading } from "@/lib/heading";
 import { getCollection, getLongformIndex, getOrg, getPage, getPageLayout, type LongformMeta } from "@/lib/cms";
 import { listSiteFaqs } from "@/lib/site-faq-list";
 import { faqBody, resolveSiteFaq, type ChosenFaq } from "@/lib/site-faqs";
@@ -72,7 +73,7 @@ export function LongformArticle({ article, html }: { article: LongformMeta; html
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 lg:px-6">
       <Breadcrumbs crumbs={crumbs} />
-      <h1 className="mt-6 max-w-3xl font-serif text-4xl tracking-tight text-forest sm:text-5xl">{article.title}</h1>
+      <h1 className="mt-6 max-w-3xl font-serif text-4xl tracking-tight text-forest sm:text-5xl">{sentenceHeading(article.title)}</h1>
       {journal ? <JournalByline article={article} /> : null}
       <PageAlerts path={article.path} skip={structured && layout ? placedAlertIds(layout.modules) : []} />
       <div className={journal ? "mt-8" : "mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]"}>

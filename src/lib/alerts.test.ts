@@ -1,4 +1,4 @@
-import { alertMatches, bannerLines, detailsHtml, parseAlerts, placedAlertIds, type AlertPage, type SiteAlert } from "./alerts";
+import { alertMatches, bannerLines, defaultBackpackingRequestDatesCallout, defaultDayHikeRequestDatesCallout, defaultPrivateGroupRequestDatesCallout, defaultRequestDatesCallout, detailsHtml, parseAlerts, placedAlertIds, withDefaultCallout, type AlertPage, type SiteAlert } from "./alerts";
 import { parseHomeSections } from "./home-sections";
 import { parseTripLayout } from "./trip-layout";
 
@@ -15,6 +15,7 @@ function sample(patch: Partial<SiteAlert> = {}): SiteAlert {
     id: "a-permits",
     name: "Permits",
     enabled: true,
+    kind: "notice",
     message: "We are fully permitted through June 5, 2027.\nSee HERE for more info.",
     linkWord: "HERE",
     details: "More about permits.",
@@ -33,7 +34,15 @@ const parsed = parseAlerts([
 ]);
 assert(parsed?.length === 2, "keeps real alerts and drops junk");
 assert(parsed?.[1].enabled === false, "keeps an alert that is off");
+assert(parsed?.[0].kind === "notice", "an alert without a style stays a notice");
+assert(parseAlerts([{ ...sample(), kind: "callout" }])?.[0].kind === "callout", "keeps a callout");
 assert(parseAlerts({ nope: true }) === null, "rejects a value that is not a list");
+const seeded = withDefaultCallout([]);
+assert(seeded[0]?.id === defaultRequestDatesCallout().id && seeded[0]?.kind === "callout", "adds the pre-made request dates callout");
+assert(seeded.some((alert) => alert.id === defaultBackpackingRequestDatesCallout().id), "adds the backpacking request dates callout");
+assert(seeded.some((alert) => alert.id === defaultDayHikeRequestDatesCallout().id), "adds the day hike request dates callout");
+assert(seeded.some((alert) => alert.id === defaultPrivateGroupRequestDatesCallout().id), "adds the private and group request dates callout");
+assert(withDefaultCallout(seeded).length === 4, "does not add the pre-made callouts twice");
 
 const live = parsed![0];
 assert(alertMatches(live, trip), "shows on a matching trip");

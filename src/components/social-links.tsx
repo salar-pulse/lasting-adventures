@@ -7,14 +7,23 @@ const sizes = {
   md: { button: "h-9 w-9", glyph: "h-4 w-4" },
 };
 
+const tones = {
+  gold: "border-gold text-gold hover:bg-gold hover:text-forest focus-visible:outline-gold",
+  forest: "border-forest text-forest hover:bg-forest hover:text-paper focus-visible:outline-forest",
+};
+
 export function SocialLinks({
   links,
   className = "",
   size = "md",
+  tone = "gold",
+  onNavigate,
 }: {
   links: SocialLink[];
   className?: string;
   size?: keyof typeof sizes;
+  tone?: keyof typeof tones;
+  onNavigate?: () => void;
 }) {
   if (links.length === 0) return null;
   return (
@@ -26,7 +35,8 @@ export function SocialLinks({
           target="_blank"
           rel="noreferrer"
           aria-label={socialLabel(item.platform)}
-          className={`inline-flex ${sizes[size].button} shrink-0 items-center justify-center rounded-full border border-gold text-gold transition hover:bg-gold hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold`}
+          onClick={onNavigate}
+          className={`inline-flex ${sizes[size].button} shrink-0 items-center justify-center rounded-full border transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${tones[tone]}`}
         >
           <SocialIcon platform={item.platform} className={sizes[size].glyph} />
         </a>

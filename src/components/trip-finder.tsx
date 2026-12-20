@@ -5,6 +5,7 @@ import { PackageCard } from "@/components/package-card";
 import { CardLayoutToggle, tileGridClass, useTileColumns } from "@/components/trip-card-list";
 import { destinations } from "@/content/site";
 import { audienceLabel, destinationShort, difficultyLabel, typeLabel } from "@/lib/format";
+import { sentenceHeading } from "@/lib/heading";
 import { filterTrips } from "@/lib/query";
 import type { TripCardStyle } from "@/lib/home-sections";
 import type { Audience, DestinationId, Difficulty, Filters, Trip, TripType } from "@/lib/types";
@@ -98,20 +99,30 @@ export function TripFinder({
   pinned,
   scope,
   heading = "Trips",
+  listTitle,
   experience = "filters",
   showResults = false,
   landing = false,
+  bar = true,
+  filters: controlled,
+  onFiltersChange,
   seller,
+  noun = "trip",
 }: {
   trips: Trip[];
   initial?: Filters;
   pinned?: Trip[];
   scope?: Filters;
   heading?: string;
+  listTitle?: string;
   experience?: "guide" | "filters";
   showResults?: boolean;
   landing?: boolean;
+  bar?: boolean;
+  filters?: Filters;
+  onFiltersChange?: (filters: Filters) => void;
   seller?: string;
+  noun?: "camp" | "trip" | "hike";
 }) {
   const seeded = hasSearch(initial);
   const scopeFilters = scope ?? {};
@@ -124,7 +135,13 @@ export function TripFinder({
   const preset = scopeSteps(scopeFilters);
   const firstOpen = opening.findIndex((item) => !preset.includes(item.key));
   const startStep = firstOpen === -1 ? opening.length - 1 : firstOpen;
-  const [filters, setFilters] = useState<Filters>({ sort: "recommended", ...(landing ? landingLock : scopeFilters), ...initial });
+  const [internal, setInternal] = useState<Filters>({ sort: "recommended", ...(landing ? landingLock : scopeFilters), ...initial });
+  const filters = controlled ?? internal;
+  function setFilters(next: Filters | ((current: Filters) => Filters)) {
+    const value = typeof next === "function" ? next(filters) : next;
+    if (onFiltersChange) onFiltersChange(value);
+    else setInternal(value);
+  }
   const flow = wizardSteps(filters);
   const [mode, setMode] = useState<"guide" | "filters">(experience === "guide" && !seeded ? "guide" : "filters");
   const [step, setStep] = useState(startStep);
@@ -133,7 +150,7 @@ export function TripFinder({
   const [picked, setPicked] = useState<string[]>(preset);
   const [narrowed, setNarrowed] = useState(seeded);
   const filtered = useMemo(() => filterTrips(trips, filters), [trips, filters]);
-  const results = !narrowed && pinned && !hasSearch(scopeFilters) ? filterTrips(pinned, { sort: filters.sort }) : filtered;
+  const results = landing || narrowed || !pinned || hasSearch(scopeFilters) ? filtered : filterTrips(pinned, { sort: filters.sort });
 
   function update(patch: Partial<Filters>) {
     if (Object.keys(patch).some((key) => key !== "sort")) setNarrowed(true);
@@ -189,25 +206,29 @@ export function TripFinder({
   if (landing) {
     return (
       <div>
-        <LandingBar
-          trips={trips}
-          filters={filters}
-          lock={landingLock}
-          heading={heading}
-          count={results.length}
-          update={update}
-          onClear={() => {
-            setNarrowed(false);
-            setFilters({ sort: "recommended", ...landingLock });
-          }}
-        />
+        {bar ? (
+          <LandingBar
+            trips={trips}
+            filters={filters}
+            lock={landingLock}
+            heading={heading}
+            count={results.length}
+            update={update}
+            onClear={() => {
+              setNarrowed(false);
+              setFilters({ sort: "recommended", ...landingLock });
+            }}
+          />
+        ) : null}
         <Results
           trips={results}
           heading={heading}
+          listTitle={listTitle}
           filters={filters}
           summarized={false}
           answered={[]}
           quiet
+          noun={noun}
           showGuideActions={false}
           onEdit={() => undefined}
           onStartOver={startOver}
@@ -793,11 +814,13 @@ function Advanced({
 function Results({
   trips,
   heading,
+  listTitle,
   filters,
   summarized,
   answered,
   showGuideActions,
   quiet = false,
+  noun = "trip",
   seller,
   onEdit,
   onStartOver,
@@ -805,17 +828,20 @@ function Results({
 }: {
   trips: Trip[];
   heading: string;
+  listTitle?: string;
   filters: Filters;
   summarized: boolean;
   answered: string[];
   showGuideActions: boolean;
   quiet?: boolean;
+  noun?: "camp" | "trip" | "hike";
   seller?: string;
   onEdit: (step: number) => void;
   onStartOver: () => void;
   onClear: () => void;
 }) {
   const chips = summarized ? summaryChips(filters, answered) : [];
+  const countLabel = trips.length === 1 ? noun : `${noun}s`;
   const frame = useRef<HTMLDivElement>(null);
   const across = useTileColumns(frame);
   const [cards, setCards] = useState<TripCardStyle>("wide");
@@ -845,15 +871,21 @@ function Results({
         </div>
       ) : null}
       {quiet ? (
-        <div className="flex items-center justify-end gap-4">
-          {layoutToggle}
-          <p className="sr-only" aria-live="polite">
-            {trips.length} {trips.length === 1 ? "trip" : "trips"}
-          </p>
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs uppercase tracking-[0.16em] text-moss">{heading}</p>
+            <h2 className="mt-1 font-serif text-4xl tracking-tight text-forest">{sentenceHeading(listTitle ?? heading)}</h2>
+          </div>
+          <div className="flex items-center gap-4">
+            {layoutToggle}
+            <p className="sr-only" aria-live="polite">
+              {trips.length} {countLabel}
+            </p>
+          </div>
         </div>
       ) : (
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-serif text-3xl tracking-tight text-forest">{heading}</h2>
+          <h2 className="font-serif text-3xl tracking-tight text-forest">{sentenceHeading(heading)}</h2>
           <div className="flex items-center gap-4">
             {layoutToggle}
             <p className="text-sm text-muted" aria-live="polite">

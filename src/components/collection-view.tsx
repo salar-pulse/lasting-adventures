@@ -1,7 +1,14 @@
 import { JsonLd } from "@/components/json-ld";
+import { LandingView } from "@/components/landing-view";
 import { Longform } from "@/components/longform";
 import { PageAlerts } from "@/components/page-alerts";
 import { OverviewPage } from "@/components/overview-page";
+import { OutdoorEdView } from "@/components/outdoor-ed-view";
+import { ParkView } from "@/components/park-view";
+import { SecondaryView } from "@/components/secondary-view";
+import { landingFor } from "@/lib/landings";
+import { OUTDOOR_ED_PATH } from "@/lib/outdoor-ed-page";
+import { secondaryFor } from "@/lib/secondaries";
 import { TripFinder } from "@/components/trip-finder";
 import { TripStory } from "@/components/trip-story";
 import { getOrg, getPageLayout, getTrips } from "@/lib/cms";
@@ -9,11 +16,20 @@ import { placedAlertIds } from "@/lib/alerts";
 import { layoutHasSections } from "@/lib/trip-layout";
 import { formatHubPage, fullSizeSrc } from "@/lib/format-hub";
 import { getLongformHtml } from "@/lib/longform";
+import { isParkHub, parkIdForPath } from "@/lib/park-page";
 import { collectionScope } from "@/lib/query";
 import { itemListJsonLd } from "@/lib/seo";
 import type { CollectionDef, Trip } from "@/lib/types";
 
 export function CollectionView({ collection, trips }: { collection: CollectionDef; trips: Trip[] }) {
+  const secondary = secondaryFor(collection.path);
+  if (secondary) return <SecondaryView page={secondary} collection={collection} trips={trips} />;
+  const landing = landingFor(collection.path);
+  if (landing) return <LandingView landing={landing} collection={collection} trips={trips} />;
+  const parkId = parkIdForPath(collection.path);
+  if (parkId && isParkHub(collection.path)) return <ParkView collection={collection} trips={trips} destination={parkId} />;
+  if (collection.path === OUTDOOR_ED_PATH) return <OutdoorEdView collection={collection} trips={trips} />;
+
   const crumbs = [
     { href: "/", label: "Home" },
     { href: "/trip-finder/", label: "Find a trip" },

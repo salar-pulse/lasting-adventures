@@ -49,6 +49,7 @@ export function defaultIaForPath(path: string, trip?: Trip | null): { section: I
   if (trip) return tripDefaults(trip);
 
   if (key === "/blog" || key.startsWith("/blog/")) return { section: "about", sub: "Field Guide" };
+  if (key === "/parks") return { section: "dest", sub: "All parks" };
 
   if (
     key === "/about-lasting-adventures/privacy-policy" ||
@@ -65,6 +66,7 @@ export function defaultIaForPath(path: string, trip?: Trip | null): { section: I
   if (key === "/half-dome" || key === "/yosemite-trips") return { section: "dest", sub: "Yosemite" };
   if (key === "/olympic-trips") return { section: "dest", sub: "Olympic" };
 
+  if (key === "/outdoor-summer-camps") return { section: "trips", sub: "Youth Camps" };
   if (key === "/outdoor-summer-camps/camps-by-age" || key === "/young-womens-summer-camps") {
     return { section: "youth", sub: "Camps by Age" };
   }
@@ -115,7 +117,7 @@ export function defaultIaForPath(path: string, trip?: Trip | null): { section: I
   }
   if (key.includes("winter")) return { section: "trips", sub: "Winter" };
   if (key.includes("camping") || key.includes("lodging-hiking")) return { section: "trips", sub: "Camping & lodging packages" };
-  if (key.includes("private") || key.includes("corporate") || key === "/trip-request-form") {
+  if (key === "/private-group-trips" || key.includes("private") || key.includes("corporate") || key === "/trip-request-form") {
     return { section: "trips", sub: "Private & Group" };
   }
 
@@ -240,6 +242,11 @@ export function resolveIa(): IaResolved {
     const meta = IA_SECTIONS[id];
     const nodes: IaNodePages[] = meta.items.map((item) => {
       const list = (byNode.get(`${id}::${item.id}`) ?? []).slice().sort((a, b) => a.title.localeCompare(b.title));
+      const landingPath = item.href ? normalizePath(item.href) : "";
+      if (landingPath && !list.some((page) => page.path === landingPath)) {
+        const landingPage = pages.find((page) => page.path === landingPath);
+        if (landingPage) list.unshift(landingPage);
+      }
       return {
         section: id,
         sub: item.id,

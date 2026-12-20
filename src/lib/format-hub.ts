@@ -1,7 +1,8 @@
+import { readableHeading, sentenceHeading } from "@/lib/heading";
+
 type Block = { tag: string; html: string; text: string };
 
 const BLOCK = /<(h2|h3|h4|p|ul|ol|blockquote|div|table)\b[^>]*>[\s\S]*?<\/\1>/gi;
-const SMALL = new Set(["a", "an", "the", "and", "or", "but", "for", "nor", "on", "at", "to", "from", "by", "of", "in", "with", "as", "if"]);
 
 function textOf(html: string) {
   return html
@@ -21,19 +22,6 @@ function fold(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "");
 }
 
-function readableHeading(text: string) {
-  const letters = text.replace(/[^A-Za-z]/g, "");
-  if (letters.length < 2 || letters !== letters.toUpperCase()) return text;
-  return text.toLowerCase().replace(/[a-z0-9]+(?:['’][a-z0-9]+)*/g, (word, offset, full) => {
-    const before = full.slice(0, offset);
-    const starts = offset === 0 || /[.!?]\s*$/.test(before);
-    const isLast = !/[a-z]/i.test(full.slice(offset + word.length));
-    if (/^i(?:['’]|$)/.test(word)) return `I${word.slice(1)}`;
-    if (!starts && !isLast && SMALL.has(word)) return word;
-    return word.charAt(0).toUpperCase() + word.slice(1);
-  });
-}
-
 function parse(html: string): Block[] {
   return [...html.replace(/([a-z][.!?])([A-Z])/g, "$1 $2").matchAll(BLOCK)].map((match) => {
     const full = match[0];
@@ -47,7 +35,7 @@ function inner(html: string) {
 }
 
 function heading(block: Block, as: "h2" | "h3" | "h4" | "p") {
-  const text = readableHeading(block.text);
+  const text = sentenceHeading(block.text);
   const content = text === block.text ? inner(block.html) : text;
   if (as === "p") return { tag: "p", html: `<p class="dek">${content}</p>`, text };
   return { tag: as, html: `<${as}>${content}</${as}>`, text };
@@ -198,7 +186,7 @@ export function formatHubBody(html: string, title = "") {
   const seenHeadings = new Set<string>();
   blocks = blocks.flatMap((block) => {
     if (block.tag !== "h2" && block.tag !== "h3" && block.tag !== "h4") return [block];
-    const text = readableHeading(block.text);
+    const text = sentenceHeading(block.text);
     const key = fold(text);
     if (block.tag === "h2" && seenHeadings.has(key)) return [];
     seenHeadings.add(key);

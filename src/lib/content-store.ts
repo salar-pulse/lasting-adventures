@@ -7,6 +7,7 @@ import { emptyTripadvisorReviews, normalizeTripadvisorReviews, type TripadvisorR
 import type { KnowledgeSource } from "@/lib/guide-types";
 import { isHomepageSettings, type HomepageSettings } from "@/lib/homepage";
 import { siteKind } from "@/lib/site-mode";
+import { parseSiteMenus, type SiteMenus } from "@/lib/menu-types";
 import { parseTheme, type Theme } from "@/lib/theme";
 import type { SiteKind } from "@/lib/site-host";
 import type { SocialLink } from "@/lib/social";
@@ -86,6 +87,17 @@ export type CmsStore = {
   /** Listings already known in Xola. Null until the studio has looked once. */
   xolaCatalog: XolaCatalog | null;
   alerts: SiteAlert[];
+  landings: Record<string, StoredLanding>;
+  secondaries: Record<string, StoredLanding>;
+  menus: SiteMenus | null;
+};
+
+export type StoredLanding = {
+  overlayColor: string;
+  overlayOpacity: number;
+  content?: unknown;
+  catalog?: unknown;
+  hidden?: unknown;
 };
 
 export type XolaCatalog = {
@@ -170,7 +182,7 @@ function readPosts(value: unknown) {
 }
 
 function emptyStore(): CmsStore {
-  return { trips: {}, org: {}, pages: {}, articles: {}, placement: {}, knowledge: emptyKnowledge(), media: emptyMedia(), posts: {}, googleReviews: emptyGoogleReviews(), tripadvisorReviews: emptyTripadvisorReviews(), homepage: null, tripLayouts: {}, pageLayouts: {}, redirects: {}, theme: null, xolaCatalog: null, alerts: [] };
+  return { trips: {}, org: {}, pages: {}, articles: {}, placement: {}, knowledge: emptyKnowledge(), media: emptyMedia(), posts: {}, googleReviews: emptyGoogleReviews(), tripadvisorReviews: emptyTripadvisorReviews(), homepage: null, tripLayouts: {}, pageLayouts: {}, redirects: {}, theme: null, xolaCatalog: null, alerts: [], landings: {}, secondaries: {}, menus: null };
 }
 
 function storeSite(file: string): SiteKind {
@@ -199,6 +211,9 @@ function readParsed(file: string): CmsStore {
         theme: parseTheme(loaded.theme),
         xolaCatalog: readXolaCatalog(loaded.xolaCatalog),
         alerts: parseAlerts(loaded.alerts) ?? [],
+        landings: readLandings(loaded.landings),
+        secondaries: readLandings(loaded.secondaries),
+        menus: parseSiteMenus(loaded.menus),
       };
     }
   }
@@ -222,7 +237,31 @@ function readParsed(file: string): CmsStore {
     theme: parseTheme(parsed.theme),
     xolaCatalog: readXolaCatalog(parsed.xolaCatalog),
     alerts: parseAlerts(parsed.alerts) ?? [],
+    landings: readLandings(parsed.landings),
+    secondaries: readLandings(parsed.secondaries),
+    menus: parseSiteMenus(parsed.menus),
   };
+}
+
+function readLandings(value: unknown) {
+  const landings: CmsStore["landings"] = {};
+  if (!value || typeof value !== "object") return landings;
+  for (const [path, look] of Object.entries(value)) {
+    if (!path.startsWith("/") || !look || typeof look !== "object") continue;
+    const record = look as { overlayColor?: unknown; overlayOpacity?: unknown; content?: unknown; catalog?: unknown; hidden?: unknown };
+    const color = typeof record.overlayColor === "string" && /^#[0-9a-fA-F]{6}$/.test(record.overlayColor.trim()) ? record.overlayColor.trim().toLowerCase() : "#17352a";
+    const opacity = typeof record.overlayOpacity === "number" ? record.overlayOpacity : Number(record.overlayOpacity);
+    const next: StoredLanding = {
+      overlayColor: color,
+      overlayOpacity: Number.isFinite(opacity) ? Math.min(100, Math.max(0, Math.round(opacity))) : 48,
+    };
+    if (record.content && typeof record.content === "object") next.content = record.content;
+    if (record.catalog && typeof record.catalog === "object") next.catalog = record.catalog;
+    if (record.hidden && typeof record.hidden === "object") next.hidden = record.hidden;
+    if (!record.content && (typeof record.overlayColor !== "string" || !Number.isFinite(opacity))) continue;
+    landings[path] = next;
+  }
+  return landings;
 }
 
 function readXolaCatalog(value: unknown): XolaCatalog | null {
@@ -286,6 +325,9 @@ function readStoreFor(site: SiteKind): CmsStore {
     redirects: nonprofit.redirects,
     xolaCatalog: shared.xolaCatalog,
     alerts: nonprofit.alerts,
+    landings: nonprofit.landings,
+    secondaries: nonprofit.secondaries,
+    menus: nonprofit.menus,
   };
 }
 
@@ -336,6 +378,9 @@ function writeStore(store: CmsStore) {
     pageLayouts: store.pageLayouts,
     redirects: store.redirects,
     alerts: store.alerts,
+    landings: store.landings,
+    secondaries: store.secondaries,
+    menus: store.menus,
   };
   const previousPages = {
     pages: nonprofit.pages,
@@ -346,6 +391,9 @@ function writeStore(store: CmsStore) {
     pageLayouts: nonprofit.pageLayouts,
     redirects: nonprofit.redirects,
     alerts: nonprofit.alerts,
+    landings: nonprofit.landings,
+    secondaries: nonprofit.secondaries,
+    menus: nonprofit.menus,
   };
   if (!sameJson(previousPages, nextPages)) {
     writeJson(storeFile("org"), { ...emptyStore(), ...nextPages });
@@ -413,6 +461,11 @@ export function saveArticle(path: string, article: string) {
   writeStore({ ...current, articles });
 }
 
+export function saveMenus(menus: SiteMenus) {
+  const current = readStore();
+  writeStore({ ...current, menus });
+}
+
 export function saveAlerts(alerts: SiteAlert[]) {
   const current = readStore();
   writeStore({ ...current, alerts: parseAlerts(alerts) ?? [] });
@@ -477,14 +530,20 @@ export function saveContent(path: string, patch: ContentPatch, article?: string 
   writeStore({ ...current, pages, articles });
 }
 
-export function createPage(path: string, patch: ContentPatch, sitemap: boolean, html?: string, ia?: { section?: string; sub?: string }) {
+export function createPage(path: string, patch: ContentPatch, sitemap: boolean, html?: string, ia?: { section?: string; sub?: string }, landing?: StoredLanding, secondary?: StoredLanding) {
   const current = readStore();
   const articles = { ...current.articles };
   if (html?.trim()) articles[path] = html;
+  const landings = { ...current.landings };
+  if (landing) landings[path] = landing;
+  const secondaries = { ...current.secondaries };
+  if (secondary) secondaries[path] = secondary;
   writeStore({
     ...current,
     pages: { ...current.pages, [path]: { ...patch, created: true } },
     articles,
+    landings,
+    secondaries,
     placement: {
       ...current.placement,
       [path]: {
@@ -558,13 +617,17 @@ function journalSlug(path: string) {
 
 function dropStory(store: CmsStore, path: string): CmsStore {
   const pageLayouts = { ...store.pageLayouts };
+  const landings = { ...store.landings };
+  const secondaries = { ...store.secondaries };
   const redirects = { ...store.redirects };
   delete pageLayouts[path];
+  delete landings[path];
+  delete secondaries[path];
   delete redirects[path];
   for (const [source, dest] of Object.entries(redirects)) {
     if (dest === path) delete redirects[source];
   }
-  return { ...store, pageLayouts, redirects };
+  return { ...store, pageLayouts, landings, secondaries, redirects };
 }
 
 function moveStory(store: CmsStore, from: string, to: string): CmsStore {
@@ -572,6 +635,8 @@ function moveStory(store: CmsStore, from: string, to: string): CmsStore {
   const articles = { ...store.articles };
   const placement = { ...store.placement };
   const pageLayouts = { ...store.pageLayouts };
+  const landings = { ...store.landings };
+  const secondaries = { ...store.secondaries };
   const posts = { ...store.posts };
   const redirects = { ...store.redirects };
   if (pages[from]) {
@@ -585,6 +650,14 @@ function moveStory(store: CmsStore, from: string, to: string): CmsStore {
   if (pageLayouts[from]) {
     pageLayouts[to] = pageLayouts[from];
     delete pageLayouts[from];
+  }
+  if (landings[from]) {
+    landings[to] = landings[from];
+    delete landings[from];
+  }
+  if (secondaries[from]) {
+    secondaries[to] = secondaries[from];
+    delete secondaries[from];
   }
   placement[to] = { ...(placement[from] ?? { hidden: false, sitemap: true }) };
   placement[from] = { ...(placement[from] ?? {}), hidden: true, sitemap: false };
@@ -600,7 +673,7 @@ function moveStory(store: CmsStore, from: string, to: string): CmsStore {
   }
   delete redirects[to];
   redirects[from] = to;
-  return { ...store, pages, articles, placement, pageLayouts, posts, redirects };
+  return { ...store, pages, articles, placement, pageLayouts, landings, secondaries, posts, redirects };
 }
 
 function applySearch(next: ContentPatch, patch: ContentPatch, previous?: ContentPatch) {
@@ -632,9 +705,11 @@ export function saveStoryPage(input: {
   to: string;
   patch: ContentPatch;
   article: string;
-  layout: unknown;
+  layout?: unknown;
   post: BlogPost | null;
   indexed: boolean;
+  landing?: StoredLanding | null;
+  secondary?: StoredLanding | null;
 }) {
   const current = input.from === input.to ? readStore() : moveStory(readStore(), input.from, input.to);
   const previous = current.pages[input.to];
@@ -654,9 +729,16 @@ export function saveStoryPage(input: {
   if (previous?.created || (input.from !== input.to && !blog)) next.created = true;
   const pages = { ...current.pages, [input.to]: next };
   const articles = { ...current.articles };
-  if (input.article) articles[input.to] = input.article;
-  else delete articles[input.to];
-  const pageLayouts = { ...current.pageLayouts, [input.to]: input.layout };
+  if (!input.landing && !input.secondary) {
+    if (input.article) articles[input.to] = input.article;
+    else delete articles[input.to];
+  }
+  const pageLayouts = { ...current.pageLayouts };
+  if (input.layout) pageLayouts[input.to] = input.layout;
+  const landings = { ...current.landings };
+  if (input.landing) landings[input.to] = input.landing;
+  const secondaries = { ...current.secondaries };
+  if (input.secondary) secondaries[input.to] = input.secondary;
   const posts = { ...current.posts };
   const placement = { ...current.placement };
   if (input.post) {
@@ -670,7 +752,7 @@ export function saveStoryPage(input: {
   } else {
     placement[input.to] = { ...(placement[input.to] ?? {}), sitemap: input.indexed };
   }
-  writeStore({ ...current, pages, articles, pageLayouts, posts, placement });
+  writeStore({ ...current, pages, articles, pageLayouts, landings, secondaries, posts, placement });
 }
 
 export function writeMediaCatalog(media: MediaCatalog) {

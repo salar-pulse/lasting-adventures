@@ -46,7 +46,7 @@ export const IA_SECTIONS: Record<IaSectionId, IaSection> = {
       { id: "Backpacking", label: "Backpacking", href: "/guided-backpacking-trips" },
       { id: "Day Hikes", label: "Day Hikes", href: "/guided-day-hikes" },
       { id: "Youth Camps", label: "Youth Camps", href: "/outdoor-summer-camps" },
-      { id: "Private & Group", label: "Private & Group", href: "/trip-request-form" },
+      { id: "Private & Group", label: "Private & Group", href: "/private-group-trips" },
       { id: "View All Trips", label: "View All Trips", href: "/trip-finder" },
       { id: "Camping & lodging packages", label: "Camping & lodging packages", filter: true },
       { id: "Winter", label: "Winter", filter: true, href: "/yosemite-national-park-guide-service/winter-adventures" },
@@ -57,8 +57,9 @@ export const IA_SECTIONS: Record<IaSectionId, IaSection> = {
     id: "dest",
     name: "Destinations",
     tag: "5 park hubs",
-    href: "/yosemite-national-park-guide-service",
+    href: "/parks",
     items: [
+      { id: "All parks", label: "All parks", href: "/parks" },
       { id: "Yosemite", label: "Yosemite", href: "/yosemite-national-park-guide-service" },
       { id: "Olympic", label: "Olympic", href: "/olympic-national-park-guide-service" },
       { id: "Sequoia–Kings Canyon", label: "Sequoia–Kings Canyon", href: "/sequoia-national-park-guide-service" },
@@ -160,7 +161,7 @@ export function navFromIa(): NavItem[] {
   return IA_MAIN.map((id) => {
     const section = IA_SECTIONS[id];
     const children = section.items
-      .filter((item) => !item.filter && item.href && !item.planned && item.id !== "View All Trips")
+      .filter((item) => !item.filter && item.href && !item.planned && item.id !== "View All Trips" && item.id !== "All parks")
       .map((item) => ({
         label: item.label,
         href: withTrailingSlash(item.href!),
@@ -183,7 +184,7 @@ export function headerNav(): HeaderEntry[] {
   const group = (id: IaSectionId, label: string): HeaderEntry => {
     const section = IA_SECTIONS[id];
     const children = section.items
-      .filter((item) => !item.filter && item.href && !item.planned && item.id !== "View All Trips")
+      .filter((item) => !item.filter && item.href && !item.planned && item.id !== "View All Trips" && item.id !== "All parks")
       .map((item) => ({ label: item.label, href: withTrailingSlash(item.href!) }));
     return {
       label,

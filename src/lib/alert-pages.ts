@@ -1,11 +1,11 @@
 import "server-only";
 
-import { alertMatches, parseAlerts, type AlertOption, type AlertPage, type SiteAlert } from "@/lib/alerts";
+import { alertMatches, parseAlerts, withDefaultCallout, type AlertOption, type AlertPage, type SiteAlert } from "@/lib/alerts";
 import { getCollection, getTrip, normalizePath } from "@/lib/cms";
 import { readStore, type CmsStore } from "@/lib/content-store";
 
 export function readAlerts(store: Pick<CmsStore, "alerts"> = readStore()) {
-  return parseAlerts(store.alerts) ?? [];
+  return withDefaultCallout(parseAlerts(store.alerts) ?? []);
 }
 
 export function classifyAlertPage(path: string): AlertPage {
@@ -31,6 +31,7 @@ export function alertOptions(): AlertOption[] {
     .map((alert) => ({
       id: alert.id,
       name: alert.name,
+      kind: alert.kind,
       message: alert.message,
       linkWord: alert.linkWord,
       details: alert.details,

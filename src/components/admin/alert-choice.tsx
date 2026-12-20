@@ -1,7 +1,9 @@
 "use client";
 
 import { AlertNotice } from "@/components/alert-notice";
+import { RequestCalloutView } from "@/components/request-callout";
 import { fieldClass } from "@/components/admin/ui";
+import { org } from "@/content/org";
 import type { AlertOption } from "@/lib/alerts";
 
 export function AlertChoice({ alertId, alerts, onChange }: { alertId: string; alerts: AlertOption[]; onChange: (alertId: string) => void }) {
@@ -26,7 +28,11 @@ export function AlertChoice({ alertId, alerts, onChange }: { alertId: string; al
       {chosen ? (
         <>
           <p className="text-sm text-muted">The words are edited on Alerts. Move this section to choose where it sits.</p>
-          <AlertNotice alerts={[{ id: chosen.id, message: chosen.message, linkWord: chosen.linkWord, details: chosen.details }]} />
+          {chosen.kind === "callout" ? (
+            <RequestCalloutView message={chosen.message} phoneDisplay={org.phoneDisplay} phoneTel={org.phoneTel} />
+          ) : (
+            <AlertNotice alerts={[{ id: chosen.id, message: chosen.message, linkWord: chosen.linkWord, details: chosen.details }]} />
+          )}
         </>
       ) : null}
     </div>

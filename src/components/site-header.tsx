@@ -4,19 +4,19 @@ import { Icon } from "@/components/icon";
 import { openGuide } from "@/components/open-guide";
 import { PhoneLink } from "@/components/phone-link";
 import { SocialLinks } from "@/components/social-links";
-import { headerNav, type HeaderEntry } from "@/content/ia";
+import type { HeaderMenuItem } from "@/lib/menu-types";
 import type { SocialLink } from "@/lib/social";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const menu = headerNav();
-
 export function SiteHeader({
+  menu,
   reviews,
   phoneDisplay,
   phoneTel,
   social,
 }: {
+  menu: HeaderMenuItem[];
   reviews: string;
   phoneDisplay: string;
   phoneTel: string;
@@ -48,7 +48,9 @@ export function SiteHeader({
               <Link href="/trip-finder/" aria-label="Find a trip" className="order-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-ink shadow-sm hover:bg-[#efb43a] sm:hidden">
                 <Icon name="search" className="h-4 w-4" />
               </Link>
-              <SocialLinks links={social} size="sm" className="order-3 sm:order-first" />
+              <div className="order-3 hidden lg:block sm:order-first">
+                <SocialLinks links={social} size="sm" />
+              </div>
             </div>
           </div>
         </div>
@@ -61,8 +63,8 @@ export function SiteHeader({
           </span>
           <nav className="ml-auto hidden items-center justify-end gap-5 lg:flex" aria-label="Primary">
             {menu.map((item, index) =>
-              item.children ? (
-                <div key={item.label} className="group relative">
+              item.children.length ? (
+                <div key={item.id} className="group relative">
                   <Link href={item.href} className={`${navItem} group-hover:text-ink group-focus-within:text-ink`}>
                     {item.label}
                     <Chevron />
@@ -78,7 +80,7 @@ export function SiteHeader({
                   </div>
                 </div>
               ) : (
-                <Link key={item.label} href={item.href} className={navItem}>
+                <Link key={item.id} href={item.href} className={navItem}>
                   {item.label}
                 </Link>
               ),
@@ -133,14 +135,14 @@ export function SiteHeader({
         </div>
       </div>
 
-      {open ? <MegaMenu onNavigate={() => setOpen(false)} /> : null}
+      {open ? <MegaMenu menu={menu} social={social} onNavigate={() => setOpen(false)} /> : null}
     </header>
   );
 }
 
-function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
-  const groups = menu.filter((item) => item.children?.length);
-  const singles = menu.filter((item) => !item.children?.length);
+function MegaMenu({ menu, social, onNavigate }: { menu: HeaderMenuItem[]; social: SocialLink[]; onNavigate: () => void }) {
+  const groups = menu.filter((item) => item.children.length);
+  const singles = menu.filter((item) => !item.children.length);
 
   return (
     <div id="mobile-nav" className="max-h-[calc(100dvh-8.5rem)] overflow-auto border-t border-line bg-paper lg:hidden">
@@ -150,16 +152,21 @@ function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
         </Link>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
           {groups.map((item) => (
-            <MegaColumn key={item.label} item={item} onNavigate={onNavigate} />
+            <MegaColumn key={item.id} item={item} onNavigate={onNavigate} />
           ))}
         </div>
         {singles.length > 0 ? (
           <div className="mt-6 grid gap-2 sm:grid-cols-3">
             {singles.map((item) => (
-              <Link key={item.label} href={item.href} className="rounded-2xl bg-sage px-4 py-3 text-center text-sm font-semibold text-forest" onClick={onNavigate}>
+              <Link key={item.id} href={item.href} className="rounded-2xl bg-sage px-4 py-3 text-center text-sm font-semibold text-forest" onClick={onNavigate}>
                 {item.label}
               </Link>
             ))}
+          </div>
+        ) : null}
+        {social.length > 0 ? (
+          <div className="mt-6 flex justify-center border-t border-line pt-5">
+            <SocialLinks links={social} tone="forest" onNavigate={onNavigate} />
           </div>
         ) : null}
       </div>
@@ -167,14 +174,14 @@ function MegaMenu({ onNavigate }: { onNavigate: () => void }) {
   );
 }
 
-function MegaColumn({ item, onNavigate }: { item: HeaderEntry; onNavigate: () => void }) {
+function MegaColumn({ item, onNavigate }: { item: HeaderMenuItem; onNavigate: () => void }) {
   return (
     <section>
       <Link href={item.href} className="text-xs font-semibold uppercase tracking-[0.14em] text-moss" onClick={onNavigate}>
         {item.label}
       </Link>
       <div className="mt-2 grid grid-cols-2 gap-1.5 md:grid-cols-1">
-        {item.children?.map((child) => (
+        {item.children.map((child) => (
           <Link key={child.href + child.label} href={child.href} className="rounded-xl bg-card px-3 py-2.5 text-sm font-medium leading-snug text-forest hover:bg-sage" onClick={onNavigate}>
             {child.label}
           </Link>

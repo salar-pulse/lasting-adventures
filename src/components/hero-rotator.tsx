@@ -1,5 +1,6 @@
 "use client";
 
+import { sentenceHeading } from "@/lib/heading";
 import type { HeroSlide } from "@/lib/home-sections";
 import { useEffect, useState } from "react";
 
@@ -65,7 +66,7 @@ export function HeroRotator({
       <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-8 sm:pb-28 sm:pt-24 lg:px-6 lg:pb-36">
         <div key={cursor.slide} aria-live="polite">
           {slide.eyebrow ? <p className="text-base font-semibold uppercase tracking-[0.12em] text-[#f0c15a] sm:text-lg">{slide.eyebrow}</p> : null}
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl leading-[1.08] tracking-tight text-paper sm:text-6xl lg:text-7xl">{slide.title}</h1>
+          <h1 className="mt-3 max-w-3xl font-serif text-4xl leading-[1.08] tracking-tight text-paper sm:text-6xl lg:text-7xl">{sentenceHeading(slide.title)}</h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/90 sm:mt-5 sm:text-lg">{slide.text}</p>
           {slide.note ? <p className="mt-3 max-w-xl text-sm font-medium text-gold sm:text-base">{slide.note}</p> : null}
         </div>

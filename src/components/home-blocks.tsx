@@ -7,6 +7,7 @@ import { OpenGuide } from "@/components/open-guide";
 import { Photo } from "@/components/photo";
 import { TripCardList } from "@/components/trip-card-list";
 import { destinations } from "@/content/site";
+import { sentenceHeading } from "@/lib/heading";
 import type { HomeSection } from "@/lib/home-sections";
 import type { HomeReviewBlock } from "@/lib/google-review-types";
 import type { TripadvisorHomeBlock } from "@/lib/tripadvisor-review-types";
@@ -84,7 +85,7 @@ export function HomeBlocks({
                 seller={org.xolaSeller}
                 initial={section.cards}
                 eyebrow={section.eyebrow}
-                title={section.title}
+                title={sentenceHeading(section.title)}
                 linkLabel={section.linkLabel}
                 linkHref={section.linkHref}
               />
@@ -99,7 +100,7 @@ export function HomeBlocks({
                   {tile.image ? <Photo src={tile.image} alt="" className="h-44 w-full object-cover" /> : null}
                   <div className="p-5">
                     <p className="text-xs uppercase tracking-[0.16em] text-moss">{tile.eyebrow}</p>
-                    <h2 className="mt-2 font-serif text-3xl tracking-tight text-forest">{tile.title}</h2>
+                    <h2 className="mt-2 font-serif text-3xl tracking-tight text-forest">{sentenceHeading(tile.title)}</h2>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{tile.text}</p>
                   </div>
                 </TextLink>
@@ -114,7 +115,7 @@ export function HomeBlocks({
                 <Photo src={section.feature.image} alt={section.feature.imageAlt} className="h-64 w-full object-cover md:h-full" />
                 <div className="flex flex-col justify-center p-6 sm:p-8">
                   <p className="text-xs uppercase tracking-[0.16em] text-moss">{section.feature.eyebrow}</p>
-                  <h2 className="mt-2 font-serif text-4xl tracking-tight text-forest">{section.feature.title}</h2>
+                  <h2 className="mt-2 font-serif text-4xl tracking-tight text-forest">{sentenceHeading(section.feature.title)}</h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{section.feature.text}</p>
                   <div className="mt-5 flex flex-wrap gap-3">
                     {section.feature.links.map((link, linkIndex) => (
@@ -135,7 +136,7 @@ export function HomeBlocks({
         if (section.type === "parks") {
           return (
             <section key={section.id} className="mx-auto max-w-6xl px-4 py-16 lg:px-6">
-              <h2 className="font-serif text-4xl tracking-tight text-forest">{section.title}</h2>
+              <h2 className="font-serif text-4xl tracking-tight text-forest">{sentenceHeading(section.title)}</h2>
               {section.text ? <p className="mt-2 max-w-2xl text-muted">{section.text}</p> : null}
               <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {destinations.map((destination) => {
@@ -157,7 +158,7 @@ export function HomeBlocks({
           return (
             <section key={section.id} className="mx-auto max-w-6xl px-4 pb-4 lg:px-6">
               <div className="rounded-3xl border border-line bg-card px-6 py-8 sm:px-10">
-                <h2 className="font-serif text-4xl tracking-tight text-forest">{section.title}</h2>
+                <h2 className="font-serif text-4xl tracking-tight text-forest">{sentenceHeading(section.title)}</h2>
                 {section.text ? <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{section.text}</p> : null}
                 <div className="mt-5 flex flex-wrap gap-3">
                   <TextLink href={section.primaryHref} className="rounded-full bg-forest px-4 py-2 text-sm font-semibold text-paper">
@@ -188,7 +189,7 @@ export function HomeBlocks({
               <div className="flex items-center px-6 py-12 sm:px-10 lg:px-16">
                 <div className="max-w-xl">
                   <p className="text-xs uppercase tracking-[0.16em] text-gold-deep">{section.story.kicker}</p>
-                  <h2 className="mt-2 font-serif text-4xl tracking-tight">{section.story.title}</h2>
+                  <h2 className="mt-2 font-serif text-4xl tracking-tight">{sentenceHeading(section.story.title)}</h2>
                   <p className="mt-4 leading-relaxed text-ink">{section.story.text}</p>
                   <TextLink href={section.story.href} className="mt-6 inline-flex w-fit rounded-full bg-forest px-4 py-2 text-sm font-semibold text-paper">
                     {section.story.linkLabel}
@@ -201,7 +202,7 @@ export function HomeBlocks({
         return (
           <section key={section.id} className="mx-auto max-w-6xl px-4 py-10 lg:px-6">
             {section.eyebrow ? <p className="text-xs uppercase tracking-[0.16em] text-moss">{section.eyebrow}</p> : null}
-            {section.title ? <h2 className="mt-1 font-serif text-4xl tracking-tight text-forest">{section.title}</h2> : null}
+            {section.title ? <h2 className="mt-1 font-serif text-4xl tracking-tight text-forest">{sentenceHeading(section.title)}</h2> : null}
             {section.text ? <p className="mt-3 max-w-2xl leading-relaxed text-muted">{section.text}</p> : null}
             {section.linkLabel && section.linkHref ? (
               <TextLink href={section.linkHref} className="mt-5 inline-flex rounded-full bg-forest px-4 py-2 text-sm font-semibold text-paper">

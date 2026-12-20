@@ -38,7 +38,7 @@ export default async function AdminHome() {
           <Tile href="/admin/pages/" title="Pages" text={`${pages.length} pages${hidden > 0 ? `, ${hidden} hidden` : ""}.`} />
           <Tile href="/admin/trips/" title="Trips" text={`${published} published${drafts > 0 ? `, ${drafts} drafts` : ""}.`} />
           <Tile href="/admin/blog/" title="Blog" text={posts.length === 0 ? "No posts yet." : `${postLive} published${postDrafts > 0 ? `, ${postDrafts} drafts` : ""}${postHidden > 0 ? `, ${postHidden} hidden` : ""}.`} />
-          <Tile href="/admin/alerts/" title="Alerts" text="Short notes on chosen pages. HERE opens the rest." />
+          <Tile href="/admin/alerts/" title="Alerts" text="Notices and request-dates callouts on chosen pages." />
           <Tile href="/admin/reviews/" title="Reviews" text="Google and Tripadvisor quotes on the homepage." />
           <Tile href="/admin/media/" title="Pictures" text={`${pictures} pictures${folders > 0 ? ` in ${folders} folders` : ""}.`} />
         </div>
@@ -50,7 +50,7 @@ export default async function AdminHome() {
           <Tile href="/admin/look/" title="Look" text="Colors, fonts, and type size." />
           <Tile href="/admin/office/" title="Contact" text="Phone, email, address, social icons, and the header line." />
           {tripSite ? <Tile href="/admin/booking/" title="Booking" text="How to add a trip, and what to update in Xola." /> : null}
-          <Tile href="/admin/sitemap/" title="Menus" text="The site menu and what search engines list." />
+          <Tile href="/admin/sitemap/" title="Menus" text="Header, footer, the page map, and what search engines list." />
           <Tile href="/admin/guide/" title="Guide" text="Pages and trips the guide can talk about." />
           {session.role === "admin" ? (
             <Tile href="/admin/users/" title="Users" text="Add people, set roles, and set passwords." />

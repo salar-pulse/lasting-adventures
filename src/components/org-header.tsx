@@ -3,12 +3,23 @@
 import { PhoneLink } from "@/components/phone-link";
 import { SocialLinks } from "@/components/social-links";
 import { Photo } from "@/components/photo";
-import { orgNav, orgProgramByPath } from "@/content/org-site";
+import { orgProgramByPath } from "@/content/org-site";
+import type { HeaderMenuItem } from "@/lib/menu-types";
 import type { SocialLink } from "@/lib/social";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-export function OrgHeader({ phoneDisplay, phoneTel, social }: { phoneDisplay: string; phoneTel: string; social: SocialLink[] }) {
+export function OrgHeader({
+  menu,
+  phoneDisplay,
+  phoneTel,
+  social,
+}: {
+  menu: HeaderMenuItem[];
+  phoneDisplay: string;
+  phoneTel: string;
+  social: SocialLink[];
+}) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -32,7 +43,9 @@ export function OrgHeader({ phoneDisplay, phoneTel, social }: { phoneDisplay: st
           <p className="hidden min-w-0 flex-1 truncate text-sm text-paper/80 sm:block">Youth, school, scout, and family programs · since 1997</p>
           <div className="ml-auto flex min-w-0 flex-1 flex-wrap items-center justify-end gap-x-3 gap-y-1.5 sm:flex-none">
             <PhoneLink className="order-1 shrink-0 text-lg md:text-xl" phoneDisplay={phoneDisplay} phoneTel={phoneTel} />
-            <SocialLinks links={social} size="sm" className="order-2 sm:order-first" />
+            <div className="order-2 hidden xl:block sm:order-first">
+              <SocialLinks links={social} size="sm" />
+            </div>
           </div>
         </div>
       </div>
@@ -40,9 +53,9 @@ export function OrgHeader({ phoneDisplay, phoneTel, social }: { phoneDisplay: st
         <span className="w-[118px] shrink-0 sm:w-[119px]" aria-hidden />
 
         <nav className="ml-auto hidden items-center xl:flex" aria-label="Primary">
-          {orgNav.map((item) =>
-            item.children ? (
-              <div key={item.label} className="group relative">
+          {menu.map((item) =>
+            item.children.length ? (
+              <div key={item.id} className="group relative">
                 <Link href={item.href} className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm text-ink hover:bg-white">
                   {item.label}
                   <Chevron />
@@ -65,7 +78,7 @@ export function OrgHeader({ phoneDisplay, phoneTel, social }: { phoneDisplay: st
                 </div>
               </div>
             ) : (
-              <Link key={item.label} href={item.href} className="whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium text-forest hover:bg-white">
+              <Link key={item.id} href={item.href} className="whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium text-forest hover:bg-white">
                 {item.label}
               </Link>
             ),
@@ -124,9 +137,9 @@ export function OrgHeader({ phoneDisplay, phoneTel, social }: { phoneDisplay: st
                 Donate
               </Link>
             </div>
-            {orgNav.map((item) =>
-              item.children ? (
-                <div key={item.label}>
+            {menu.map((item) =>
+              item.children.length ? (
+                <div key={item.id}>
                   <p className="text-xs uppercase tracking-[0.16em] text-muted">{item.label}</p>
                   <div className="mt-2 grid gap-1">
                     {item.children.map((child) => {
@@ -141,11 +154,16 @@ export function OrgHeader({ phoneDisplay, phoneTel, social }: { phoneDisplay: st
                   </div>
                 </div>
               ) : (
-                <Link key={item.label} href={item.href} className="rounded-xl px-2 py-2 text-base font-medium hover:bg-white" onClick={() => setOpen(false)}>
+                <Link key={item.id} href={item.href} className="rounded-xl px-2 py-2 text-base font-medium hover:bg-white" onClick={() => setOpen(false)}>
                   {item.label}
                 </Link>
               ),
             )}
+            {social.length > 0 ? (
+              <div className="flex justify-center border-t border-line pt-5">
+                <SocialLinks links={social} tone="forest" onNavigate={() => setOpen(false)} />
+              </div>
+            ) : null}
           </div>
         </div>
       ) : null}

@@ -2,6 +2,8 @@
 
 import { deleteBlogAction } from "@/app/admin/blog/actions";
 import { saveStoryAction, type FormState } from "@/app/admin/actions";
+import { LandingEditor } from "@/components/admin/landing-editor";
+import { SecondaryEditor } from "@/components/admin/secondary-editor";
 import { PageActions } from "@/components/admin/page-actions";
 import { SearchExtras } from "@/components/admin/search-fields";
 import { TripSections } from "@/components/admin/trip-sections";
@@ -10,6 +12,8 @@ import { DockSave, ErrorNote, dangerButton, editorAside, fieldClass, hintClass, 
 import { publicPath, studioEditHref } from "@/lib/studio-nav";
 import type { JournalByline, StudioPage } from "@/lib/studio-pages";
 import type { AlertOption } from "@/lib/alerts";
+import type { LandingDef } from "@/lib/landing-types";
+import type { SecondaryDef } from "@/lib/secondary-types";
 import type { SiteFaq } from "@/lib/site-faqs";
 import type { TripLayout } from "@/lib/trip-layout";
 import Link from "next/link";
@@ -27,6 +31,10 @@ export function StoryForm({
   byline = null,
   faqCatalog = [],
   alerts = [],
+  landingLook = null,
+  landing = null,
+  secondary = null,
+  catalogLocked = false,
 }: {
   page: StudioPage;
   media: { name: string; url: string }[];
@@ -39,6 +47,10 @@ export function StoryForm({
   byline?: JournalByline | null;
   faqCatalog?: SiteFaq[];
   alerts?: AlertOption[];
+  landingLook?: { overlayColor: string; overlayOpacity: number } | null;
+  landing?: LandingDef | null;
+  secondary?: SecondaryDef | null;
+  catalogLocked?: boolean;
 }) {
   const [state, action, pending] = useActionState(saveStoryAction, {} as FormState);
   const back = page.path === "/" ? "/admin/" : journal ? "/admin/blog/" : "/admin/pages/";
@@ -67,13 +79,19 @@ export function StoryForm({
           <span className="sr-only">Title</span>
           <input name="title" defaultValue={page.title} required placeholder="Page title" className={titleField} />
         </label>
-        <TripSections initial={layout} media={media} showMeeting={false} variant={journal ? "journal" : "trip"} faqCatalog={faqCatalog} alerts={alerts} />
+        {secondary && landingLook ? (
+          <SecondaryEditor initial={secondary} overlayColor={landingLook.overlayColor} overlayOpacity={landingLook.overlayOpacity} media={media} catalogLocked={catalogLocked} />
+        ) : landing && landingLook ? (
+          <LandingEditor initial={landing} overlayColor={landingLook.overlayColor} overlayOpacity={landingLook.overlayOpacity} media={media} catalogLocked={catalogLocked} />
+        ) : (
+          <TripSections initial={layout} media={media} showMeeting={false} variant={journal ? "journal" : "trip"} faqCatalog={faqCatalog} alerts={alerts} />
+        )}
       </div>
       <aside className={editorAside}>
         <section className={panelClass}>
           <h2 className={panelHeading}>
             On the site
-            <Tip text="The sections on the left are the story. Hide a section to take it off the page, or remove it." />
+            <Tip text={secondary ? "The sections on the left are the secondary layout. Hide a section to take it off the page." : landing ? "The sections on the left are the landing layout. Hide a section to take it off the page." : "The sections on the left are the story. Hide a section to take it off the page, or remove it."} />
           </h2>
           <div className={`${panelBody} text-sm`}>
             {journal ? (

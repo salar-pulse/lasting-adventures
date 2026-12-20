@@ -1,5 +1,6 @@
 import { Longform } from "@/components/longform";
 import { formatHubBody } from "@/lib/format-hub";
+import { sentenceHeading } from "@/lib/heading";
 
 const BLOCK = /<(h2|h3|p|div)\b[^>]*>[\s\S]*?<\/\1>/gi;
 
@@ -142,7 +143,7 @@ export function TeamPage({ html }: { html: string }) {
       {note ? <Longform html={note} className="team" /> : null}
       {sections.map((section) => (
         <section key={section.title} className="mt-10">
-          {section.title ? <h2 className="font-serif text-2xl tracking-tight text-forest">{section.title}</h2> : null}
+          {section.title ? <h2 className="font-serif text-2xl tracking-tight text-forest">{sentenceHeading(section.title)}</h2> : null}
           <div className="mt-4 grid gap-4">
             {section.people.map((person) => (
               <article key={`${person.name}-${person.src}`} className="grid overflow-hidden rounded-3xl border border-line bg-card md:grid-cols-[240px_minmax(0,1fr)]">

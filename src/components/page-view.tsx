@@ -19,6 +19,7 @@ import { difficultyCopy, pages, resourceLinks } from "@/content/site";
 import { getJournalPosts, getOrg, getPageLayout, getTrips } from "@/lib/cms";
 import { isOrgSite } from "@/lib/site-mode";
 import { formatHubBody } from "@/lib/format-hub";
+import { sentenceHeading } from "@/lib/heading";
 import { getLongformHtml, leadImage } from "@/lib/longform";
 import { JournalBrowser } from "@/components/journal-browser";
 import { difficultyLabel, difficultyRank } from "@/lib/format";
@@ -54,7 +55,7 @@ export function PageView({ page, initialTripId }: { page: PageDef; initialTripId
       {page.faqs ? <JsonLd data={faqJsonLd(page.faqs)} /> : null}
       <Breadcrumbs crumbs={crumbs} />
       {page.kicker ? <p className="mt-6 text-xs uppercase tracking-[0.16em] text-moss">{page.kicker}</p> : null}
-      <h1 className="mt-2 max-w-3xl font-serif text-4xl tracking-tight text-forest sm:text-5xl">{page.title}</h1>
+      <h1 className="mt-2 max-w-3xl font-serif text-4xl tracking-tight text-forest sm:text-5xl">{sentenceHeading(page.title)}</h1>
       <PageAlerts path={page.path} skip={structured && layout ? placedAlertIds(layout.modules) : []} />
       {program ? <OrgProgramPhotos program={program} /> : null}
       {programIndex ? (
@@ -141,7 +142,7 @@ function Blocks({ page }: { page: PageDef }) {
         if (block.type === "heading") {
           return (
             <h2 key={index} className="pt-4 font-serif text-2xl text-forest">
-              {block.text}
+              {sentenceHeading(block.text)}
             </h2>
           );
         }

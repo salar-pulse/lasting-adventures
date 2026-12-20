@@ -1,3 +1,4 @@
+import { sentenceHeading, sentenceHeadingsInHtml } from "@/lib/heading";
 import { emphasizeLeads } from "@/lib/lead-in";
 
 type Block = { tag: string; html: string; text: string };
@@ -660,7 +661,20 @@ export function formatTripBody(html: string, tripName: string): FormattedTrip {
       .filter((photo) => photo.src);
   }
   const pulled = takeReviews(out);
-  const sections = focusFaqs(shapeSections(segment(pulled.blocks)));
+  const sections = focusFaqs(shapeSections(segment(pulled.blocks))).map((section) => {
+    if (section.kind === "html" || section.kind === "details") return { ...section, html: sentenceHeadingsInHtml(section.html) };
+    if (section.kind === "days") {
+      return {
+        ...section,
+        days: section.days.map((day) => ({ ...day, title: sentenceHeading(day.title), html: sentenceHeadingsInHtml(day.html) })),
+      };
+    }
+    if (section.kind === "dates") return { ...section, title: sentenceHeading(section.title) };
+    if (section.kind === "faqs" || section.kind === "prepare") {
+      return { ...section, items: section.items.map((item) => ({ ...item, question: sentenceHeading(item.question) })) };
+    }
+    return section;
+  });
   const story = sections.find((section) => section.kind === "html");
   if (story?.kind === "html" && !story.html.includes('id="trip-story"')) {
     story.html = story.html.replace('<ul class="highlights">', '<ul class="highlights" id="trip-story">');
@@ -724,7 +738,7 @@ export function formatFaqBody(html: string): { intro: string; groups: FaqGroup[]
       if (/^faq$/i.test(block.text)) continue;
       group = {
         id: block.text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-        title: block.text,
+        title: sentenceHeading(block.text),
         items: [],
       };
       groups.push(group);
@@ -732,7 +746,7 @@ export function formatFaqBody(html: string): { intro: string; groups: FaqGroup[]
     }
     if (block.tag === "h3") {
       flushQuestion();
-      question = readableTitle(block.text);
+      question = sentenceHeading(readableTitle(block.text));
       continue;
     }
     if (question && group) {

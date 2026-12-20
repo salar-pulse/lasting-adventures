@@ -5,10 +5,32 @@ export const alertSurfaces = ["home", "trips", "guides", "pages", "blog", "finde
 
 export type AlertSurface = (typeof alertSurfaces)[number];
 
+export const alertKinds = ["notice", "callout"] as const;
+
+export type AlertKind = (typeof alertKinds)[number];
+
+export const requestDatesCalloutId = "request-dates";
+
+export const requestDatesCalloutMessage = "Request dates, or call with the camper’s age and the weeks that work.";
+
+export const backpackingRequestDatesCalloutId = "request-dates-backpacking";
+
+export const backpackingRequestDatesCalloutMessage = "Request dates, or call with the trip and the weeks that work.";
+
+export const dayHikeRequestDatesCalloutId = "request-dates-day-hikes";
+
+export const dayHikeRequestDatesCalloutMessage = "Request dates, or call with the hike and the day that works.";
+
+export const privateGroupRequestDatesCalloutId = "request-dates-private-group";
+
+export const privateGroupRequestDatesCalloutMessage = "Request dates, or call with the park, the length, and who is coming.";
+
 export type SiteAlert = {
   id: string;
   name: string;
   enabled: boolean;
+  /** Notice is the short banner. Callout is the full-width request-dates bar. */
+  kind: AlertKind;
   /** Short notice. A line break starts a new line. The link word opens the window. */
   message: string;
   /** The word in the notice that opens the window, such as HERE. */
@@ -36,6 +58,7 @@ export type AlertPage = {
 export type BannerPiece = { text: string; link: boolean };
 
 const surfaceSet = new Set<string>(alertSurfaces);
+const kindSet = new Set<string>(alertKinds);
 const tripTypeSet = new Set<TripType>(["backpacking", "day-hike", "youth-camp", "camping", "lodging", "winter"]);
 const destinationSet = new Set<DestinationId>(["yosemite", "olympic", "joshua-tree", "sequoia", "lassen"]);
 
@@ -91,6 +114,7 @@ export function parseAlerts(value: unknown): SiteAlert[] | null {
       id: alertId(record.id, used),
       name: clip(record.name, 80) || "Alert",
       enabled: record.enabled !== false,
+      kind: typeof record.kind === "string" && kindSet.has(record.kind) ? record.kind : "notice",
       message: clip(record.message, 800),
       linkWord: clip(record.linkWord, 40) || "HERE",
       details: clip(record.details, 6000),
@@ -107,10 +131,85 @@ export function parseAlerts(value: unknown): SiteAlert[] | null {
 export type AlertOption = {
   id: string;
   name: string;
+  kind: AlertKind;
   message: string;
   linkWord: string;
   details: string;
 };
+
+export function defaultRequestDatesCallout(): SiteAlert {
+  return {
+    id: requestDatesCalloutId,
+    name: "Request dates",
+    enabled: true,
+    kind: "callout",
+    message: requestDatesCalloutMessage,
+    linkWord: "HERE",
+    details: "",
+    surfaces: [],
+    tripTypes: [],
+    destinations: [],
+    paths: ["/outdoor-summer-camps"],
+  };
+}
+
+export function defaultBackpackingRequestDatesCallout(): SiteAlert {
+  return {
+    id: backpackingRequestDatesCalloutId,
+    name: "Request dates",
+    enabled: true,
+    kind: "callout",
+    message: backpackingRequestDatesCalloutMessage,
+    linkWord: "HERE",
+    details: "",
+    surfaces: [],
+    tripTypes: [],
+    destinations: [],
+    paths: ["/guided-backpacking-trips"],
+  };
+}
+
+export function defaultDayHikeRequestDatesCallout(): SiteAlert {
+  return {
+    id: dayHikeRequestDatesCalloutId,
+    name: "Request dates",
+    enabled: true,
+    kind: "callout",
+    message: dayHikeRequestDatesCalloutMessage,
+    linkWord: "HERE",
+    details: "",
+    surfaces: [],
+    tripTypes: [],
+    destinations: [],
+    paths: ["/guided-day-hikes"],
+  };
+}
+
+export function defaultPrivateGroupRequestDatesCallout(): SiteAlert {
+  return {
+    id: privateGroupRequestDatesCalloutId,
+    name: "Request dates",
+    enabled: true,
+    kind: "callout",
+    message: privateGroupRequestDatesCalloutMessage,
+    linkWord: "HERE",
+    details: "",
+    surfaces: [],
+    tripTypes: [],
+    destinations: [],
+    paths: ["/private-group-trips"],
+  };
+}
+
+/** Keeps the pre-made request-dates callouts available until the studio saves its own copy. */
+export function withDefaultCallout(alerts: SiteAlert[]) {
+  const next = [...alerts];
+  if (!next.some((alert) => alert.id === requestDatesCalloutId)) next.unshift(defaultRequestDatesCallout());
+  if (!next.some((alert) => alert.id === backpackingRequestDatesCalloutId)) next.push(defaultBackpackingRequestDatesCallout());
+  if (!next.some((alert) => alert.id === dayHikeRequestDatesCalloutId)) next.push(defaultDayHikeRequestDatesCallout());
+  if (!next.some((alert) => alert.id === privateGroupRequestDatesCalloutId)) next.push(defaultPrivateGroupRequestDatesCallout());
+  return next;
+}
 
 /** Alert sections already sitting in a page. The automatic notice skips these. */
 export function placedAlertIds(items: readonly { type?: string; hidden?: boolean; alertId?: string }[]) {

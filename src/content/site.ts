@@ -47,7 +47,7 @@ export const destinations: {
 
 const parkCopy: Record<DestinationId, string[]> = {
   yosemite: [
-    "Yosemite is the park Lasting Adventures has guided since 1997. The catalog covers Half Dome backpacks, high-country routes that skip the dome, private day hikes from the valley, Glacier Point, and Tioga Road, plus youth camps, winter snowshoe days, classic camping, and a lodge-based hiking week.",
+    "Yosemite is the park Lasting Adventures has guided since 1997. The catalog covers Half Dome Backpacks, high-country routes that skip the dome, private day hikes from the valley, Glacier Point, and Tioga Road, plus youth camps, winter snowshoe days, classic camping, and a lodge-based hiking week.",
     "Pick a trip below. Length, distance, difficulty, and price sit on every card, and the same facts follow you onto the trip page.",
   ],
   olympic: [
@@ -183,6 +183,18 @@ export const collections: CollectionDef[] = [
     ],
     empty: "No day hikes match.",
     match: (trip) => trip.type === "day-hike",
+  },
+  {
+    path: "/private-group-trips",
+    title: "Private & group",
+    seoTitle: "Private and Group Trips",
+    description: "Private backpacking, camping, and group trips in Yosemite, Olympic, and Joshua Tree.",
+    kicker: "Private trips",
+    paragraphs: [
+      "A scheduled backpack, camping trip, or lodge week can be reserved for your household, friends, or team. Dates depend on permits, campsites, and a guide being free.",
+    ],
+    empty: "No private trips match.",
+    match: (trip) => trip.type === "backpacking" || trip.type === "camping" || trip.type === "lodging",
   },
   {
     path: "/yosemite-national-park-guide-service/day-hikes",
@@ -342,7 +354,7 @@ export const collections: CollectionDef[] = [
     description: "Multi-day guided backpacking trips that summit Half Dome.",
     kicker: "Backpacking",
     paragraphs: ["Three backpacks summit Half Dome. They differ by trailhead and by how many days you have."],
-    empty: "No Half Dome backpacks match.",
+    empty: "No Half Dome Backpacks match.",
     match: (trip) => trip.halfDome && trip.type === "backpacking",
   },
   {
@@ -425,6 +437,24 @@ const migration =
   "The longer version of this page is still moving over from the current site. For a trip you are booking now, call 1-800-513-8651 and the office will send the current guide.";
 
 export const pages: PageDef[] = [
+  {
+    path: "/parks",
+    title: "National parks",
+    seoTitle: "National Parks We Guide",
+    description: "Guided trips in Yosemite, Olympic, Joshua Tree, Sequoia and Kings Canyon, and Lassen Volcanic National Parks.",
+    template: "article",
+    kicker: "Parks",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "Lasting Adventures guides backpacking trips, day hikes, and youth camps in five national parks. Each park has its own page, with the country, the kinds of trips, and the catalog for that park.",
+      },
+      {
+        type: "paragraph",
+        text: "Yosemite is the park the guide service has run since 1997. Olympic, Joshua Tree, Sequoia and Kings Canyon, and Lassen Volcanic sit alongside it, each with its own season and its own trails.",
+      },
+    ],
+  },
   {
     path: "/about-lasting-adventures",
     title: "About Lasting Adventures",
@@ -794,7 +824,7 @@ export const pages: PageDef[] = [
   },
   {
     path: "/resources/equipment-lists",
-    title: "Gear & Packing",
+    title: "Gear & packing",
     seoTitle: "Gear & Packing",
     description: "What to pack for a Lasting Adventures backpack, day hike, camp, or winter trip.",
     template: "article",
@@ -1012,13 +1042,14 @@ export const pages: PageDef[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "Any scheduled backpacking route can be reserved for your household or friends. You get the same itinerary and a guide, with the date chosen around your group. Start from the backpacking list, then say “private” on the request.",
+        text: "Any scheduled backpacking route can be reserved for your household or friends. You get the same itinerary and a guide, with the date chosen around your group. Private and group trips are gathered on one page, then the office confirms the week.",
       },
       {
         type: "links",
         items: [
+          { href: "/private-group-trips/", label: "Private and group trips" },
           { href: "/yosemite-national-park-guide-service/backpacking-trips/", label: "Yosemite backpacking routes" },
-          { href: "/guided-backpacking-trips/", label: "All backpacking routes" },
+          { href: "/trip-request-form/", label: "Request dates" },
         ],
       },
     ],
