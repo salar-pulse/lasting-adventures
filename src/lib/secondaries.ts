@@ -1,5 +1,6 @@
 import "server-only";
 
+import { parseAlertIds } from "@/lib/alerts";
 import { getCollection, getTrips, normalizePath, tripsInCollection } from "@/lib/cms";
 import { readStore } from "@/lib/content-store";
 import { filterTrips } from "@/lib/query";
@@ -541,6 +542,7 @@ export function parseSecondary(value: unknown, path: string): SecondaryDef | nul
     },
     catalog: parseSecondaryCatalog(record.catalog),
     hidden: parseSecondaryHidden(record.hidden),
+    alerts: parseAlertIds(record.alerts),
   };
 }
 
@@ -589,6 +591,7 @@ export function blankSecondary(input: { path: string; title: string; text: strin
     story: { kicker: "", title: "", text: "", image: "", imageAlt: "", href: "", linkLabel: "" },
     catalog: {},
     hidden: { quote: true, story: true, feature: true },
+    alerts: [],
   };
 }
 

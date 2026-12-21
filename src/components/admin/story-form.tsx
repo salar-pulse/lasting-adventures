@@ -81,9 +81,9 @@ export function StoryForm({
           <input name="title" defaultValue={page.title} required placeholder="Page title" className={titleField} />
         </label>
         {secondary && landingLook ? (
-          <SecondaryEditor initial={secondary} overlayColor={landingLook.overlayColor} overlayOpacity={landingLook.overlayOpacity} media={media} catalogLocked={catalogLocked} />
+          <SecondaryEditor initial={secondary} overlayColor={landingLook.overlayColor} overlayOpacity={landingLook.overlayOpacity} media={media} catalogLocked={catalogLocked} alerts={alerts} />
         ) : landing && landingLook ? (
-          <LandingEditor initial={landing} overlayColor={landingLook.overlayColor} overlayOpacity={landingLook.overlayOpacity} media={media} catalogLocked={catalogLocked} />
+          <LandingEditor initial={landing} overlayColor={landingLook.overlayColor} overlayOpacity={landingLook.overlayOpacity} media={media} catalogLocked={catalogLocked} alerts={alerts} />
         ) : (
           <TripSections initial={layout} media={media} showMeeting={false} variant={journal ? "journal" : "trip"} faqCatalog={faqCatalog} alerts={alerts} />
         )}

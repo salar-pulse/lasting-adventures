@@ -2,6 +2,7 @@ import "server-only";
 
 import { getCollection, getTrips, normalizePath, tripsInCollection } from "@/lib/cms";
 import { readStore } from "@/lib/content-store";
+import { parseAlertIds } from "@/lib/alerts";
 import type { LandingCatalog, LandingDef, LandingHidden, LandingLink, LandingPark, LandingPrice, LandingPricing, LandingTile } from "@/lib/landing-types";
 import { filterTrips } from "@/lib/query";
 import type { Audience, DestinationId, Trip, TripType } from "@/lib/types";
@@ -523,6 +524,7 @@ export function parseLanding(value: unknown, path: string): LandingDef | null {
     listTitle: text(record.listTitle) || "Every trip",
     catalog: parseLandingCatalog(record.catalog),
     hidden: parseLandingHidden(record.hidden),
+    alerts: parseAlertIds(record.alerts),
   };
 }
 
@@ -594,6 +596,7 @@ export function blankLanding(input: { path: string; title: string; text: string 
     listTitle: "Every trip",
     catalog: {},
     hidden: { quote: true },
+    alerts: [],
   };
 }
 

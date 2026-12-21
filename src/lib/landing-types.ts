@@ -87,4 +87,6 @@ export type LandingDef = {
   listTitle: string;
   catalog?: LandingCatalog;
   hidden?: LandingHidden;
+  /** Alerts placed on this page from +. Automatic alerts stay unless they are also listed here. */
+  alerts?: string[];
 };

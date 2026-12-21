@@ -23,13 +23,13 @@ export function AlertChoice({ alertId, alerts, onChange }: { alertId: string; al
           ))}
         </select>
       </label>
-      {alerts.length === 0 ? <p className="text-sm text-muted">No published alerts yet. Add one on Alerts, then choose it here.</p> : null}
+      {alerts.length === 0 ? <p className="text-sm text-muted">No published alerts yet. Add one on Alerts, save, then add it from +.</p> : null}
       {alertId && !chosen ? <p className="text-sm text-muted">This alert is no longer published. Choose another, or turn it back on.</p> : null}
       {chosen ? (
         <>
           <p className="text-sm text-muted">The words are edited on Alerts. Move this section to choose where it sits.</p>
           {chosen.kind === "callout" ? (
-            <RequestCalloutView message={chosen.message} phoneDisplay={org.phoneDisplay} phoneTel={org.phoneTel} />
+            <RequestCalloutView message={chosen.message} buttons={chosen.buttons} phoneDisplay={org.phoneDisplay} phoneTel={org.phoneTel} />
           ) : (
             <AlertNotice alerts={[{ id: chosen.id, message: chosen.message, linkWord: chosen.linkWord, details: chosen.details }]} />
           )}

@@ -1,8 +1,10 @@
 "use client";
 
 import { ControlButton } from "@/components/admin/control-icons";
+import { PageAlertDesk } from "@/components/admin/page-alert-desk";
 import { Tip } from "@/components/admin/tip";
 import { fieldClass } from "@/components/admin/ui";
+import type { AlertOption } from "@/lib/alerts";
 import { destinationShort, typeLabel } from "@/lib/format";
 import type { LandingCatalog, LandingDef, LandingHidden, LandingPark, LandingPricing, LandingTile } from "@/lib/landing-types";
 import type { Audience, DestinationId, TripType } from "@/lib/types";
@@ -98,12 +100,14 @@ export function LandingEditor({
   overlayOpacity,
   media,
   catalogLocked = false,
+  alerts = [],
 }: {
   initial: LandingDef;
   overlayColor: string;
   overlayOpacity: number;
   media: { name: string; url: string }[];
   catalogLocked?: boolean;
+  alerts?: AlertOption[];
 }) {
   const [landing, setLanding] = useState(initial);
   const [color, setColor] = useState(overlayColor);
@@ -428,6 +432,8 @@ export function LandingEditor({
           <input value={landing.listTitle} onChange={(event) => set("listTitle", event.target.value)} className={fieldClass} />
         </Field>
       </Panel>
+
+      <PageAlertDesk ids={landing.alerts ?? []} alerts={alerts} onChange={(ids) => set("alerts", ids)} />
 
       <Panel title="Quote" blurb={landing.quote.who || "A line from a guest"} hidden={hidden.quote} onHidden={(value) => setHidden("quote", value)}>
         <Field label="Quote">

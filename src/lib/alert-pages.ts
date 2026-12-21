@@ -24,10 +24,10 @@ export function alertsForPath(path: string, alerts: SiteAlert[] = readAlerts()) 
   return alerts.filter((alert) => alertMatches(alert, page));
 }
 
-/** Published alerts an editor can choose inside an Alert section. */
+/** Published alerts an editor can place from + or choose inside an Alert section. */
 export function alertOptions(): AlertOption[] {
   return readAlerts()
-    .filter((alert) => alert.enabled && alert.message.trim())
+    .filter((alert) => alert.enabled)
     .map((alert) => ({
       id: alert.id,
       name: alert.name,
@@ -35,6 +35,7 @@ export function alertOptions(): AlertOption[] {
       message: alert.message,
       linkWord: alert.linkWord,
       details: alert.details,
+      buttons: alert.buttons,
     }))
-    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }) || a.kind.localeCompare(b.kind) || a.message.localeCompare(b.message));
 }

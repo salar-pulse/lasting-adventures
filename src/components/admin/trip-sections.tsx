@@ -10,7 +10,7 @@ import { fieldClass, hintClass } from "@/components/admin/ui";
 import { VisualEditor } from "@/components/admin/visual-editor";
 import { AlertChoice } from "@/components/admin/alert-choice";
 import { datesYear, permitStatus } from "@/lib/departure-note";
-import type { AlertOption } from "@/lib/alerts";
+import { alertMenuLabel, type AlertOption } from "@/lib/alerts";
 import type { SiteFaq } from "@/lib/site-faqs";
 import { blankTripModule, type TripDate, type TripLayout, type TripModule, type TripQa } from "@/lib/trip-layout";
 import { useState, type ReactNode } from "react";
@@ -132,11 +132,21 @@ export function TripSections({
         onChange={(modules) => setLayout({ ...layout, modules })}
         nameFor={(module) => (module.type === "note" ? module.title : names[module.type])}
         blurbFor={(module) => blurb(module, alerts)}
-        catalog={[...catalog, "alert" as const].map((type) => ({
-          type,
-          label: names[type],
-          create: () => blankTripModule(type),
-        }))}
+        catalog={[
+          ...catalog.map((type) => ({
+            type,
+            label: names[type],
+            create: () => blankTripModule(type),
+          })),
+          ...alerts.map((alert) => ({
+            type: "alert" as const,
+            key: alert.id,
+            label: alertMenuLabel(alert),
+            once: true,
+            taken: (module: TripModule) => module.type === "alert" && module.alertId === alert.id,
+            create: () => blankTripModule("alert", alert.id),
+          })),
+        ]}
       >
         {(module, update) => (
           <ModuleFields

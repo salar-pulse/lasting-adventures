@@ -1,6 +1,6 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { LandingCatalog, LandingCatalogResults, LandingCatalogSearch } from "@/components/landing-catalog";
-import { PageAlerts, PageCallouts } from "@/components/page-alerts";
+import { PageAlerts, PageCallouts, PlacedPageAlerts } from "@/components/page-alerts";
 import { Photo } from "@/components/photo";
 import { getOrg, getTrips } from "@/lib/cms";
 import { destinationShort } from "@/lib/format";
@@ -75,6 +75,7 @@ export function LandingView({
   const showIntro = !hidden.intro;
   const showPricing = !hidden.pricing && Boolean(landing.pricing?.title);
   const showSearch = trips.length > 0 && !hidden.search;
+  const placed = landing.alerts ?? [];
 
   return (
     <LandingCatalog
@@ -126,7 +127,8 @@ export function LandingView({
       </section>
 
       <div className={showSearch ? "relative z-10 mx-auto -mt-10 max-w-6xl px-4 sm:-mt-16 lg:px-6" : "mx-auto max-w-6xl px-4 lg:px-6"}>
-        <PageAlerts path={collection.path} className={showSearch ? "mb-4" : "pt-6"} skipCallouts />
+        <PageAlerts path={collection.path} className={showSearch ? "mb-4" : "pt-6"} skip={placed} skipCallouts />
+        <PlacedPageAlerts ids={placed} className={showSearch ? "mb-4" : "pt-6"} />
         {showSearch ? <LandingCatalogSearch /> : null}
       </div>
 
@@ -289,7 +291,8 @@ export function LandingView({
 
       {hidden.trips ? null : (
         <section id="camps" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-14 lg:px-6">
-          <PageCallouts path={collection.path} className="mb-8" />
+          <PageCallouts path={collection.path} className="mb-8" skip={placed} />
+          <PlacedPageAlerts ids={placed} callouts className="mb-8" />
           {trips.length > 0 ? <LandingCatalogResults listTitle={landing.listTitle} /> : <p className="text-muted">{collection.empty}</p>}
         </section>
       )}

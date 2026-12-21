@@ -12,7 +12,7 @@ import { homeSearchDefaults } from "@/lib/homepage";
 import { keywordLine } from "@/lib/search-meta";
 import { AlertChoice } from "@/components/admin/alert-choice";
 import { blankHeroSlide, blankHomeSection, heroVideoChoices, type HeroSlide, type HomeSection } from "@/lib/home-sections";
-import type { AlertOption } from "@/lib/alerts";
+import { alertMenuLabel, type AlertOption } from "@/lib/alerts";
 import type { HomeFeature, HomeTile } from "@/lib/homepage";
 import Link from "next/link";
 import { useActionState, useState, type ReactNode } from "react";
@@ -49,11 +49,19 @@ export function HomepageEditor({ sections: initial, trips, search, alerts }: { s
   const [state, action, pending] = useActionState(saveHomepageAction, {} as FormState);
   const [sections, setSections] = useState(initial);
   const catalog = [
-    ...(["hero", "search", "trips", "tiles", "feature", "parks", "wizard", "reviews", "story", "text", "alert"] as const).map((type) => ({
+    ...(["hero", "search", "trips", "tiles", "feature", "parks", "wizard", "reviews", "story", "text"] as const).map((type) => ({
       type,
       label: names[type].toLowerCase(),
       once: type === "hero" || type === "search" || type === "parks" || type === "wizard" || type === "reviews",
       create: () => blankHomeSection(type),
+    })),
+    ...alerts.map((alert) => ({
+      type: "alert" as const,
+      key: alert.id,
+      label: alertMenuLabel(alert),
+      once: true,
+      taken: (section: HomeSection) => section.type === "alert" && section.alertId === alert.id,
+      create: () => blankHomeSection("alert", alert.id),
     })),
   ];
 

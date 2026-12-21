@@ -1,7 +1,7 @@
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { PackageCard } from "@/components/package-card";
-import { PageAlerts, PageCallouts } from "@/components/page-alerts";
+import { PageAlerts, PageCallouts, PlacedPageAlerts } from "@/components/page-alerts";
 import { Photo } from "@/components/photo";
 import { getOrg } from "@/lib/cms";
 import { sentenceHeading } from "@/lib/heading";
@@ -47,6 +47,7 @@ export function SecondaryView({
   const org = getOrg();
   const hidden = page.hidden ?? {};
   const look = secondaryLook(collection.path);
+  const placed = page.alerts ?? [];
 
   return (
     <>
@@ -85,7 +86,8 @@ export function SecondaryView({
       </section>
 
       <div className="relative z-10 mx-auto -mt-8 max-w-6xl px-4 lg:px-6">
-        <PageAlerts path={collection.path} className="mb-4" skipCallouts />
+        <PageAlerts path={collection.path} className="mb-4" skip={placed} skipCallouts />
+        <PlacedPageAlerts ids={placed} className="mb-4" />
         {!hidden.facts && page.facts.length > 0 ? (
           <dl className="grid gap-3 rounded-3xl border border-line bg-card px-5 py-5 sm:grid-cols-2 lg:grid-cols-4">
             {page.facts.map((item) => (
@@ -164,7 +166,8 @@ export function SecondaryView({
 
       {hidden.trips ? null : (
         <section id="trips" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-14 lg:px-6">
-          <PageCallouts path={collection.path} className="mb-8" />
+          <PageCallouts path={collection.path} className="mb-8" skip={placed} />
+          <PlacedPageAlerts ids={placed} callouts className="mb-8" />
           {page.listTitle ? <h2 className="font-serif text-4xl tracking-tight text-forest">{sentenceHeading(page.listTitle)}</h2> : null}
           {trips.length > 0 ? (
             <ul className={`${page.listTitle ? "mt-6" : ""} grid gap-4 md:grid-cols-2 xl:grid-cols-3`}>

@@ -25,6 +25,13 @@ export const privateGroupRequestDatesCalloutId = "request-dates-private-group";
 
 export const privateGroupRequestDatesCalloutMessage = "Request dates, or call with the park, the length, and who is coming.";
 
+export type CalloutButton = {
+  label: string;
+  href: string;
+  /** Uses the office phone from Contact. The label can stay blank to read Call and the number. */
+  phone: boolean;
+};
+
 export type SiteAlert = {
   id: string;
   name: string;
@@ -37,6 +44,8 @@ export type SiteAlert = {
   linkWord: string;
   /** Longer note. A blank line starts a new paragraph. *Words* are bold. */
   details: string;
+  /** Callout buttons. An empty list hides them. */
+  buttons: CalloutButton[];
   surfaces: AlertSurface[];
   /** Empty means every trip type, when trip pages are included. */
   tripTypes: TripType[];
@@ -66,6 +75,48 @@ function clip(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
+export function defaultCalloutButtons(): CalloutButton[] {
+  return [
+    { label: "Request dates", href: "/trip-request-form/", phone: false },
+    { label: "", href: "phone", phone: true },
+  ];
+}
+
+export function cleanButtonHref(value: unknown) {
+  if (typeof value !== "string") return "";
+  const text = value.trim().slice(0, 240);
+  if (!text || text.startsWith("//") || /\s/.test(text) || text.includes("..")) return "";
+  if (text === "phone") return "phone";
+  if (text.startsWith("/") || text.startsWith("#")) return text;
+  if (/^(https?:\/\/|tel:|mailto:)/i.test(text)) return text;
+  return "";
+}
+
+function parseButtons(value: unknown, kind: AlertKind): CalloutButton[] {
+  if (!Array.isArray(value)) return kind === "callout" ? defaultCalloutButtons() : [];
+  const buttons: CalloutButton[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== "object") continue;
+    const record = item as Partial<CalloutButton>;
+    const phone = record.phone === true || record.href === "phone";
+    const href = phone ? "phone" : cleanButtonHref(record.href);
+    const label = clip(record.label, 60);
+    if (!href || (!label && !phone)) continue;
+    buttons.push({ label, href, phone });
+    if (buttons.length >= 4) break;
+  }
+  return buttons;
+}
+
+export function calloutButtonLabel(button: CalloutButton, phoneDisplay: string) {
+  if (button.label.trim()) return button.label.trim();
+  return button.phone ? `Call ${phoneDisplay}` : "";
+}
+
+export function calloutButtonHref(button: CalloutButton, phoneTel: string) {
+  return button.phone ? `tel:${phoneTel}` : button.href;
+}
+
 export function cleanAlertPath(value: unknown) {
   if (typeof value !== "string") return "";
   const text = value.trim();
@@ -90,6 +141,7 @@ export function parseAlerts(value: unknown): SiteAlert[] | null {
   for (const item of value) {
     if (!item || typeof item !== "object") continue;
     const record = item as Partial<SiteAlert>;
+    const kind = typeof record.kind === "string" && kindSet.has(record.kind) ? record.kind : "notice";
     const surfaces = Array.isArray(record.surfaces)
       ? record.surfaces.filter((entry): entry is AlertSurface => typeof entry === "string" && surfaceSet.has(entry))
       : [];
@@ -114,10 +166,11 @@ export function parseAlerts(value: unknown): SiteAlert[] | null {
       id: alertId(record.id, used),
       name: clip(record.name, 80) || "Alert",
       enabled: record.enabled !== false,
-      kind: typeof record.kind === "string" && kindSet.has(record.kind) ? record.kind : "notice",
+      kind,
       message: clip(record.message, 800),
       linkWord: clip(record.linkWord, 40) || "HERE",
       details: clip(record.details, 6000),
+      buttons: parseButtons(record.buttons, kind),
       surfaces: [...new Set(surfaces)],
       tripTypes: [...new Set(tripTypes)],
       destinations: [...new Set(destinations)],
@@ -135,7 +188,18 @@ export type AlertOption = {
   message: string;
   linkWord: string;
   details: string;
+  buttons: CalloutButton[];
 };
+
+/** Label for the page + menu. Duplicate names stay distinct. */
+export function alertMenuLabel(alert: Pick<AlertOption, "name" | "kind" | "message">) {
+  const name = alert.name.trim() || "Alert";
+  const kind = alert.kind === "callout" ? "callout" : "notice";
+  const snippet = alert.message.trim().replace(/\s+/g, " ");
+  if (!snippet) return `${name} · ${kind}`;
+  const short = snippet.length > 42 ? `${snippet.slice(0, 41).trimEnd()}…` : snippet;
+  return `${name} · ${kind} · ${short}`;
+}
 
 export function defaultRequestDatesCallout(): SiteAlert {
   return {
@@ -146,6 +210,7 @@ export function defaultRequestDatesCallout(): SiteAlert {
     message: requestDatesCalloutMessage,
     linkWord: "HERE",
     details: "",
+    buttons: defaultCalloutButtons(),
     surfaces: [],
     tripTypes: [],
     destinations: [],
@@ -162,6 +227,7 @@ export function defaultBackpackingRequestDatesCallout(): SiteAlert {
     message: backpackingRequestDatesCalloutMessage,
     linkWord: "HERE",
     details: "",
+    buttons: defaultCalloutButtons(),
     surfaces: [],
     tripTypes: [],
     destinations: [],
@@ -178,6 +244,7 @@ export function defaultDayHikeRequestDatesCallout(): SiteAlert {
     message: dayHikeRequestDatesCalloutMessage,
     linkWord: "HERE",
     details: "",
+    buttons: defaultCalloutButtons(),
     surfaces: [],
     tripTypes: [],
     destinations: [],
@@ -194,6 +261,7 @@ export function defaultPrivateGroupRequestDatesCallout(): SiteAlert {
     message: privateGroupRequestDatesCalloutMessage,
     linkWord: "HERE",
     details: "",
+    buttons: defaultCalloutButtons(),
     surfaces: [],
     tripTypes: [],
     destinations: [],
@@ -209,6 +277,19 @@ export function withDefaultCallout(alerts: SiteAlert[]) {
   if (!next.some((alert) => alert.id === dayHikeRequestDatesCalloutId)) next.push(defaultDayHikeRequestDatesCallout());
   if (!next.some((alert) => alert.id === privateGroupRequestDatesCalloutId)) next.push(defaultPrivateGroupRequestDatesCallout());
   return next;
+}
+
+/** Reads a list of alert ids saved on a landing or topic page. */
+export function parseAlertIds(value: unknown) {
+  if (!Array.isArray(value)) return [];
+  const ids: string[] = [];
+  for (const item of value) {
+    const id = typeof item === "string" ? item.trim().toLowerCase() : "";
+    if (!/^[a-z0-9-]{4,40}$/.test(id) || ids.includes(id)) continue;
+    ids.push(id);
+    if (ids.length >= 12) break;
+  }
+  return ids;
 }
 
 /** Alert sections already sitting in a page. The automatic notice skips these. */

@@ -23,7 +23,7 @@ function CalloutStack({ alerts, className }: { alerts: SiteAlert[]; className?: 
     <div className={className}>
       <div className="grid gap-4">
         {callouts.map((alert) => (
-          <RequestCalloutView key={alert.id} message={alert.message} phoneDisplay={org.phoneDisplay} phoneTel={org.phoneTel} />
+          <RequestCalloutView key={alert.id} message={alert.message} buttons={alert.buttons} phoneDisplay={org.phoneDisplay} phoneTel={org.phoneTel} />
         ))}
       </div>
     </div>
@@ -55,8 +55,24 @@ export function PageAlerts({
 }
 
 /** Callouts for a landing list. Notices stay at the top of the page. */
-export function PageCallouts({ path, className }: { path: string; className?: string }) {
-  return <CalloutStack alerts={alertsForPath(path)} className={className} />;
+export function PageCallouts({ path, className, skip = [] }: { path: string; className?: string; skip?: string[] }) {
+  const hidden = new Set(skip);
+  return <CalloutStack alerts={alertsForPath(path).filter((alert) => !hidden.has(alert.id))} className={className} />;
+}
+
+/** Alerts placed on a landing or topic page from +. */
+export function PlacedPageAlerts({ ids, callouts = false, className }: { ids: string[]; callouts?: boolean; className?: string }) {
+  const wanted = new Set(ids);
+  const alerts = readAlerts().filter((alert) => wanted.has(alert.id) && alert.enabled && alert.message.trim() && (callouts ? alert.kind === "callout" : alert.kind !== "callout"));
+  if (alerts.length === 0) return null;
+  if (callouts) return <CalloutStack alerts={alerts} className={className} />;
+  const notices = noticesFrom(alerts);
+  if (notices.length === 0) return null;
+  return (
+    <div className={className}>
+      <AlertNotice alerts={notices} />
+    </div>
+  );
 }
 
 /** One alert placed as a section. Hidden when that alert is off or gone. */
@@ -67,7 +83,7 @@ export function PlacedAlert({ alertId, className }: { alertId: string; className
     const org = getOrg();
     return (
       <div className={className}>
-        <RequestCalloutView message={alert.message} phoneDisplay={org.phoneDisplay} phoneTel={org.phoneTel} />
+        <RequestCalloutView message={alert.message} buttons={alert.buttons} phoneDisplay={org.phoneDisplay} phoneTel={org.phoneTel} />
       </div>
     );
   }

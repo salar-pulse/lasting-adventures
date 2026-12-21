@@ -1,8 +1,10 @@
 "use client";
 
 import { ControlButton } from "@/components/admin/control-icons";
+import { PageAlertDesk } from "@/components/admin/page-alert-desk";
 import { Tip } from "@/components/admin/tip";
 import { fieldClass } from "@/components/admin/ui";
+import type { AlertOption } from "@/lib/alerts";
 import { destinationShort, typeLabel } from "@/lib/format";
 import type { SecondaryDef, SecondaryHidden, SecondaryNote, SecondaryTile } from "@/lib/secondary-types";
 import type { Audience, DestinationId, TripType } from "@/lib/types";
@@ -94,12 +96,14 @@ export function SecondaryEditor({
   overlayOpacity,
   media,
   catalogLocked = false,
+  alerts = [],
 }: {
   initial: SecondaryDef;
   overlayColor: string;
   overlayOpacity: number;
   media: { name: string; url: string }[];
   catalogLocked?: boolean;
+  alerts?: AlertOption[];
 }) {
   const [page, setPage] = useState(initial);
   const [color, setColor] = useState(overlayColor);
@@ -273,6 +277,8 @@ export function SecondaryEditor({
           Add a way
         </button>
       </Panel>
+
+      <PageAlertDesk ids={page.alerts ?? []} alerts={alerts} onChange={(ids) => set("alerts", ids)} />
 
       <Panel title="Trips" blurb={page.listTitle} hidden={hidden.trips} onHidden={(value) => setHidden("trips", value)}>
         <Field label="Title">
