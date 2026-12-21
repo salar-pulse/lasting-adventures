@@ -88,7 +88,9 @@ export async function generateMetadata({
     });
   }
   const search = pageSearch(path);
-  const image = search.shareImage || (entry.kind === "longform" ? leadImage(entry.article.path) : entry.kind === "collection" ? entry.trips[0]?.image : null);
+  const image =
+    search.shareImage ||
+    (entry.kind === "longform" ? entry.article.image || leadImage(entry.article.path) : entry.kind === "collection" ? entry.trips[0]?.image : null);
   if (entry.kind === "collection") {
     return pageMetadata({
       title: entry.collection.seoTitle,
@@ -107,7 +109,7 @@ export async function generateMetadata({
       description: entry.article.description || entry.article.title,
       path: entry.article.path,
       image,
-      imageAlt: search.shareImageAlt,
+      imageAlt: search.shareImageAlt || entry.article.imageAlt,
       keywords: search.keywords.length ? search.keywords : post?.keywords,
       noIndex: search.noIndex,
       article: entry.article.path.startsWith("/blog/") ? { publishedAt: entry.article.publishedAt } : undefined,
@@ -180,7 +182,7 @@ export default async function ContentPage({
               path: entry.article.path,
               publishedAt: entry.article.publishedAt,
               updatedAt: post?.updatedAt || entry.article.modifiedAt,
-              image: search.shareImage || leadImage(entry.article.path) || entry.article.image,
+              image: search.shareImage || entry.article.image || leadImage(entry.article.path),
               keywords: search.keywords.length ? search.keywords : entry.article.keywords,
               author: entry.article.author,
             })}

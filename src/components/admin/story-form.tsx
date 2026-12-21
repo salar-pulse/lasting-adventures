@@ -5,6 +5,7 @@ import { saveStoryAction, type FormState } from "@/app/admin/actions";
 import { LandingEditor } from "@/components/admin/landing-editor";
 import { SecondaryEditor } from "@/components/admin/secondary-editor";
 import { PageActions } from "@/components/admin/page-actions";
+import { FeaturedImageFields } from "@/components/admin/featured-image-fields";
 import { SearchExtras } from "@/components/admin/search-fields";
 import { TripSections } from "@/components/admin/trip-sections";
 import { Tip } from "@/components/admin/tip";
@@ -134,6 +135,17 @@ export function StoryForm({
         </section>
         {journal ? (
           <section className={panelClass}>
+            <h2 className={panelHeading}>
+              Featured image
+              <Tip text="The picture on the blog list. Change it, pick another from Pictures, or remove it." />
+            </h2>
+            <div className={panelBody}>
+              <FeaturedImageFields media={media} image={page.shareImage} imageAlt={page.shareImageAlt} />
+            </div>
+          </section>
+        ) : null}
+        {journal ? (
+          <section className={panelClass}>
             <h2 className={panelHeading}>Post</h2>
             <div className={panelBody}>
               <label className="block text-sm">
@@ -208,6 +220,8 @@ export function StoryForm({
               shareImageAlt={page.shareImageAlt}
               keywords={page.keywords}
               llmSummary={page.llmSummary}
+              showImage={!journal}
+              showAlt={!journal}
             />
           </div>
         </section>

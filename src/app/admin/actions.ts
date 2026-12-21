@@ -657,6 +657,8 @@ export async function saveStoryAction(_state: FormState, formData: FormData): Pr
       tags: termList(text(formData, "tags")),
       categories: termList(text(formData, "categories")),
       publishedAt: publishedOn || (status === "published" ? existing?.publishedAt || getLongformMeta(from)?.publishedAt || pacificDay() : existing?.publishedAt ?? null),
+      image: search.search.shareImage,
+      imageAlt: search.search.shareImageAlt,
       updatedAt: new Date().toISOString(),
     };
   }

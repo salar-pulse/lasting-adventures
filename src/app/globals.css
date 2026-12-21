@@ -73,6 +73,15 @@ body {
   background: transparent;
 }
 
+.blog-filter-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%231c241f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M1.2 1.6 6 6.4 10.8 1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 0.7rem 0.45rem;
+  padding-right: 2.15rem;
+}
+
 .prose-measure {
   max-width: 68ch;
 }

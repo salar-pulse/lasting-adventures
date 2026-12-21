@@ -105,8 +105,22 @@ export const listSitePictures = cache((): MediaItem[] => {
   const indexed = new Set<string>();
   for (const entry of getLongformIndex()) {
     indexed.add(entry.path);
+    if (entry.image) {
+      const featured = pictureUrl(entry.image);
+      if (featured) urls.add(featured);
+    }
     const html = getLongformHtml(entry.path);
     if (html) collectHtml(urls, html);
+  }
+  for (const patch of Object.values(readStore().pages)) {
+    if (!patch.shareImage) continue;
+    const shared = pictureUrl(patch.shareImage);
+    if (shared) urls.add(shared);
+  }
+  for (const post of Object.values(readStore().posts)) {
+    if (!post.image) continue;
+    const featured = pictureUrl(post.image);
+    if (featured) urls.add(featured);
   }
   for (const [pagePath, html] of Object.entries(readStore().articles)) {
     if (indexed.has(pagePath) || typeof html !== "string") continue;

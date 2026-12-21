@@ -112,8 +112,13 @@ export async function saveBlogAction(_state: BlogFormState, formData: FormData):
     tags: termList(text(formData, "tags")),
     categories: termList(text(formData, "categories")),
     publishedAt: publishedOn || (intent === "published" ? existing?.publishedAt || pacificDay() : existing?.publishedAt ?? null),
+    image: cleanLine(text(formData, "shareImage"), 300),
+    imageAlt: cleanLine(text(formData, "shareImageAlt"), 180),
     updatedAt: new Date().toISOString(),
   };
+  if (post.image && !post.image.startsWith("/") && !/^https?:\/\//i.test(post.image)) {
+    return { error: "The featured image needs a picture address from Pictures, or a full https link." };
+  }
   saveBlogPost(post, isOrgSite() ? { section: "journal", sub: "Blog" } : { section: "about", sub: "Field Guide" }, existing?.slug);
   revalidatePath("/", "layout");
   redirect(`/admin/blog/${post.slug}/?saved=1`);

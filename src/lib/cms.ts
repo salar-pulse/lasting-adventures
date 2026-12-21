@@ -161,6 +161,18 @@ function blogSlug(path: string) {
   return slug && !slug.includes("/") ? slug : "";
 }
 
+function localPicture(url: string | undefined) {
+  if (!url) return undefined;
+  return hostedPictureUrl(url) || url;
+}
+
+/** Studio share image wins, then a saved post picture, then the imported featured image. */
+function featuredPicture(share: string | undefined, saved: string | undefined, seeded: string | undefined) {
+  if (share) return localPicture(share);
+  if (saved !== undefined) return localPicture(saved);
+  return localPicture(seeded);
+}
+
 export function getLongformMeta(path: string) {
   const key = normalizePath(path);
   const seeded = longform.find((item) => item.path === key) ?? null;
@@ -180,8 +192,8 @@ export function getLongformMeta(path: string) {
     tags: saved?.tags ?? entry.tags,
     categories: saved?.categories ?? entry.categories,
     keywords: saved ? saved.keywords : entry.keywords,
-    image: patch?.shareImage || entry.image,
-    imageAlt: patch?.shareImageAlt || entry.imageAlt,
+    image: featuredPicture(patch?.shareImage, saved?.image, entry.image),
+    imageAlt: featuredPicture(patch?.shareImageAlt, saved?.imageAlt, entry.imageAlt),
     modifiedAt: saved ? saved.updatedAt.slice(0, 10) : entry.modifiedAt,
   };
 }

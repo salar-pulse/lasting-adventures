@@ -23,6 +23,9 @@ export type BlogPost = {
   tags?: string[];
   /** Groups such as Backpacking or Summer Camp. */
   categories?: string[];
+  /** Featured picture for the blog list and sharing. Empty means none. */
+  image?: string;
+  imageAlt?: string;
 };
 
 export type BlogDraft = {
@@ -85,7 +88,9 @@ export function isStoredBlogPost(value: unknown): value is BlogPost {
     typeof post.updatedAt === "string" &&
     (post.author === undefined || typeof post.author === "string") &&
     (post.tags === undefined || Array.isArray(post.tags)) &&
-    (post.categories === undefined || Array.isArray(post.categories))
+    (post.categories === undefined || Array.isArray(post.categories)) &&
+    (post.image === undefined || typeof post.image === "string") &&
+    (post.imageAlt === undefined || typeof post.imageAlt === "string")
   );
 }
 
@@ -186,5 +191,7 @@ export function blogListing(post: BlogPost) {
     tags: post.tags?.length ? post.tags : undefined,
     categories: post.categories?.length ? post.categories : undefined,
     keywords: post.keywords.length ? post.keywords : undefined,
+    image: post.image || undefined,
+    imageAlt: post.imageAlt || undefined,
   };
 }

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Download journal photos and point the essays at copies on this site.
 
-Reads src/content/journal/*.html, saves files under public/journal/, and
-rewrites image addresses so nothing still points at lastingadventures.com.
-Safe to run again: files already saved are left in place.
+Reads src/content/journal/*.html and the featured images in index.json,
+saves files under public/journal/, and rewrites image addresses so nothing
+still points at lastingadventures.com. Safe to run again: files already
+saved are left in place.
 """
 
 from __future__ import annotations
 
+import json
 import re
 import time
 import urllib.error
@@ -132,7 +134,19 @@ def collect() -> dict[str, set[str]]:
             path = canonical_path(match.group(1))
             if path:
                 found[path].add(match.group(1).split("?")[0])
+    index_file = JOURNAL / "index.json"
+    if index_file.exists():
+        for entry in json.loads(index_file.read_text(encoding="utf-8")):
+            url = str(entry.get("image") or "").split("?")[0]
+            path = canonical_path(url)
+            if path:
+                found[path].add(url)
     return found
+
+
+def local_image(url: str, assigned: dict[str, str]) -> str | None:
+    path = canonical_path(url)
+    return assigned.get(path or "")
 
 
 def rewrite(assigned: dict[str, str]) -> int:
@@ -141,8 +155,7 @@ def rewrite(assigned: dict[str, str]) -> int:
         original = file.read_text(encoding="utf-8")
 
         def replace(match: re.Match[str]) -> str:
-            path = canonical_path(match.group(1))
-            local = assigned.get(path or "")
+            local = local_image(match.group(1), assigned)
             if not local:
                 return match.group(0)
             return f'src="{local}"'
@@ -150,6 +163,18 @@ def rewrite(assigned: dict[str, str]) -> int:
         updated = SRC.sub(replace, original)
         if updated != original:
             file.write_text(updated, encoding="utf-8")
+            changed += 1
+    index_file = JOURNAL / "index.json"
+    if index_file.exists():
+        entries = json.loads(index_file.read_text(encoding="utf-8"))
+        index_changed = False
+        for entry in entries:
+            local = local_image(str(entry.get("image") or ""), assigned)
+            if local and entry.get("image") != local:
+                entry["image"] = local
+                index_changed = True
+        if index_changed:
+            index_file.write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             changed += 1
     return changed
 
@@ -182,6 +207,9 @@ def main() -> None:
     remaining = 0
     for file in JOURNAL.glob("*.html"):
         remaining += file.read_text(encoding="utf-8").count("lastingadventures.com")
+    index_file = JOURNAL / "index.json"
+    if index_file.exists():
+        remaining += index_file.read_text(encoding="utf-8").count("lastingadventures.com")
     print(f"rewrote {linked} essays")
     print(f"old-site references left: {remaining}")
     if failures:

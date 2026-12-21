@@ -9,7 +9,7 @@ import { getBlogPost } from "@/lib/blog";
 import { composeBlogHtml } from "@/lib/blog-format";
 import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getPage, getPageLayout, inSitemap, isHidden, normalizePath } from "@/lib/cms";
 import { readStore } from "@/lib/content-store";
-import { getLongformHtml, leadImage, readSeedHtml } from "@/lib/longform";
+import { getLongformHtml, readSeedHtml } from "@/lib/longform";
 import { blocksToHtml, htmlHasWords, paragraphsToHtml } from "@/lib/rich-html";
 import { keywordLine } from "@/lib/search-meta";
 import { blogPostSlug } from "@/lib/studio-nav";
@@ -349,7 +349,7 @@ export function storyEditor(path: string) {
   const page = studioPage(key);
   const seeded = getLongformIndex().some((entry) => entry.path === key);
   const meta = slug ? getLongformMeta(key) : null;
-  const featured = slug && !leadImage(key) ? { shareImage: meta?.image, shareImageAlt: meta?.imageAlt } : {};
+  const featured = slug ? { shareImage: meta?.image, shareImageAlt: meta?.imageAlt } : {};
   if (!page && !post) return null;
   const view: StudioPage = page ?? {
     path: key,

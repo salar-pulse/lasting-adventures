@@ -4,6 +4,7 @@ import { deleteBlogAction, saveBlogAction, type BlogFormState } from "@/app/admi
 import { BlogFaqPicker } from "@/components/admin/blog-faq-picker";
 import { dangerButton, DockSave, ErrorNote, editorAside300, fieldClass, hintClass, linkClass, panelBody, panelClass, panelHeading, primaryButton, secondaryButton, titleField } from "@/components/admin/ui";
 import { BlogComposer } from "@/components/admin/blog-composer";
+import { FeaturedImageFields } from "@/components/admin/featured-image-fields";
 import { Tip } from "@/components/admin/tip";
 import { blogPath, type BlogDraft, type BlogFaq, type BlogPost } from "@/lib/blog-format";
 import type { SiteFaq } from "@/lib/site-faqs";
@@ -192,6 +193,15 @@ export function BlogEditor({ post, media, faqCatalog }: { post: BlogPost | null;
             <button type="button" disabled={writing !== ""} className={secondaryButton} onClick={() => askWriter("optimize")}>
               {writing === "optimize" ? "Optimizing…" : "Optimize for search"}
             </button>
+          </div>
+        </section>
+        <section className={panelClass}>
+          <h2 className={panelHeading}>
+            Featured image
+            <Tip text="The picture on the blog list. Choose one from Pictures, or paste an address." />
+          </h2>
+          <div className={panelBody}>
+            <FeaturedImageFields media={media} image={post?.image} imageAlt={post?.imageAlt} />
           </div>
         </section>
         <section className={panelClass}>

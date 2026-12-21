@@ -20,7 +20,7 @@ import { getJournalPosts, getOrg, getPageLayout, getTrips } from "@/lib/cms";
 import { isOrgSite } from "@/lib/site-mode";
 import { formatHubBody } from "@/lib/format-hub";
 import { sentenceHeading } from "@/lib/heading";
-import { getLongformHtml, leadImage } from "@/lib/longform";
+import { getLongformHtml } from "@/lib/longform";
 import { JournalBrowser } from "@/components/journal-browser";
 import { difficultyLabel, difficultyRank } from "@/lib/format";
 import { faqJsonLd } from "@/lib/seo";
@@ -336,7 +336,7 @@ function JournalIndex() {
     publishedAt: post.publishedAt,
     author: post.author,
     tags: post.tags,
-    image: leadImage(post.path) || post.image || null,
+    image: post.image || null,
   }));
   if (posts.length === 0) return null;
   return <JournalBrowser posts={posts} />;
