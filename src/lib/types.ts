@@ -75,6 +75,9 @@ export type Trip = {
   ageMax?: number;
   /** When a camp runs more than one age group, such as 13–15 and 15–18. */
   ageGroups?: { min: number; max: number }[];
+  /** Grade the student will be entering in the fall after the trip. */
+  gradeMin?: number;
+  gradeMax?: number;
   halfDome: boolean;
   featured: boolean;
   fit?: string;
@@ -88,7 +91,7 @@ export type Filters = {
   difficulty?: Difficulty | "";
   length?: "" | "1" | "2-4" | "5-7" | "8+" | "6" | "8" | "13" | "20";
   audience?: Audience | "";
-  grade?: "" | "11-13" | "13-15" | "14-18";
+  grade?: "" | "6" | "7" | "8" | "9" | "10" | "11" | "12";
   experience?: "" | "first" | "prior";
   halfDome?: boolean;
   sort?: "recommended" | "price-asc" | "price-desc" | "days-asc";
@@ -168,6 +171,8 @@ export const CMS_COLLECTIONS = [
       "audience",
       "ageMin",
       "ageMax",
+      "gradeMin",
+      "gradeMax",
       "halfDome",
       "featured",
       "fit",

@@ -2,7 +2,7 @@ import { Icon, type IconName } from "@/components/icon";
 import { Photo } from "@/components/photo";
 import { XolaBook } from "@/components/xola-book";
 import {
-  ageRange,
+  formatGrades,
   destinationShort,
   difficultyLabel,
   difficultyRank,
@@ -20,7 +20,7 @@ import type { Trip } from "@/lib/types";
 import Link from "next/link";
 
 export function PackageCard({ trip, seller, layout = "wide" }: { trip: Trip; seller?: string; layout?: "wide" | "tile" }) {
-  const ages = ageRange(trip);
+  const grades = formatGrades(trip);
   const href = tripHref(trip.path);
   const facts: { label: string; value: string; icon: IconName }[] = [
     { label: "Length", value: formatDuration(trip), icon: "calendar" },
@@ -49,7 +49,10 @@ export function PackageCard({ trip, seller, layout = "wide" }: { trip: Trip; sel
         <div className="flex flex-1 flex-col gap-3 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium uppercase tracking-[0.14em] text-moss">
             <span>{typeLabel[trip.type]}</span>
-            {trip.halfDome ? <span className="rounded-full border border-clay/30 bg-white px-2 py-0.5 text-[11px] font-medium normal-case tracking-normal text-clay">Half Dome</span> : null}
+            <span className="flex shrink-0 flex-wrap justify-end gap-1.5 normal-case tracking-normal">
+              {trip.halfDome ? <span className="rounded-full border border-clay/30 bg-white px-2 py-0.5 text-[11px] font-medium text-clay">Half Dome</span> : null}
+              {grades ? <span className="rounded-full border border-line bg-white px-2 py-0.5 text-[11px] font-medium text-forest">{grades}</span> : null}
+            </span>
           </div>
           <div className="min-w-0">
             <h3 className="font-serif text-2xl leading-tight tracking-tight text-forest">
@@ -90,10 +93,10 @@ export function PackageCard({ trip, seller, layout = "wide" }: { trip: Trip; sel
             <span>{typeLabel[trip.type]}</span>
             {trip.booking === "private" ? <span className="normal-case tracking-normal text-ink/70">Private group</span> : null}
           </span>
-          {ages || trip.halfDome ? (
+          {grades || trip.halfDome ? (
             <span className="flex shrink-0 flex-wrap justify-end gap-1.5 normal-case tracking-normal">
               {trip.halfDome ? <span className="rounded-full border border-clay/30 bg-white px-2.5 py-1 text-xs font-medium text-clay">Half Dome</span> : null}
-              {ages ? <span className="rounded-full border border-line bg-white px-2.5 py-1 text-xs font-medium text-forest">Ages {ages}</span> : null}
+              {grades ? <span className="rounded-full border border-line bg-white px-2.5 py-1 text-xs font-medium text-forest">{grades}</span> : null}
             </span>
           ) : null}
         </div>

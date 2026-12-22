@@ -4,7 +4,7 @@ import { PackageCard } from "@/components/package-card";
 import type { TripCardStyle } from "@/lib/home-sections";
 import type { Trip } from "@/lib/types";
 import Link from "next/link";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 
 export const tileGridClass = "grid gap-4 @min-[40rem]:grid-cols-2 @min-[64rem]:grid-cols-3";
 
@@ -115,6 +115,39 @@ export function TripCardList({
         </div>
       </div>
       <div className={wide ? "mt-6 grid gap-4" : `mt-6 ${tileGridClass}`}>
+        {trips.map((trip) => (
+          <PackageCard key={trip.id} trip={trip} seller={seller} layout={wide ? "wide" : "tile"} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function TripCardGrid({
+  trips,
+  seller,
+  initial = "wide",
+  heading,
+  className = "",
+}: {
+  trips: Trip[];
+  seller?: string;
+  initial?: TripCardStyle;
+  heading?: ReactNode;
+  className?: string;
+}) {
+  const frame = useRef<HTMLDivElement>(null);
+  const across = useTileColumns(frame);
+  const [cards, setCards] = useState<TripCardStyle>(initial);
+  const wide = cards === "wide";
+  if (trips.length === 0) return null;
+  return (
+    <div ref={frame} className={`@container ${className}`.trim()}>
+      <div className={`flex flex-wrap items-end gap-3 ${heading ? "justify-between" : "justify-end"}`}>
+        {heading ? <div className="min-w-0">{heading}</div> : null}
+        <CardLayoutToggle value={cards} onChange={setCards} across={across} />
+      </div>
+      <div className={wide ? "mt-4 grid gap-4" : `mt-4 ${tileGridClass}`}>
         {trips.map((trip) => (
           <PackageCard key={trip.id} trip={trip} seller={seller} layout={wide ? "wide" : "tile"} />
         ))}

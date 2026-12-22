@@ -28,4 +28,17 @@ assert(snowshoe.includes("Overnight Snowshoe"), "Overnight on its own should sti
 assert(names("zzzzqqqq").length === 0, "an unknown phrase should stay empty");
 assert(filterTrips(trips, { q: "Half Dome Overnight", type: "winter" }).length === 0, "a winter filter should not invent a weaker match");
 
+const entering8 = filterTrips(trips, { type: "youth-camp", grade: "8" }).map((trip) => trip.name);
+const entering9 = filterTrips(trips, { type: "youth-camp", grade: "9" }).map((trip) => trip.name);
+const entering6 = filterTrips(trips, { type: "youth-camp", grade: "6" }).map((trip) => trip.name);
+assert(entering6.includes("6-Day Young Adventurers"), "entering 6th should include Young Adventurers");
+assert(!entering6.includes("6-Day High Country Adventure"), "entering 6th should leave out teen high-country camps");
+assert(entering8.includes("6-Day Young Adventurers"), "entering 8th should still include Young Adventurers");
+assert(entering8.includes("5-Day Joshua Tree Youth Adventure"), "entering 8th should include Joshua Tree");
+assert(!entering8.includes("6-Day High Country Adventure"), "entering 8th should leave out camps that start at 9th");
+assert(entering9.includes("6-Day High Country Adventure"), "entering 9th should include teen high-country camps");
+assert(entering9.includes("5-Day Joshua Tree Youth Adventure"), "entering 9th should include Joshua Tree");
+assert(!entering9.includes("6-Day Young Adventurers"), "entering 9th should leave out Young Adventurers");
+assert(filterTrips(trips, { q: "entering 8" }).some((trip) => trip.name === "5-Day Joshua Tree Youth Adventure"), "search should recognize an entering grade");
+
 console.log("search keeps the words it recognizes");

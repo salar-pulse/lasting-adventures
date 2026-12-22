@@ -59,7 +59,7 @@ assert(!alertMatches(live, { path: "/", kind: "home" }), "stays off the homepage
 assert(!alertMatches(sample({ enabled: false, surfaces: ["home"] }), { path: "/", kind: "home" }), "an alert that is off stays hidden");
 assert(!alertMatches(sample({ message: "   ", surfaces: ["home"] }), { path: "/", kind: "home" }), "a blank notice stays hidden");
 assert(!alertMatches(sample(), { path: "/", kind: "home" }), "a new alert stays off a page until it is placed");
-assert(alertMenuLabel({ name: "Request dates", kind: "callout", message: "Request dates, or call with the camper’s age and the weeks that work." }).includes("camper"), "the + menu tells matching callout names apart");
+assert(alertMenuLabel({ name: "Request dates", kind: "callout", message: "Request dates, or call with the grade the camper will be entering and the weeks that work." }).includes("grade"), "the + menu tells matching callout names apart");
 assert(alertMenuLabel({ name: "New alert", kind: "notice", message: "" }) === "New alert · notice", "a notice with no message still has a + label");
 
 const lines = bannerLines("See HERE for more info.", "HERE", true);

@@ -11,7 +11,7 @@ export type AlertKind = (typeof alertKinds)[number];
 
 export const requestDatesCalloutId = "request-dates";
 
-export const requestDatesCalloutMessage = "Request dates, or call with the camper’s age and the weeks that work.";
+export const requestDatesCalloutMessage = "Request dates, or call with the grade the camper will be entering and the weeks that work.";
 
 export const backpackingRequestDatesCalloutId = "request-dates-backpacking";
 

@@ -71,15 +71,42 @@ export function formatMiles(miles: number | null) {
   return `${value} mi`;
 }
 
+export const ENTERING_GRADES = ["6", "7", "8", "9", "10", "11", "12"] as const;
+
+export const GRADE_LEVEL_NOTE =
+  "Grade levels refer to the school year participants will be entering in the fall following their summer adventure. Age requirements may also apply. Participants are grouped with campers of similar ages and developmental levels.";
+
+export function gradeRange(trip: Pick<Trip, "gradeMin" | "gradeMax">) {
+  if (trip.gradeMin && trip.gradeMax) {
+    return trip.gradeMin === trip.gradeMax ? String(trip.gradeMin) : `${trip.gradeMin}–${trip.gradeMax}`;
+  }
+  if (trip.gradeMin) return String(trip.gradeMin);
+  if (trip.gradeMax) return String(trip.gradeMax);
+  return null;
+}
+
+export function formatGrades(trip: Pick<Trip, "gradeMin" | "gradeMax">) {
+  const range = gradeRange(trip);
+  if (!range) return null;
+  if (trip.gradeMin && trip.gradeMax && trip.gradeMin !== trip.gradeMax) return `Entering Grades ${range}`;
+  return `Entering Grade ${range}`;
+}
+
+export function enteringGradeLabel(grade: string) {
+  const n = Number(grade);
+  if (!Number.isInteger(n) || n < 1) return `Entering grade ${grade}`;
+  const suffix = n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th";
+  return `Entering ${n}${suffix}`;
+}
+
 export function ageRange(trip: Pick<Trip, "ageMin" | "ageMax" | "ageGroups">) {
   if (trip.ageGroups?.length) return trip.ageGroups.map((group) => `${group.min}–${group.max}`).join(" and ");
   if (trip.ageMin && trip.ageMax) return `${trip.ageMin}–${trip.ageMax}`;
   return null;
 }
 
-export function formatAges(trip: Pick<Trip, "ageMin" | "ageMax" | "ageGroups">) {
-  const range = ageRange(trip);
-  return range ? `Ages ${range}` : null;
+export function formatAges(trip: Pick<Trip, "ageMin" | "ageMax" | "ageGroups" | "gradeMin" | "gradeMax">) {
+  return formatGrades(trip);
 }
 
 export function priceLabel(trip: Trip) {

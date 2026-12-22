@@ -6,8 +6,10 @@
 		<footer class="mt-20 border-t border-line bg-forest text-paper">
 			<div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-6">
 				<div>
-					<img src="<?php echo esc_url(get_theme_file_uri('assets/logo.webp')); ?>" alt="" class="h-16 w-16 rounded-full object-cover" />
-					<p class="mt-4 font-serif text-2xl">Lasting Adventures</p>
+					<a href="<?php echo esc_url(home_url('/')); ?>" aria-label="Lasting Adventures" class="inline-block">
+						<img src="<?php echo esc_url(get_theme_file_uri('assets/logo.webp')); ?>" alt="" class="h-16 w-16 rounded-full object-cover" />
+						<p class="mt-4 font-serif text-2xl">Lasting Adventures</p>
+					</a>
 					<?php if ($org) : ?>
 						<p class="mt-3 text-sm leading-relaxed text-paper/80"><?php echo esc_html($org['nonprofit']); ?>. Guiding national parks since <?php echo esc_html((string) $org['founded']); ?>.</p>
 						<p class="mt-4 text-sm leading-relaxed text-paper/80">
@@ -53,7 +55,7 @@
 				<div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs leading-relaxed text-paper/70 lg:px-6">
 					<?php if ($org) : ?><p><?php echo esc_html($org['permitLine']); ?></p><?php endif; ?>
 					<p class="flex flex-wrap gap-x-4 gap-y-2">
-						<span>© <?php echo esc_html(gmdate('Y')); ?> Lasting Adventures</span>
+						<span>© <?php echo esc_html((string) max((int) gmdate('Y'), 2027)); ?> Lasting Adventures</span>
 						<a href="<?php echo esc_url(home_url('/about-lasting-adventures/privacy-policy/')); ?>" class="hover:underline">Privacy</a>
 						<a href="<?php echo esc_url(home_url('/about-lasting-adventures/terms-of-service/')); ?>" class="hover:underline">Terms</a>
 						<a href="<?php echo esc_url(home_url('/about-lasting-adventures/cookie-policy/')); ?>" class="hover:underline">Cookies</a>

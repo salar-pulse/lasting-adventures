@@ -36,7 +36,7 @@ function terms(value: string) {
 }
 
 function tripLine(trip: Trip) {
-  const ages = formatAges(trip)?.toLowerCase() ?? "ages not listed";
+  const ages = formatAges(trip)?.toLowerCase() ?? "entering grades not listed";
   const audience = trip.audience.map((id: Audience) => audienceLabel[id]).join(", ") || "not listed";
   const book = trip.xolaId || trip.xolaOptions?.length ? "book in checkout" : trip.booking === "private" ? "private, office quotes" : "request dates";
   return [
@@ -100,13 +100,13 @@ export function guideMaterial(question: string, pagePath: string) {
     org.permitLine,
     org.reviews,
     ...bookingPolicies.map((policy) => `${policy.title}: ${policy.text}`),
-    "Do not invent departure dates, coupon codes, permit guarantees, ages, or prices that are not in this catalog.",
+    "Do not invent departure dates, coupon codes, permit guarantees, entering grades, ages, or prices that are not in this catalog.",
     "Only recommend trips listed under TRIPS. Pages left out of the studio knowledge list are not available.",
     "",
     "HOW PEOPLE FIND A TRIP",
-    "Find a trip is at /trip-finder/. The page title is Help me find my next adventure. The intro is: Where you want to go, what you want to do, how long you have, and who’s coming.",
-    "The questions are: Where do you want to go? What kind of adventure? How many days do you have? Who is coming? Youth camps then ask age and backpacking experience. Back returns to an earlier question and clears every answer after it, so a later choice no longer greys out the options. Start over sits to the left of See trips from the second question on, including the last question. It is not on the first question. It clears every answer and returns to the first question with nothing selected.",
-    "Each choice shows the name and a short note on the left and the trip count on the right. Two choices sit on a row. See trips stays in the footer on every question, including the last, and opens the matching trips after a short pause. There is no Skip to filters link.",
+    "Find a trip is at /trip-finder/. The page title is Help me find my next adventure. The intro is: Where you want to go, what you want to do, and how long you have.",
+    "The questions are: Where do you want to go? What kind of adventure? How many days do you have? What kind of adventure includes Female-only adventures. Youth camps then ask the grade the student will be entering in the fall and backpacking experience. Grade levels refer to the school year participants will be entering in the fall following their summer adventure. Age requirements may also apply. Back returns to an earlier question and clears every answer after it, so a later choice no longer greys out the options. Start over sits next to Back from the second question on, including the last question. See trips is 25 percent larger than Back. It is not on the first question. It clears every answer and returns to the first question with nothing selected.",
+    "Each choice shows the name and a short note on the left and the trip count on the right. Two choices sit on a row. See trips stays in the footer on every question, including the last, and opens the matching trips after a short pause. On the last question, choosing an answer turns See trips gold and pulses it so it is ready to open. There is no Skip to filters link.",
     "The homepage search keeps a live trip count inside the field, as a number over the word trips, with the Search button in that same field. A phrase that matches a trip in full is shown on its own. When no trip contains every word, the search keeps the trips that share the most words it recognizes, so Half Dome Overnight still lists the Half Dome trips. Quick search covers Yosemite, Olympic, Youth camps, Day hikes, Half Dome, and Families. Beside the search, a gold callout labeled Walk-through says Help me find my next adventure and opens the step-by-step trip finder. That phrase is only for the walk-through.",
     "Do not tell anyone to use a trip wizard, to skip to filters, or to tick Half Dome only in advanced search. Half Dome trips are still in the catalog, on trip pages, and on the Half Dome quick search.",
     "Matching trips can be shown 3 across or 1 per row. After the questions, the answers sit in a white bar and Start over is a button on the right.",

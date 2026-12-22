@@ -8,7 +8,7 @@ import { formatHubBody } from "@/lib/format-hub";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const beforeYouBook: { test: RegExp; group: RegExp; lane: string; label: string; note: string }[] = [
-  { test: /who can go/i, group: /youth/i, lane: "Youth camps", label: "Grade fit", note: "Ages 11–18, grouped by age" },
+  { test: /who can go/i, group: /youth/i, lane: "Youth camps", label: "Grade fit", note: "Entering grades 6–12" },
   { test: /what gear/i, group: /youth/i, lane: "Youth camps", label: "Camp gear", note: "What to pack, and what we lend" },
   { test: /what time and where do we meet/i, group: /youth/i, lane: "Youth camps", label: "Drop-off and pickup", note: "Where to meet, and Friday pickup" },
   { test: /transportation provided/i, group: /youth/i, lane: "Youth camps", label: "Shuttles", note: "Airport rides into the parks" },

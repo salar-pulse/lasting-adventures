@@ -75,7 +75,7 @@ export function defaultHomeSections(settings: HomepageSettings, tripIds: string[
       hidden: true,
       type: "wizard",
       title: "Help me find my next adventure.",
-      text: "Where you want to go, the kind of trip, how long you have, and who’s coming.",
+      text: "Where you want to go, the kind of trip, and how long you have.",
       primaryLabel: "Help me find my next adventure",
       primaryHref: "/trip-finder/",
       secondaryLabel: "Ask the guide",
@@ -315,7 +315,7 @@ export function blankHomeSection(type: HomeSection["type"], alertId = ""): HomeS
   if (type === "tiles") return { id, hidden: false, type, tiles: [{ eyebrow: "New", title: "New tile", text: "A short sentence.", href: "/trip-finder/", image: "" }] };
   if (type === "feature") return { id, hidden: false, type, feature: { ...base.feature, enabled: true, eyebrow: "New", title: "New feature", text: "A short sentence.", links: [{ label: "Learn more", href: "/trip-finder/" }] } };
   if (type === "parks") return { id, hidden: false, type, title: "Parks", text: "" };
-  if (type === "wizard") return { id, hidden: false, type, title: "Help me find my next adventure.", text: "Where you want to go, what you want to do, how long you have, and who’s coming.", primaryLabel: "Help me find my next adventure", primaryHref: "/trip-finder/", secondaryLabel: "Ask the guide" };
+  if (type === "wizard") return { id, hidden: false, type, title: "Help me find my next adventure.", text: "Where you want to go, what you want to do, and how long you have.", primaryLabel: "Help me find my next adventure", primaryHref: "/trip-finder/", secondaryLabel: "Ask the guide" };
   if (type === "reviews") return { id, hidden: false, type };
   if (type === "story") return { id, hidden: false, type, story: base.story };
   return { id, hidden: false, type: "text", eyebrow: "", title: "New section", text: "", linkLabel: "", linkHref: "" };

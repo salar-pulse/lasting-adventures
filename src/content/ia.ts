@@ -45,8 +45,9 @@ export const IA_SECTIONS: Record<IaSectionId, IaSection> = {
     items: [
       { id: "Backpacking", label: "Backpacking", href: "/guided-backpacking-trips" },
       { id: "Day Hikes", label: "Day Hikes", href: "/guided-day-hikes" },
-      { id: "Youth Camps", label: "Youth Camps", href: "/outdoor-summer-camps" },
       { id: "Private & Group", label: "Private & Group", href: "/private-group-trips" },
+      { id: "Women's Adventures", label: "Women's Adventures", href: "/womens-adventures" },
+      { id: "Youth Camps", label: "Youth Camps", href: "/outdoor-summer-camps" },
       { id: "View All Trips", label: "View All Trips", href: "/trip-finder" },
       { id: "Camping & lodging packages", label: "Camping & lodging packages", filter: true },
       { id: "Winter", label: "Winter", filter: true, href: "/yosemite-national-park-guide-service/winter-adventures" },
@@ -60,11 +61,11 @@ export const IA_SECTIONS: Record<IaSectionId, IaSection> = {
     href: "/parks",
     items: [
       { id: "All parks", label: "All parks", href: "/parks" },
-      { id: "Yosemite", label: "Yosemite", href: "/yosemite-national-park-guide-service" },
-      { id: "Olympic", label: "Olympic", href: "/olympic-national-park-guide-service" },
-      { id: "Sequoia–Kings Canyon", label: "Sequoia–Kings Canyon", href: "/sequoia-national-park-guide-service" },
       { id: "Joshua Tree", label: "Joshua Tree", href: "/joshua-tree-national-park-guide-service" },
       { id: "Lassen Volcanic", label: "Lassen Volcanic", href: "/lassen-volcanic-national-park-guide-service" },
+      { id: "Olympic", label: "Olympic", href: "/olympic-national-park-guide-service" },
+      { id: "Sequoia–Kings Canyon", label: "Sequoia–Kings Canyon", href: "/sequoia-national-park-guide-service" },
+      { id: "Yosemite", label: "Yosemite", href: "/yosemite-national-park-guide-service" },
     ],
   },
   youth: {
@@ -73,7 +74,7 @@ export const IA_SECTIONS: Record<IaSectionId, IaSection> = {
     tag: "the parent's door",
     href: "/outdoor-summer-camps",
     items: [
-      { id: "Camps by Age", label: "Camps by Age", href: "/outdoor-summer-camps/camps-by-age" },
+      { id: "Camps by Age", label: "Camps by Grade", href: "/outdoor-summer-camps/camps-by-age" },
       { id: "Camps by Park", label: "Camps by Park", href: "/outdoor-summer-camps" },
       { id: "Schools & Outdoor Ed", label: "Schools & Outdoor Ed", href: "/outdoor-education-programs" },
       { id: "Scout Trips", label: "Scout Trips", href: "/outdoor-summer-camps/boy-girl-scout-trips" },
@@ -82,7 +83,7 @@ export const IA_SECTIONS: Record<IaSectionId, IaSection> = {
   },
   plan: {
     id: "plan",
-    name: "Plan Your Trip",
+    name: "Plan Your Visit",
     tag: "everything else you need",
     href: "/resources",
     items: [
@@ -90,7 +91,8 @@ export const IA_SECTIONS: Record<IaSectionId, IaSection> = {
       { id: "Gear & Packing", label: "Gear & Packing", href: "/resources/equipment-lists" },
       { id: "Meeting locations", label: "Meeting locations", href: "/resources/frequent-meeting-locations" },
       { id: "Permits", label: "Permits", href: "/resources/permits" },
-      { id: "FAQs & Policies", label: "FAQs & Policies" },
+      { id: "Resources", label: "Resources", href: "/resources" },
+      { id: "Policies", label: "Policies" },
     ],
   },
   about: {
@@ -99,15 +101,15 @@ export const IA_SECTIONS: Record<IaSectionId, IaSection> = {
     tag: "who you are trusting",
     href: "/about-lasting-adventures",
     items: [
-      { id: "Our Story", label: "Our Story", href: "/about-lasting-adventures" },
-      { id: "Our Guides", label: "Our Guides", href: "/about-lasting-adventures/meet-our-team" },
-      { id: "Reviews", label: "Reviews", href: "/about-lasting-adventures/top-rated-backpacking-guide-service-reviews" },
-      { id: "Nonprofit Mission", label: "Nonprofit Mission", href: "/about-lasting-adventures/our-mission" },
-      { id: "Partners", label: "Partners", href: "/about-lasting-adventures/partners-in-adventure-sponsors" },
-      { id: "Work With Us", label: "Work With Us", href: "/about-lasting-adventures/lasting-adventures-employment" },
       { id: "Field Guide", label: "Blogs", href: "/blog" },
-      { id: "FAQs", label: "FAQs", href: "/resources/faq" },
       { id: "Contact", label: "Contact", href: "/about-lasting-adventures/contact" },
+      { id: "FAQs", label: "FAQs", href: "/resources/faq" },
+      { id: "Nonprofit Mission", label: "Nonprofit Mission", href: "/about-lasting-adventures/our-mission" },
+      { id: "Our Guides", label: "Our Guides", href: "/about-lasting-adventures/meet-our-team" },
+      { id: "Our Story", label: "Our Story", href: "/about-lasting-adventures" },
+      { id: "Partners", label: "Partners", href: "/about-lasting-adventures/partners-in-adventure-sponsors" },
+      { id: "Reviews", label: "Reviews", href: "/about-lasting-adventures/top-rated-backpacking-guide-service-reviews" },
+      { id: "Work With Us", label: "Work With Us", href: "/about-lasting-adventures/lasting-adventures-employment" },
     ],
   },
   util: {
@@ -199,8 +201,8 @@ export function headerNav(): HeaderEntry[] {
       label: "Youth & Groups",
       href: "/outdoor-summer-camps/",
       children: [
-        { label: "Youth Summer Camps", href: "/outdoor-summer-camps/" },
         { label: "School & Group Programs", href: "/outdoor-education-programs/" },
+        { label: "Youth Summer Camps", href: "/outdoor-summer-camps/" },
       ],
     },
     group("plan", "Plan Your Visit"),

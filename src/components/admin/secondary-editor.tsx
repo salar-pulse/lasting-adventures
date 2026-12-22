@@ -260,6 +260,12 @@ export function SecondaryEditor({
         <Field label="Title">
           <input value={page.waysTitle} onChange={(event) => set("waysTitle", event.target.value)} className={fieldClass} />
         </Field>
+        <Field label="Layout">
+          <select value={page.waysLayout === "calendar" ? "calendar" : "cards"} onChange={(event) => set("waysLayout", event.target.value === "calendar" ? "calendar" : "cards")} className={fieldClass}>
+            <option value="cards">Photo cards</option>
+            <option value="calendar">Calendar</option>
+          </select>
+        </Field>
         {page.ways.map((tile, index) => (
           <WayFields
             key={`${tile.title}-${index}`}
@@ -500,6 +506,91 @@ function NoteFields({
       <Field label="Text" tip="Leave a blank line between paragraphs.">
         <textarea value={note.text} onChange={(event) => onChange({ ...note, text: event.target.value })} rows={8} className={fieldClass} />
       </Field>
+      {(note.items ?? []).map((item, index) => (
+        <div key={`${item.title}-${index}`} className="grid gap-3 rounded-2xl border border-line p-3">
+          <Field label="List title">
+            <input
+              value={item.title}
+              onChange={(event) =>
+                onChange({
+                  ...note,
+                  items: (note.items ?? []).map((entry, entryIndex) => (entryIndex === index ? { ...entry, title: event.target.value } : entry)),
+                })
+              }
+              className={fieldClass}
+            />
+          </Field>
+          <Field label="List text">
+            <textarea
+              value={item.text}
+              onChange={(event) =>
+                onChange({
+                  ...note,
+                  items: (note.items ?? []).map((entry, entryIndex) => (entryIndex === index ? { ...entry, text: event.target.value } : entry)),
+                })
+              }
+              rows={4}
+              className={fieldClass}
+            />
+          </Field>
+          <ControlButton
+            label="Remove"
+            name="remove"
+            onClick={() => onChange({ ...note, items: (note.items ?? []).filter((_, entryIndex) => entryIndex !== index) })}
+          />
+        </div>
+      ))}
+      <button type="button" className="text-sm font-semibold text-pine" onClick={() => onChange({ ...note, items: [...(note.items ?? []), { title: "", text: "" }] })}>
+        Add a list item
+      </button>
+      {(note.rows ?? []).map((row, index) => (
+        <div key={`${row.label}-${index}`} className="grid gap-3 rounded-2xl border border-line p-3">
+          <Field label="Row label">
+            <input
+              value={row.label}
+              onChange={(event) =>
+                onChange({
+                  ...note,
+                  rows: (note.rows ?? []).map((entry, entryIndex) => (entryIndex === index ? { ...entry, label: event.target.value } : entry)),
+                })
+              }
+              className={fieldClass}
+            />
+          </Field>
+          <Field label="Row value">
+            <input
+              value={row.value}
+              onChange={(event) =>
+                onChange({
+                  ...note,
+                  rows: (note.rows ?? []).map((entry, entryIndex) => (entryIndex === index ? { ...entry, value: event.target.value } : entry)),
+                })
+              }
+              className={fieldClass}
+            />
+          </Field>
+          <Field label="Row link">
+            <input
+              value={row.href ?? ""}
+              onChange={(event) =>
+                onChange({
+                  ...note,
+                  rows: (note.rows ?? []).map((entry, entryIndex) => (entryIndex === index ? { ...entry, href: event.target.value } : entry)),
+                })
+              }
+              className={fieldClass}
+            />
+          </Field>
+          <ControlButton
+            label="Remove"
+            name="remove"
+            onClick={() => onChange({ ...note, rows: (note.rows ?? []).filter((_, entryIndex) => entryIndex !== index) })}
+          />
+        </div>
+      ))}
+      <button type="button" className="text-sm font-semibold text-pine" onClick={() => onChange({ ...note, rows: [...(note.rows ?? []), { label: "", value: "" }] })}>
+        Add a table row
+      </button>
       <PhotoField label="Photo" value={note.image} media={media} onChange={(image) => onChange({ ...note, image })} />
       <Field label="Photo description">
         <input value={note.imageAlt} onChange={(event) => onChange({ ...note, imageAlt: event.target.value })} className={fieldClass} />

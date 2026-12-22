@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
   return pageMetadata({
     title: "Find a Trip",
     description:
-      "Search every Lasting Adventures backpacking trip, day hike, youth camp, and winter tour by park, length, difficulty, and who is going.",
+      "Search every Lasting Adventures backpacking trip, day hike, youth camp, and winter tour by park, kind of trip, and length.",
     path: "/trip-finder",
   });
 }
@@ -61,7 +61,7 @@ export default async function TripFinderPage({
       <p className="text-xs uppercase tracking-[0.16em] text-moss">Trip finder</p>
       <h1 className="mt-2 max-w-3xl font-serif text-4xl tracking-tight text-forest sm:text-5xl">Help me find my next adventure.</h1>
       <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
-        Where you want to go, what you want to do, how long you have, and who’s coming.
+        Where you want to go, what you want to do, and how long you have.
       </p>
       <PageAlerts path="/trip-finder" />
       <div className="mt-8">

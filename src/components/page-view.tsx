@@ -1,3 +1,4 @@
+import { PageAside } from "@/components/page-aside";
 import { PageAlerts } from "@/components/page-alerts";
 import { Accordion } from "@/components/controls";
 import { Icon } from "@/components/icon";
@@ -11,7 +12,7 @@ import { MeetingLocations } from "@/components/meeting-locations";
 import { PartnersPage } from "@/components/partners-page";
 import { TeamPage } from "@/components/team-page";
 import { DifficultyTabs } from "@/components/difficulty-tabs";
-import { PackageCard } from "@/components/package-card";
+import { TripCardGrid } from "@/components/trip-card-list";
 import { OrgProgramGrid, OrgProgramPhotos } from "@/components/org-programs";
 import { orgProgramByPath } from "@/content/org-site";
 import { RequestForm } from "@/components/request-form";
@@ -37,7 +38,8 @@ export function PageView({ page, initialTripId }: { page: PageDef; initialTripId
   const journalLanding = page.path === "/blog";
   const aboutHome = page.path === "/about-lasting-adventures";
   const meeting = page.path === "/resources/frequent-meeting-locations";
-  const wide = journalLanding || aboutHome || meeting;
+  const faqPage = page.path === "/resources/faq";
+  const wide = journalLanding || aboutHome || meeting || faqPage;
   const crumbs = [
     { href: "/", label: "Home" },
     { href: `${page.path}/`, label: page.title },
@@ -94,34 +96,7 @@ export function PageView({ page, initialTripId }: { page: PageDef; initialTripId
           ) : null}
           {aboutHome ? <AboutMore org={org} /> : null}
         </div>
-        {wide ? null : (
-          <aside className="z-10 h-fit rounded-3xl bg-forest p-5 text-paper lg:sticky lg:top-[calc(var(--site-header,6.5rem)+1rem)]">
-            <p className="text-xs uppercase tracking-[0.16em] text-gold">Office</p>
-            <p className="mt-3 font-serif text-3xl">{org.phoneDisplay}</p>
-            <a href={`mailto:${org.email}`} className="mt-2 block text-sm text-paper/80 hover:underline">
-              {org.email}
-            </a>
-            <p className="mt-3 text-sm text-paper/80">
-              {org.street}
-              <br />
-              {org.locality}, {org.region} {org.postalCode}
-            </p>
-            {nonprofit ? (
-              <div className="mt-5 flex flex-col gap-2">
-                <Link href="/scholarships/" className="inline-flex justify-center rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink">
-                  Scholarships
-                </Link>
-                <Link href="/donate/" className="inline-flex justify-center rounded-full border border-paper/30 px-4 py-2 text-sm font-semibold text-paper">
-                  Donate
-                </Link>
-              </div>
-            ) : (
-              <Link href="/trip-finder/" className="mt-5 inline-flex rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink">
-                Find a trip
-              </Link>
-            )}
-          </aside>
-        )}
+        {wide ? null : <PageAside />}
       </div>
       {page.path === "/blog" ? <JournalIndex /> : null}
     </div>
@@ -204,13 +179,7 @@ function ProgramCatalog({ page }: { page: PageDef }) {
   if (trips.length === 0) {
     return <p className="mt-8 text-muted">Dates for this program are set with the office.</p>;
   }
-  return (
-    <div className="mt-8 grid gap-4">
-      {trips.map((trip) => (
-        <PackageCard key={trip.id} trip={trip} seller={org.xolaSeller} />
-      ))}
-    </div>
-  );
+  return <TripCardGrid trips={trips} seller={org.xolaSeller} initial="wide" className="mt-8" />;
 }
 
 function FaqList({ faqs }: { faqs: { question: string; answer: string }[] }) {

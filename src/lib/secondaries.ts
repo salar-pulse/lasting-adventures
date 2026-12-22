@@ -12,6 +12,8 @@ import type {
   SecondaryHidden,
   SecondaryLink,
   SecondaryNote,
+  SecondaryNoteItem,
+  SecondaryNoteRow,
   SecondaryReason,
   SecondaryTile,
 } from "@/lib/secondary-types";
@@ -25,6 +27,8 @@ export type {
   SecondaryHidden,
   SecondaryLink,
   SecondaryNote,
+  SecondaryNoteItem,
+  SecondaryNoteRow,
   SecondaryReason,
   SecondaryTile,
 };
@@ -400,6 +404,98 @@ const seedSecondaries: SecondaryDef[] = [
       linkLabel: "Scholarships",
     },
   },
+  {
+    path: "/womens-adventures",
+    eyebrow: "Women's Adventures",
+    title: "Women's Adventures",
+    text: "Empower Your Journey: All-Female Backpacking and Hiking Trips",
+    image: "/pictures/2024-02-womens-outdoor-trips.jpg",
+    imageAlt: "Women on a Lasting Adventures outdoor trip",
+    facts: [],
+    intro: {
+      kicker: "Women's Adventures",
+      title: "Empower Your Journey: All-Female Backpacking and Hiking Trips",
+      text: "At Lasting Adventures, we believe that the great outdoors is for everyone, and we are excited to offer an exclusive space for women who seek the camaraderie and empowerment that comes with shared outdoor experiences. Our Women-Only Backpacking and Hiking Trips are designed to create lasting memories, forge connections, and celebrate the strength and spirit of adventurous women.",
+    },
+    notes: [
+      {
+        kicker: "Women's Adventures",
+        title: "Women's Adventures",
+        text: "Our women-only trips are more than just outdoor adventures; they are a celebration of strength, resilience, and the unyielding spirit of women. Join us to connect with like-minded individuals, build lasting friendships, and experience the transformative power of nature.",
+        image: "/pictures/2024-02-womens-backpacking-trips-8.jpg",
+        imageAlt: "Women backpacking together",
+      },
+      {
+        kicker: "Women Exclusive Dates",
+        title: "Women Exclusive Dates",
+        text: "",
+        image: "",
+        imageAlt: "",
+        rows: [
+          { label: "Yosemite Yoga Retreat", value: "5/29-5-31, 7/10-7/12, 8/21-8/23, 9/18-9/20", href: "/yosemite-national-park-guide-service/backpacking-trips/yosemite-yoga-retreat/" },
+          { label: "Glacier Point to Half Dome", value: "7/2-7/5", href: "/yosemite-national-park-guide-service/backpacking-trips/glacier-point-to-half-dome/" },
+          { label: "Hoh Rainforest and the Blue Glacier", value: "7/5-7/9", href: "/olympic-national-park-guide-service/backpacking-trips/hoh-rainforest-and-the-blue-glacier/" },
+          { label: "Yosemite Icons Backpacking", value: "7/31 - 8/4", href: "/yosemite-national-park-guide-service/backpacking-trips/yosemite-icons-backpacking/" },
+          { label: "May Lake to Snow Creek", value: "8/24-8/27", href: "/yosemite-national-park-guide-service/backpacking-trips/may-lake-to-snow-creek/" },
+          { label: "The North Coast", value: "", href: "/olympic-national-park-guide-service/backpacking-trips/north-coast-backpack-trip/" },
+          { label: "Yosemite Classic Camping/Hiking", value: "9/21-9/25", href: "/yosemite-national-park-classic-camping/yosemite-classic-camping-hiking/" },
+        ],
+      },
+      {
+        kicker: "Women's Adventures",
+        title: "Women's Adventure Trip Highlights",
+        text: "",
+        image: "",
+        imageAlt: "",
+        items: [
+          {
+            title: "1. Empowered Exploration:",
+            text: "Our women-only trips provide a supportive environment for women of all ages and experience levels. Whether you're a seasoned hiker or a first-time backpacker, our experienced guides are here to ensure you feel confident and empowered throughout your journey.",
+          },
+          {
+            title: "2. Expert Guides:",
+            text: "Led by knowledgeable and passionate female guides, our trips offer expert insights, hands-on skills training, and a wealth of information about the flora, fauna, and history of the areas we explore.",
+          },
+          {
+            title: "3. Build Lasting Connections:",
+            text: "Forge meaningful connections with other women who share your love for adventure. Our trips foster a sense of community and camaraderie that extends beyond the trail, creating friendships that can last a lifetime.",
+          },
+          {
+            title: "4. Customized Itineraries:",
+            text: "Tailored to the preferences and abilities of our diverse group of participants, our itineraries include a variety of hikes, backpacking routes, and outdoor activities. Choose the adventure that suits your spirit, from challenging summit climbs to leisurely nature walks.",
+          },
+        ],
+      },
+    ],
+    waysTitle: "",
+    ways: [],
+    listTitle: "Women's Adventures",
+    reasonsKicker: "",
+    reasonsTitle: "",
+    reasonsText: "",
+    reasons: [],
+    feature: {
+      eyebrow: "Young women",
+      title: "All-Female Summer Camp Programs for Young Women in Yosemite & Olympic National Parks",
+      text: "Our Young Women's Backpacking Summer Camp Adventure Programs are aimed at instilling confidence and leadership skills in the next generation of female adventurers! These unique girls summer camps for students entering grades 9–12 are led by our top female guides and focus on showing young women their true potential in both an outdoor setting and in their day-to-day lives, while teaching the practical skills of backpacking and outdoor safety. Our all-girls summer camp programs are offered in Yosemite and Olympic National Parks as either a 6-day and 13-day backpacking trip.",
+      image: "/pictures/2019-03-yosemite-young-women-adventure-camp-5.jpg",
+      imageAlt: "Young women on a Yosemite adventure camp",
+      links: [{ label: "Learn More", href: "/young-womens-summer-camps/" }],
+    },
+    faqsTitle: "Questions",
+    faqs: [],
+    quote: { text: "", who: "" },
+    story: {
+      kicker: "Request a trip",
+      title: "Not seeing the trip or dates that work best for you or your group?",
+      text: "Use the form below to tell us what you have in mind, and we'll help you explore other options for your all-women's adventure.",
+      image: "/pictures/2024-02-womens-backpacking-camping-trips-4.jpg",
+      imageAlt: "Women on a backpacking and camping trip",
+      href: "https://docs.google.com/forms/d/e/1FAIpQLScR20Gm-UfhbH16n5nDZCpJGnEhwyMnsBSXZm-4MNrjYp9TNQ/viewform",
+      linkLabel: "Request a Women's Trip",
+    },
+    hidden: { facts: true, ways: true, reasons: true, faqs: true, quote: true },
+  },
 ];
 
 function text(value: unknown) {
@@ -446,14 +542,52 @@ function reason(value: unknown): SecondaryReason | null {
   return { title, text: text(record.text) };
 }
 
+function noteItem(value: unknown): SecondaryNoteItem | null {
+  if (!value || typeof value !== "object") return null;
+  const record = value as { title?: unknown; text?: unknown };
+  const title = text(record.title);
+  const body = text(record.text);
+  if (!title && !body) return null;
+  return { title, text: body };
+}
+
+function noteRow(value: unknown): SecondaryNoteRow | null {
+  if (!value || typeof value !== "object") return null;
+  const record = value as { label?: unknown; value?: unknown; href?: unknown };
+  const label = text(record.label);
+  const amount = text(record.value);
+  if (!label && !amount) return null;
+  const href = text(record.href);
+  return href ? { label, value: amount, href } : { label, value: amount };
+}
+
 function note(value: unknown): SecondaryNote | null {
   if (!value || typeof value !== "object") return null;
-  const record = value as { kicker?: unknown; title?: unknown; text?: unknown; paragraphs?: unknown; image?: unknown; imageAlt?: unknown };
+  const record = value as {
+    kicker?: unknown;
+    title?: unknown;
+    text?: unknown;
+    paragraphs?: unknown;
+    image?: unknown;
+    imageAlt?: unknown;
+    items?: unknown;
+    rows?: unknown;
+  };
   const title = text(record.title);
   const paragraphs = Array.isArray(record.paragraphs) ? record.paragraphs.map(text).filter(Boolean) : [];
   const body = text(record.text) || paragraphs.join("\n\n");
-  if (!title && !body) return null;
-  return { kicker: text(record.kicker), title, text: body, image: text(record.image), imageAlt: text(record.imageAlt) };
+  const items = Array.isArray(record.items) ? record.items.map(noteItem).filter((item): item is SecondaryNoteItem => Boolean(item)) : [];
+  const rows = Array.isArray(record.rows) ? record.rows.map(noteRow).filter((item): item is SecondaryNoteRow => Boolean(item)) : [];
+  if (!title && !body && items.length === 0 && rows.length === 0) return null;
+  return {
+    kicker: text(record.kicker),
+    title,
+    text: body,
+    image: text(record.image),
+    imageAlt: text(record.imageAlt),
+    ...(items.length > 0 ? { items } : {}),
+    ...(rows.length > 0 ? { rows } : {}),
+  };
 }
 
 function faq(value: unknown): SecondaryFaq | null {
@@ -514,6 +648,7 @@ export function parseSecondary(value: unknown, path: string): SecondaryDef | nul
     },
     notes: Array.isArray(record.notes) ? record.notes.map(note).filter((item): item is SecondaryNote => Boolean(item)) : [],
     waysTitle: typeof record.waysTitle === "string" ? text(record.waysTitle) : "Ways in",
+    waysLayout: record.waysLayout === "calendar" ? "calendar" : "cards",
     ways: Array.isArray(record.ways) ? record.ways.map(tile).filter((item): item is SecondaryTile => Boolean(item)) : [],
     listTitle: typeof record.listTitle === "string" ? text(record.listTitle) : "The trips",
     reasonsKicker: text(record.reasonsKicker),

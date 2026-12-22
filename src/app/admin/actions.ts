@@ -204,6 +204,8 @@ export async function saveTripAction(_state: FormState, formData: FormData): Pro
   const priceFrom = optionalInt(text(formData, "priceFrom"));
   const ageMin = optionalInt(text(formData, "ageMin"));
   const ageMax = optionalInt(text(formData, "ageMax"));
+  const gradeMin = optionalInt(text(formData, "gradeMin"));
+  const gradeMax = optionalInt(text(formData, "gradeMax"));
 
   if (!slug.test(id)) return { error: "The id is a short slug, like glacier-point-to-half-dome." };
   if (!pathPattern.test(path)) return { error: "The public address needs lowercase words separated by hyphens, starting with /." };
@@ -214,11 +216,14 @@ export async function saveTripAction(_state: FormState, formData: FormData): Pro
     return { error: "Park, type, booking, and status need a listed value." };
   }
   if (durationDays == null || durationDays < 1 || durationDays > 60) return { error: "Days needs a whole number from 1 to 60." };
-  if (durationMax === undefined || miles === undefined || priceFrom === undefined || ageMin === undefined || ageMax === undefined) {
-    return { error: "Days, miles, price, and ages need to be blank or a number. Leave price blank when the trip is quoted by request." };
+  if (durationMax === undefined || miles === undefined || priceFrom === undefined || ageMin === undefined || ageMax === undefined || gradeMin === undefined || gradeMax === undefined) {
+    return { error: "Days, miles, price, ages, and entering grades need to be blank or a number. Leave price blank when the trip is quoted by request." };
   }
   if (durationMax != null && durationMax < durationDays) return { error: "The longer length has to be at least the shorter one." };
   if (ageMin != null && ageMax != null && ageMax < ageMin) return { error: "The oldest age has to be at least the youngest." };
+  if (gradeMin != null && (gradeMin < 1 || gradeMin > 12)) return { error: "Entering grades need to be from 1 to 12." };
+  if (gradeMax != null && (gradeMax < 1 || gradeMax > 12)) return { error: "Entering grades need to be from 1 to 12." };
+  if (gradeMin != null && gradeMax != null && gradeMax < gradeMin) return { error: "The oldest entering grade has to be at least the youngest." };
   if (difficultyText && !difficultySet.has(difficultyText as Difficulty)) return { error: "Pick a difficulty from the list, or leave it unset." };
   if (areaText && !areas.has(areaText as Area)) return { error: "Pick a Yosemite area from the list, or leave it unset." };
 
@@ -262,6 +267,10 @@ export async function saveTripAction(_state: FormState, formData: FormData): Pro
   else delete trip.ageMin;
   if (ageMax != null) trip.ageMax = ageMax;
   else delete trip.ageMax;
+  if (gradeMin != null) trip.gradeMin = gradeMin;
+  else delete trip.gradeMin;
+  if (gradeMax != null) trip.gradeMax = gradeMax;
+  else delete trip.gradeMax;
   if (areaText) trip.area = areaText as Area;
   else delete trip.area;
   if (xolaId) {

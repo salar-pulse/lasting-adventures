@@ -705,6 +705,25 @@ details[open] > summary .chevron,
   animation: finder-progress 1.15s ease forwards;
 }
 
+@keyframes finder-ready {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(226 164 35 / 0.55);
+  }
+  45% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 12px rgb(226 164 35 / 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(226 164 35 / 0);
+  }
+}
+
+.finder-ready {
+  animation: finder-ready 0.7s ease 2;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .team-reel {
     overflow-x: auto;
@@ -719,7 +738,8 @@ details[open] > summary .chevron,
   }
 
   .finder-rise,
-  .finder-progress {
+  .finder-progress,
+  .finder-ready {
     animation: none;
   }
 }

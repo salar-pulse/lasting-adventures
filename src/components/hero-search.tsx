@@ -148,7 +148,7 @@ export function HeroSearch({ trips }: { trips: Trip[] }) {
     >
       <span className="text-xs font-semibold uppercase tracking-[0.16em]">Walk-through</span>
       <span className="mt-3 font-serif text-xl font-bold leading-tight tracking-tight">Help me find my next adventure</span>
-      <span className="mt-2 text-sm leading-snug">Four questions: where you want to go, the kind of trip, how long you have, and who’s coming.</span>
+      <span className="mt-2 text-sm leading-snug">Where you want to go, the kind of trip, and how long you have.</span>
       <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold">
         Start the guide
         <Icon name="chevron-right" className="h-4 w-4" />

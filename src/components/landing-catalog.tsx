@@ -3,7 +3,7 @@
 import { Icon } from "@/components/icon";
 import { TripFinder } from "@/components/trip-finder";
 import { destinations } from "@/content/site";
-import { audienceLabel, difficultyLabel } from "@/lib/format";
+import { audienceLabel, difficultyLabel, ENTERING_GRADES, enteringGradeLabel } from "@/lib/format";
 import { filterTrips } from "@/lib/query";
 import type { Audience, Difficulty, Filters, Trip } from "@/lib/types";
 import { createContext, useContext, useMemo, useState, type FormEvent, type ReactNode } from "react";
@@ -15,11 +15,10 @@ const lengths: { id: NonNullable<Filters["length"]>; label: string }[] = [
   { id: "5-7", label: "5–7 days" },
   { id: "8+", label: "8+ days" },
 ];
-const grades: { id: NonNullable<Filters["grade"]>; label: string }[] = [
-  { id: "11-13", label: "Ages 11–13" },
-  { id: "13-15", label: "Ages 13–15" },
-  { id: "14-18", label: "Ages 14–18" },
-];
+const grades: { id: NonNullable<Filters["grade"]>; label: string }[] = ENTERING_GRADES.map((grade) => ({
+  id: grade,
+  label: enteringGradeLabel(grade),
+}));
 
 type Catalog = {
   trips: Trip[];
@@ -183,8 +182,8 @@ export function LandingCatalogSearch() {
               </Field>
             ) : null}
             {gradeChoices.length > 1 ? (
-              <Field label="Ages" value={filters.grade ?? ""} onChange={(grade) => update({ grade: grade as Filters["grade"] })}>
-                <option value="">Any age</option>
+              <Field label="Entering grade" value={filters.grade ?? ""} onChange={(grade) => update({ grade: grade as Filters["grade"] })}>
+                <option value="">Any grade</option>
                 {gradeChoices.map((grade) => (
                   <option key={grade.id} value={grade.id}>
                     {grade.label}

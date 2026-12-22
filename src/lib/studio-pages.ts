@@ -7,7 +7,7 @@ import { activePages } from "@/lib/pages";
 import { isOrgSite } from "@/lib/site-mode";
 import { getBlogPost } from "@/lib/blog";
 import { composeBlogHtml } from "@/lib/blog-format";
-import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getPage, getPageLayout, inSitemap, isHidden, normalizePath } from "@/lib/cms";
+import { getAllTrips, getCollection, getLongformIndex, getLongformMeta, getPage, getPageLayout, inSitemap, isHidden, normalizePath, sitemapParent } from "@/lib/cms";
 import { readStore } from "@/lib/content-store";
 import { getLongformHtml, readSeedHtml } from "@/lib/longform";
 import { blocksToHtml, htmlHasWords, paragraphsToHtml } from "@/lib/rich-html";
@@ -85,12 +85,8 @@ function sectionFor(path: string) {
 }
 
 function parentPath(path: string, known: Set<string>) {
-  const parts = path.split("/").filter(Boolean);
-  for (let index = parts.length - 1; index >= 1; index -= 1) {
-    const candidate = `/${parts.slice(0, index).join("/")}`;
-    if (known.has(candidate)) return candidate;
-  }
-  return null;
+  const parent = sitemapParent(path, known);
+  return parent || null;
 }
 
 export function contentSections(): StudioSection[] {

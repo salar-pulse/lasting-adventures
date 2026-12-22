@@ -96,9 +96,11 @@ export function defaultIaForPath(path: string, trip?: Trip | null): { section: I
   ) {
     if (key.startsWith("/resources")) return { section: "plan", sub: "Meeting locations" };
   }
-  if (key === "/resources/permits" || key === "/resources/links") return { section: "plan", sub: "Permits" };
+  if (key === "/resources/permits") return { section: "plan", sub: "Permits" };
+  if (key === "/resources/links") return { section: "plan", sub: "Resources" };
   if (key === "/resources/faq") return { section: "about", sub: "FAQs" };
-  if (key.startsWith("/resources")) return { section: "plan", sub: "FAQs & Policies" };
+  if (key === "/resources") return { section: "plan", sub: "Resources" };
+  if (key.startsWith("/resources")) return { section: "plan", sub: "Policies" };
 
   if (key === "/about-lasting-adventures/meet-our-team") return { section: "about", sub: "Our Guides" };
   if (key.includes("reviews")) return { section: "about", sub: "Reviews" };
@@ -112,7 +114,8 @@ export function defaultIaForPath(path: string, trip?: Trip | null): { section: I
 
   if (key === "/guided-backpacking-trips" || key.includes("backpacking")) return { section: "trips", sub: "Backpacking" };
   if (key === "/guided-day-hikes" || key.includes("day-hike") || key.includes("day-hikes")) return { section: "trips", sub: "Day Hikes" };
-  if (key === "/family-adventures" || key === "/womens-adventures" || key.includes("family") || key.includes("womens")) {
+  if (key === "/womens-adventures") return { section: "trips", sub: "Women's Adventures" };
+  if (key === "/family-adventures" || key.includes("family") || key.includes("womens")) {
     return { section: "trips", sub: "Family & women's" };
   }
   if (key.includes("winter")) return { section: "trips", sub: "Winter" };
@@ -151,7 +154,7 @@ export function defaultIaForPath(path: string, trip?: Trip | null): { section: I
     if (hubs.has(key)) return { section: "dest", sub: park };
   }
 
-  return { section: "plan", sub: "FAQs & Policies" };
+  return { section: "plan", sub: "Policies" };
 }
 
 export function resolvePageIa(path: string, trip?: Trip | null): { section: IaSectionId; sub: string } {

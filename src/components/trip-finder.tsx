@@ -4,7 +4,7 @@ import { Icon, type IconName } from "@/components/icon";
 import { PackageCard } from "@/components/package-card";
 import { CardLayoutToggle, tileGridClass, useTileColumns } from "@/components/trip-card-list";
 import { destinations } from "@/content/site";
-import { audienceLabel, destinationShort, difficultyLabel, typeLabel } from "@/lib/format";
+import { audienceLabel, destinationShort, difficultyLabel, ENTERING_GRADES, enteringGradeLabel, GRADE_LEVEL_NOTE, typeLabel } from "@/lib/format";
 import { sentenceHeading } from "@/lib/heading";
 import { filterTrips } from "@/lib/query";
 import type { TripCardStyle } from "@/lib/home-sections";
@@ -31,7 +31,7 @@ const typeNote: Record<TripType, string> = {
   winter: "Snow-season days",
 };
 
-type StepKey = "where" | "type" | "length" | "who" | "grade" | "experience";
+type StepKey = "where" | "type" | "length" | "grade" | "experience";
 
 const steps: { key: StepKey; title: string; hint: string; icon: IconName }[] = [
   {
@@ -43,7 +43,7 @@ const steps: { key: StepKey; title: string; hint: string; icon: IconName }[] = [
   {
     key: "type",
     title: "What kind of adventure?",
-    hint: "Backpacking, a day hike, a youth camp, or a trip with a camp or lodge as the base.",
+    hint: "Backpacking, a day hike, a youth camp, female-only adventures, or a trip with a camp or lodge as the base.",
     icon: "route",
   },
   {
@@ -51,12 +51,6 @@ const steps: { key: StepKey; title: string; hint: string; icon: IconName }[] = [
     title: "How many days do you have?",
     hint: "A single day, a long weekend, a week, or longer.",
     icon: "calendar",
-  },
-  {
-    key: "who",
-    title: "Who is coming?",
-    hint: "",
-    icon: "people",
   },
 ];
 
@@ -80,8 +74,8 @@ function wizardSteps(filters: Filters) {
     },
     {
       key: "grade" as const,
-      title: "How old are they?",
-      hint: "Camps are grouped by age. A grade-by-grade list can replace these ranges when the office sends it.",
+      title: "What grade will they be entering?",
+      hint: GRADE_LEVEL_NOTE,
       icon: "people" as const,
     },
     {
@@ -335,6 +329,8 @@ function Guide({
   const current = flow[step] ?? flow[0];
   const options = optionsFor(current.key, trips, filters, picked);
   const extras = extraFilters(filters);
+  const ready = picked && step === flow.length - 1 && count > 0;
+  const seeButton = useRef<HTMLButtonElement>(null);
   const startOverButton = (
     <button
       type="button"
@@ -344,6 +340,14 @@ function Guide({
       Start over
     </button>
   );
+
+  useLayoutEffect(() => {
+    if (!ready) return;
+    const button = seeButton.current;
+    if (!button) return;
+    button.focus({ preventScroll: true });
+    button.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [ready]);
 
   return (
     <section className="rounded-3xl border border-line bg-card p-4 sm:p-6" aria-labelledby="finder-step-title">
@@ -355,7 +359,7 @@ function Guide({
           <li key={item.key} className="flex-1">
             <button
               type="button"
-              className={`h-1.5 w-full rounded-full ${index <= step ? "bg-forest" : "bg-line"}`}
+              className={`h-1.5 w-full rounded-full ${ready && index === step ? "bg-gold" : index <= step ? "bg-forest" : "bg-line"}`}
               aria-label={`${item.title}${index === step ? ", current step" : ""}`}
               aria-current={index === step ? "step" : undefined}
               disabled={index > step}
@@ -409,25 +413,30 @@ function Guide({
       </div>
       <div className="mt-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-forest disabled:opacity-40"
-            onClick={onBack}
-            disabled={step === 0}
-          >
-            Back
-          </button>
           <div className="flex flex-wrap items-center gap-3">
-            {step > 0 ? startOverButton : null}
             <button
               type="button"
-              className="rounded-full bg-forest px-4 py-2 text-sm font-semibold text-paper disabled:opacity-40"
-              onClick={onSee}
-              disabled={count === 0}
+              className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-forest disabled:opacity-40"
+              onClick={onBack}
+              disabled={step === 0}
             >
-              {count === 0 ? "No trips match yet" : `See ${count} ${count === 1 ? "trip" : "trips"}`}
+              Back
             </button>
+            {step > 0 ? startOverButton : null}
           </div>
+          <button
+            ref={seeButton}
+            type="button"
+            className={
+              ready
+                ? "finder-ready rounded-full bg-gold px-5 py-2.5 text-[17.5px] font-semibold text-ink hover:bg-[#efb43a] disabled:opacity-40"
+                : "rounded-full bg-forest px-5 py-2.5 text-[17.5px] font-semibold text-paper disabled:opacity-40"
+            }
+            onClick={onSee}
+            disabled={count === 0}
+          >
+            {count === 0 ? "No trips match yet" : `See ${count} ${count === 1 ? "trip" : "trips"}`}
+          </button>
         </div>
       </div>
     </section>
@@ -523,8 +532,9 @@ function LandingBar({
   const youth = trips.length > 0 && trips.every((trip) => trip.type === "youth-camp");
   const lengthChoices = (youth ? youthLengths : lengths).filter((length) => trips.some((trip) => tripHasLength(trip, length.id)));
   const levelChoices = levels.filter((level) => trips.some((trip) => trip.difficulty === level));
+  const gradeChoices = ENTERING_GRADES.filter((grade) => trips.some((trip) => filterTrips([trip], { grade }).length > 0));
   const halfDome = trips.some((trip) => trip.halfDome) && trips.some((trip) => !trip.halfDome);
-  const refining = Boolean(filters.q || filters.length || filters.difficulty || (halfDome && filters.halfDome) || (!lock.destination && filters.destination) || (!lock.type && filters.type) || (filters.sort && filters.sort !== "recommended"));
+  const refining = Boolean(filters.q || filters.length || filters.difficulty || filters.grade || (halfDome && filters.halfDome) || (!lock.destination && filters.destination) || (!lock.type && filters.type) || (filters.sort && filters.sort !== "recommended"));
   const [panel, setPanel] = useState<"browse" | "search">("browse");
   const catalog = heading === "Backpacking trips" ? "Backpacking Adventures" : heading;
 
@@ -623,6 +633,18 @@ function LandingBar({
               {levelChoices.map((level) => (
                 <option key={level} value={level}>
                   {difficultyLabel[level]}
+                </option>
+              ))}
+            </select>
+          </FilterField>
+        ) : null}
+        {gradeChoices.length > 1 ? (
+          <FilterField label="Entering grade">
+            <select aria-label="Entering grade" value={filters.grade ?? ""} onChange={(event) => update({ grade: event.target.value as Filters["grade"] })} className={fieldClass}>
+              <option value="">Any grade</option>
+              {gradeChoices.map((grade) => (
+                <option key={grade} value={grade}>
+                  {enteringGradeLabel(grade)}
                 </option>
               ))}
             </select>
@@ -792,6 +814,16 @@ function Advanced({
             </option>
           ))}
         </Select>
+        {trips.some((trip) => trip.gradeMin || trip.gradeMax) ? (
+          <Select label="Entering grade" value={filters.grade ?? ""} onChange={(grade) => update({ grade: grade as Filters["grade"] })}>
+            <option value="">Any grade</option>
+            {ENTERING_GRADES.map((grade) => (
+              <option key={grade} value={grade}>
+                {enteringGradeLabel(grade)}
+              </option>
+            ))}
+          </Select>
+        ) : null}
         <Select label="Sort" value={filters.sort ?? "recommended"} onChange={(sort) => update({ sort: sort as Filters["sort"] })}>
           <option value="recommended">Recommended</option>
           <option value="days-asc">Shortest first</option>
@@ -898,7 +930,7 @@ function Results({
         <div className="mt-4 rounded-3xl border border-dashed border-line bg-card px-6 py-10">
           <p className="font-serif text-2xl text-forest">Nothing matches yet.</p>
           <p className="mt-2 max-w-xl text-muted">
-            Broaden the park, the length, or who is coming. If a private group or a custom route would fit better, ask the office.
+            Broaden the park, the kind of trip, or the length. If a private group or a custom route would fit better, ask the office.
           </p>
           <div className="mt-4 flex flex-wrap gap-4">
             <button type="button" className="text-sm font-semibold text-forest underline" onClick={onClear}>
@@ -958,10 +990,11 @@ function optionsFor(key: StepKey, trips: Trip[], filters: Filters, picked: boole
     ];
   }
   if (key === "type") {
+    const femaleOnly = count({ type: "", audience: "women" });
     return [
-      { label: "Any kind", note: "Backpacking, day hikes, camps, and the rest", count: count({ type: "" }), selected: picked && !filters.type, patch: { type: "" } },
-      ...types.map((id) => {
-        const matches = count({ type: id });
+      { label: "Any kind", note: "Backpacking, day hikes, camps, and the rest", count: count({ type: "", audience: "" }), selected: picked && !filters.type && filters.audience !== "women", patch: { type: "", audience: "" } },
+      ...types.map((id): ChoiceOption => {
+        const matches = count({ type: id, audience: "" });
         return {
           label: id === "youth-camp" ? "Youth backpacking camps" : typeLabel[id],
           note: id === "youth-camp" ? "Our youth-only adventure camps, including winter and spring" : typeNote[id],
@@ -969,16 +1002,17 @@ function optionsFor(key: StepKey, trips: Trip[], filters: Filters, picked: boole
           count: matches,
           selected: picked && filters.type === id,
           disabled: matches === 0,
-          patch: { type: id },
+          patch: { type: id, audience: "" },
         };
       }),
       {
-        label: "Schools, scouts & groups",
-        note: "Outdoor education, troops, and private groups",
-        detail: "Ask the office",
-        selected: false,
-        href: "/outdoor-education-programs/",
-        patch: {},
+        label: "Female-only adventures",
+        note: "All-female backpacking, hiking, and camping",
+        detail: femaleOnly === 0 ? "None with these answers" : undefined,
+        count: femaleOnly,
+        selected: picked && filters.audience === "women" && !filters.type,
+        disabled: femaleOnly === 0,
+        patch: { type: "", audience: "women" },
       },
     ];
   }
@@ -1007,11 +1041,11 @@ function optionsFor(key: StepKey, trips: Trip[], filters: Filters, picked: boole
     ];
   }
   if (key === "grade") {
-    const grades: { id: NonNullable<Filters["grade"]>; label: string; note: string }[] = [
-      { id: "11-13", label: "Ages 11–13", note: "Younger camps" },
-      { id: "13-15", label: "Ages 13–15", note: "Middle camps" },
-      { id: "14-18", label: "Ages 14–18", note: "Older camps" },
-    ];
+    const grades: { id: NonNullable<Filters["grade"]>; label: string; note: string }[] = ENTERING_GRADES.map((grade) => ({
+      id: grade,
+      label: enteringGradeLabel(grade),
+      note: "Grade they will enter in the fall",
+    }));
     return [
       { label: "Any grade", note: "Show every camp", count: count({ grade: "" }), selected: picked && !filters.grade, patch: { grade: "" } },
       ...grades.map((grade) => {
@@ -1027,56 +1061,37 @@ function optionsFor(key: StepKey, trips: Trip[], filters: Filters, picked: boole
       }),
     ];
   }
-  if (key === "experience") {
-    return [
-      { label: "Any experience", note: "Show every camp", count: count({ experience: "" }), selected: picked && !filters.experience, patch: { experience: "" } },
-      {
-        label: "First backpacking camp",
-        note: "Leaves out the strenuous routes",
-        count: count({ experience: "first" }),
-        selected: picked && filters.experience === "first",
-        patch: { experience: "first" },
-      },
-      {
-        label: "Prior backpacking experience",
-        note: "Opens the longer, harder camps",
-        count: count({ experience: "prior" }),
-        selected: picked && filters.experience === "prior",
-        patch: { experience: "prior" },
-      },
-    ];
-  }
   return [
+    { label: "Any experience", note: "Show every camp", count: count({ experience: "" }), selected: picked && !filters.experience, patch: { experience: "" } },
     {
-      label: "Anyone",
-      note: "Leave this open",
-      count: count({ audience: "" }),
-      selected: picked && !filters.audience,
-      patch: { audience: "" },
+      label: "First backpacking camp",
+      note: "Leaves out the strenuous routes",
+      count: count({ experience: "first" }),
+      selected: picked && filters.experience === "first",
+      patch: { experience: "first" },
     },
-    ...audiences.map((id) => {
-      const matches = count({ audience: id });
-      return {
-        label: audienceLabel[id],
-        note: matches === 0 ? "None in this set. You can still choose it, then broaden." : "",
-        count: matches,
-        selected: picked && filters.audience === id,
-        patch: { audience: id },
-      };
-    }),
+    {
+      label: "Prior backpacking experience",
+      note: "Opens the longer, harder camps",
+      count: count({ experience: "prior" }),
+      selected: picked && filters.experience === "prior",
+      patch: { experience: "prior" },
+    },
   ];
 }
 
 function choiceLabel(key: StepKey, filters: Filters) {
   if (key === "where") return filters.destination ? destinationShort[filters.destination] : "Any park";
-  if (key === "type") return filters.type === "youth-camp" ? "Youth backpacking camps" : filters.type ? typeLabel[filters.type] : "Any kind";
+  if (key === "type") {
+    if (filters.audience === "women" && !filters.type) return "Female-only adventures";
+    return filters.type === "youth-camp" ? "Youth backpacking camps" : filters.type ? typeLabel[filters.type] : "Any kind";
+  }
   if (key === "length") {
     const found = [...lengths, ...youthLengths].find((length) => length.id === filters.length);
     return found?.label ?? "Any length";
   }
-  if (key === "grade") return filters.grade ? `Ages ${filters.grade}` : "Any grade";
-  if (key === "experience") return filters.experience === "first" ? "First camp" : filters.experience === "prior" ? "Prior experience" : "Any experience";
-  return filters.audience ? audienceLabel[filters.audience] : "Anyone";
+  if (key === "grade") return filters.grade ? enteringGradeLabel(filters.grade) : "Any grade";
+  return filters.experience === "first" ? "First camp" : filters.experience === "prior" ? "Prior experience" : "Any experience";
 }
 
 function summaryChips(filters: Filters, answered: string[]) {
@@ -1100,29 +1115,27 @@ function clearExtras(): Partial<Filters> {
 
 function emptyAnswer(key: StepKey): Partial<Filters> {
   if (key === "where") return { destination: "" };
-  if (key === "type") return { type: "" };
+  if (key === "type") return { type: "", audience: "" };
   if (key === "length") return { length: "" };
   if (key === "grade") return { grade: "" };
-  if (key === "experience") return { experience: "" };
-  return { audience: "" };
+  return { experience: "" };
 }
 
 function scopeSteps(filters: Filters) {
   const keys: string[] = [];
   if (filters.destination) keys.push("where");
-  if (filters.type) keys.push("type");
+  if (filters.type || filters.audience === "women") keys.push("type");
   if (filters.length) keys.push("length");
-  if (filters.audience) keys.push("who");
   return keys;
 }
 
 function hasSearch(filters?: Filters) {
   if (!filters) return false;
-  return Boolean(filters.q || filters.destination || filters.type || filters.difficulty || filters.length || filters.audience || filters.halfDome);
+  return Boolean(filters.q || filters.destination || filters.type || filters.difficulty || filters.length || filters.audience || filters.grade || filters.halfDome);
 }
 
 function countActive(filters: Filters) {
-  return [filters.q, filters.destination, filters.type, filters.difficulty, filters.length, filters.audience, filters.halfDome].filter(Boolean).length;
+  return [filters.q, filters.destination, filters.type, filters.difficulty, filters.length, filters.audience, filters.grade, filters.halfDome].filter(Boolean).length;
 }
 
 function Pill({

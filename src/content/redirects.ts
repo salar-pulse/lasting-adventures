@@ -9,9 +9,6 @@ export const permanentRedirects: { source: string; destination: string }[] = [
   { source: "/yosemite-backpacking-adventures", destination: "/yosemite-national-park-guide-service/backpacking-trips" },
   { source: "/yosemite-national-park-guide-service/yosemite-family-adventures", destination: "/family-adventures" },
 
-  // Legal / resource consolidations
-  { source: "/resources/links", destination: "/resources/permits" },
-
   // Crawl-noted blog aliases
   { source: "/blog/the-top-ten-day-hikes-in-yosemite", destination: "/blog/ten-best-day-hikes-in-yosemite" },
   { source: "/blog/top-10-things-i-learned-from-attending-yosemites-firefall", destination: "/blog/top-10-things-to-know-about-the-yosemite-firefall" },

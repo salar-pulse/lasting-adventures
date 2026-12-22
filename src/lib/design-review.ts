@@ -50,7 +50,7 @@ function seed(
 const comSeeds: ReviewSeed[] = [
   seed("home", "template", "Homepage", "The front page.", "/", "See the homepage"),
   seed("trip", "template", "Trip page", "One trip, with the story and booking.", "/yosemite-national-park-guide-service/backpacking-trips/glacier-point-to-half-dome", "See a trip page"),
-  seed("finder", "template", "Find a trip", "Where you want to go, what you want to do, how long you have, and who’s coming.", "/trip-finder", "See find a trip"),
+  seed("finder", "template", "Find a trip", "Where you want to go, what you want to do, and how long you have.", "/trip-finder", "See find a trip"),
   seed("collection", "template", "Trip list", "A page of matching trips, such as backpacking.", "/guided-backpacking-trips", "See a trip list"),
   seed("faq", "template", "FAQs", "Questions and answers.", "/resources/faq", "See the FAQs"),
   seed("article", "template", "About page", "A story page, such as the mission.", "/about-lasting-adventures/our-mission", "See an about page"),

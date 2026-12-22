@@ -14,12 +14,18 @@ export type SecondaryTile = {
 
 export type SecondaryReason = { title: string; text: string };
 
+export type SecondaryNoteItem = { title: string; text: string };
+
+export type SecondaryNoteRow = { label: string; value: string; href?: string };
+
 export type SecondaryNote = {
   kicker: string;
   title: string;
   text: string;
   image: string;
   imageAlt: string;
+  items?: SecondaryNoteItem[];
+  rows?: SecondaryNoteRow[];
 };
 
 export type SecondaryFaq = { question: string; answer: string };
@@ -57,6 +63,7 @@ export type SecondaryDef = {
   intro: { kicker: string; title: string; text: string };
   notes: SecondaryNote[];
   waysTitle: string;
+  waysLayout?: "cards" | "calendar";
   ways: SecondaryTile[];
   listTitle: string;
   reasonsKicker: string;

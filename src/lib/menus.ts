@@ -35,28 +35,29 @@ function comMenus(): SiteMenus {
       ),
     ),
     footer: [
-      column(
-        "footer-parks",
-        "Parks",
-        [link("footer-parks-0", "All parks", "/parks"), ...destinations.map((destination, index) => link(`footer-parks-${index + 1}`, destination.name, destination.path))],
-      ),
+      column("footer-parks", "Parks", [
+        link("footer-parks-0", "All parks", "/parks"),
+        ...destinations
+          .map((destination, index) => link(`footer-parks-${index + 1}`, destination.name, destination.path))
+          .sort((a, b) => a.label.localeCompare(b.label)),
+      ]),
       column("footer-trips", "Trips", [
-        link("footer-trips-1", "Find a trip", "/trip-finder"),
         link("footer-trips-2", "Backpacking", "/guided-backpacking-trips"),
         link("footer-trips-3", "Day hikes", "/guided-day-hikes"),
-        link("footer-trips-4", "Youth camps", "/outdoor-summer-camps"),
-        link("footer-trips-5", "Private & Group", "/private-group-trips"),
-        link("footer-trips-6", "Half Dome", "/half-dome"),
         link("footer-trips-7", "Families", "/family-adventures"),
+        link("footer-trips-1", "Find a trip", "/trip-finder"),
+        link("footer-trips-6", "Half Dome", "/half-dome"),
+        link("footer-trips-5", "Private & Group", "/private-group-trips"),
+        link("footer-trips-8", "Women's Adventures", "/womens-adventures"),
+        link("footer-trips-4", "Youth camps", "/outdoor-summer-camps"),
       ]),
       column("footer-plan", "Plan", [
-        link("footer-plan-1", "Resources", "/resources"),
-        link("footer-plan-2", "Difficulty", "/resources/difficulty-levels"),
         link("footer-plan-3", "About", "/about-lasting-adventures"),
-        link("footer-plan-4", "FAQs", "/resources/faq"),
-        link("footer-plan-5", "Employment", "/about-lasting-adventures/lasting-adventures-employment"),
-        link("footer-plan-6", "Contact", "/about-lasting-adventures/contact"),
         link("footer-plan-7", "Blogs", "/blog"),
+        link("footer-plan-6", "Contact", "/about-lasting-adventures/contact"),
+        link("footer-plan-5", "Employment", "/about-lasting-adventures/lasting-adventures-employment"),
+        link("footer-plan-4", "FAQs", "/resources/faq"),
+        link("footer-plan-1", "Resources", "/resources"),
       ]),
     ],
     legal: [

@@ -115,7 +115,7 @@ export function TripSections({
         <h2 className="font-serif text-2xl tracking-tight text-forest">Meeting and map</h2>
         <Field label="Where and when the group meets">
           <input value={layout.meeting} onChange={(event) => setLayout({ ...layout, meeting: event.target.value })} className={fieldClass} />
-          <Tip text="Shown with the quick facts. Leave it blank to hide that tile." />
+          <Tip text="Shown as a bold line above Map and elevation in the itinerary. If the trip has no itinerary, it is the first question in Before you go. Leave it blank to hide it." />
         </Field>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Map link">

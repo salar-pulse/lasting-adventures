@@ -1,3 +1,4 @@
+import type { IconName } from "@/components/icon";
 import { resourceLinks } from "@/content/site";
 
 export const PLAN_VISIT_PATH = "/resources";
@@ -6,6 +7,37 @@ export type PlanVisitLink = {
   href: string;
   label: string;
   note: string;
+  icon: IconName;
+};
+
+const icons: Record<string, IconName> = {
+  "/resources/difficulty-levels/": "mountain",
+  "/resources/equipment-lists/": "pack",
+  "/resources/guide-approved-backpacking-gear/": "pack",
+  "/resources/permits/": "list",
+  "/resources/links/": "link",
+  "/resources/frequent-meeting-locations/": "pin",
+  "/yosemite-landmarks/": "mountain",
+  "/resources/yosemite-transportation/": "route",
+  "/resources/yosemite-adventure-shuttle/": "bus",
+  "/resources/yosemite-lodging/": "lodging",
+  "/resources/yosemite-weather/": "weather",
+  "/resources/olympic-transportation/": "route",
+  "/resources/olympic-adventure-shuttle/": "bus",
+  "/resources/olympic-lodging/": "lodging",
+  "/resources/olympic-weather/": "weather",
+  "/resources/joshua-tree-transportation/": "route",
+  "/resources/joshua-tree-adventure-shuttle/": "bus",
+  "/resources/lassen-national-park-transportation/": "route",
+  "/resources/forms/": "form",
+  "/resources/payment-options/": "tag",
+  "/resources/gift-certificates/": "gift",
+  "/resources/waitlist-instructions/": "calendar",
+  "/resources/terms-conditions/": "form",
+  "/adventure-deals/": "tag",
+  "/resources/coupon-terms-conditions/": "tag",
+  "https://lastingadventures.org/scholarships/": "people",
+  "/influencer-giveaway/": "gift",
 };
 
 export type PlanVisitGroup = {
@@ -21,8 +53,9 @@ const groups: { id: string; title: string; hrefs: string[] }[] = [
     hrefs: [
       "/resources/difficulty-levels/",
       "/resources/equipment-lists/",
-      "/resources/equipment-lists/#gear",
+      "/resources/guide-approved-backpacking-gear/",
       "/resources/permits/",
+      "/resources/links/",
     ],
   },
   {
@@ -32,26 +65,37 @@ const groups: { id: string; title: string; hrefs: string[] }[] = [
       "/resources/frequent-meeting-locations/",
       "/yosemite-landmarks/",
       "/resources/yosemite-transportation/",
+      "/resources/yosemite-adventure-shuttle/",
+      "/resources/yosemite-lodging/",
+      "/resources/yosemite-weather/",
       "/resources/olympic-transportation/",
+      "/resources/olympic-adventure-shuttle/",
+      "/resources/olympic-lodging/",
+      "/resources/olympic-weather/",
       "/resources/joshua-tree-transportation/",
+      "/resources/joshua-tree-adventure-shuttle/",
       "/resources/lassen-national-park-transportation/",
     ],
   },
   {
     id: "plan-booking",
-    title: "FAQs & policies",
+    title: "Booking & policies",
     hrefs: [
-      "/resources/faq/",
       "/resources/forms/",
       "/resources/payment-options/",
       "/resources/gift-certificates/",
       "/resources/waitlist-instructions/",
+      "/resources/terms-conditions/",
+      "/adventure-deals/",
+      "/resources/coupon-terms-conditions/",
+      "https://lastingadventures.org/scholarships/",
+      "/influencer-giveaway/",
     ],
   },
 ];
 
 function linkFor(link: (typeof resourceLinks)[number]): PlanVisitLink {
-  return { href: link.href, label: link.label, note: link.note };
+  return { href: link.href, label: link.label, note: link.note, icon: icons[link.href] ?? "compass" };
 }
 
 export function planVisitGroups(): PlanVisitGroup[] {

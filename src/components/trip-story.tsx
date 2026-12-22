@@ -28,10 +28,19 @@ export function TripStory({
   const permit = visible.find((module) => module.type === "permits");
   const through = permit?.type === "permits" ? permit.through || null : null;
   const firstDates = visible.find((module) => module.type === "dates")?.id;
+  const itinerary = visible.find((module) => module.type === "days");
+  const meetingItem =
+    !itinerary && layout.meeting.trim()
+      ? { question: "Where and when do we meet?", answer: `<p>${escapeHtml(meetingLine(layout.meeting))}</p>` }
+      : null;
+  const modules =
+    meetingItem && !visible.some((module) => module.type === "prepare")
+      ? insertPrepare(visible, { id: "prepare", hidden: false, type: "prepare", items: [] })
+      : visible;
   return (
     <div className="mt-8">
       <SectionNav items={navFor(visible)} />
-      {visible.map((module) => {
+      {modules.map((module) => {
         if (module.type === "html") {
           if (isFutureDatesNote(module.html)) {
             return (
@@ -63,6 +72,7 @@ export function TripStory({
               <SectionHeading id="trip-days" icon="route">
                 Itinerary
               </SectionHeading>
+              {layout.meeting ? <p className="mt-3 font-bold text-ink">{meetingLine(layout.meeting)}</p> : null}
               {layout.mapHref ? (
                 <p className="mt-3">
                   <a href={layout.mapHref} className="text-sm font-semibold text-pine underline underline-offset-2" target="_blank" rel="noreferrer">
@@ -94,13 +104,14 @@ export function TripStory({
           );
         }
         if (module.type === "prepare") {
+          const items = meetingItem ? [meetingItem, ...module.items] : module.items;
           return (
             <div key={module.id}>
               <SectionHeading id="trip-prepare" icon="pack">
                 Before you go
               </SectionHeading>
               <div className="mt-1">
-                {module.items.map((item) => (
+                {items.map((item) => (
                   <div key={item.question} className="mt-6">
                     <h3 className="font-serif text-lg font-bold tracking-tight text-ink">{item.question}</h3>
                     <Longform html={item.answer} />
@@ -158,6 +169,23 @@ export function TripStory({
       })}
     </div>
   );
+}
+
+function meetingLine(meeting: string) {
+  const text = meeting.trim();
+  if (/^(meet|pickup|departs)\b/i.test(text)) return text;
+  return `Meet ${text}`;
+}
+
+function insertPrepare(modules: TripModule[], prepare: Extract<TripModule, { type: "prepare" }>) {
+  const photosAt = modules.findIndex((module) => module.type === "photos");
+  const next = [...modules];
+  next.splice(photosAt >= 0 ? photosAt : next.length, 0, prepare);
+  return next;
+}
+
+function escapeHtml(value: string) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 function isFutureDatesNote(html: string) {

@@ -1,6 +1,7 @@
 "use client";
 
-import { LevelDots, PackageCard } from "@/components/package-card";
+import { LevelDots } from "@/components/package-card";
+import { TripCardGrid } from "@/components/trip-card-list";
 import type { Trip } from "@/lib/types";
 import { useState } from "react";
 
@@ -47,11 +48,7 @@ export function DifficultyTabs({ groups, seller }: { groups: DifficultyGroup[]; 
           <h2 className="font-serif text-2xl text-forest">{current.label}</h2>
         </div>
         <p className="prose-measure mt-2 text-muted">{current.text}</p>
-        <div className="mt-4 grid gap-4">
-          {current.trips.map((trip) => (
-            <PackageCard key={trip.id} trip={trip} seller={seller} />
-          ))}
-        </div>
+        <TripCardGrid trips={current.trips} seller={seller} initial="wide" className="mt-4" />
       </div>
     </div>
   );

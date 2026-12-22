@@ -195,7 +195,7 @@ export type TripSection =
 export type FormattedTrip = {
   sections: TripSection[];
   reviews: TripReview[];
-  /** Where and when the group meets. Shown with the quick facts. */
+  /** Where and when the group meets. Shown above Map and elevation in the itinerary, or as the first Before you go question when there is no itinerary. */
   meeting: string | null;
   /** Map and elevation profile, shown once under the itinerary heading. */
   map: { href: string; label: string } | null;

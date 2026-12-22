@@ -60,6 +60,12 @@
     "file": "olympic-national-park-guide-service__backpacking-trips__north-coast-backpack-trip.html"
   },
   {
+    "path": "/olympic-national-park-guide-service/backpacking-trips/enchanted-valley",
+    "title": "Enchanted Valley Backpacking Trip | Olympic National Park",
+    "description": "Explore Enchanted Valley on a 4-day guided backpacking trip in Olympic National Park. Hike 26 miles through rainforest and waterfalls. From $1,800.",
+    "file": "olympic-national-park-guide-service__backpacking-trips__enchanted-valley.html"
+  },
+  {
     "path": "/olympic-national-park-guide-service/backpacking-trips/rainforests-and-alpine-lakes",
     "title": "Olympic Backpacking Trip: Rainforest & Alpine Lakes",
     "description": "A guided Olympic backpacking trip through the Hoh River Valley and the High Divide Trail, with alpine lakes, wildflowers, and Mount Olympus views.",
@@ -133,8 +139,8 @@
   },
   {
     "path": "/olympic-national-park-outdoor-summer-camps/backpacking-adventure-for-teens",
-    "title": "6-Day Olympic Backpacking Camp for Teens 13-18",
-    "description": "A 6-day Olympic backpacking camp for teens ages 13-18, with a choice of rugged coastal or alpine routes through rainforest and alpine lakes.",
+    "title": "6-Day Olympic Backpacking Camp for Teens Entering Grades 9-12",
+    "description": "A 6-day Olympic backpacking camp for teens entering grades 9-12, with a choice of rugged coastal or alpine routes through rainforest and alpine lakes.",
     "file": "olympic-national-park-outdoor-summer-camps__backpacking-adventure-for-teens.html"
   },
   {
@@ -152,7 +158,7 @@
   {
     "path": "/sequoia-national-park-outdoor-summer-camps/10-day-sequoia-high-country-adventure",
     "title": "Sequoia Backpacking for Teens: 10-Day High Country Trip",
-    "description": "A 10-day Sequoia backpacking trip for teens ages 15-18, with alpine lakes, high passes like Kaweah Gap, and a summit of 11,208-foot Alta Peak.",
+    "description": "An 8-day Sequoia backpacking trip for teens entering grades 9-12, with alpine lakes, high passes like Kaweah Gap, and a summit of 11,208-foot Alta Peak.",
     "file": "sequoia-national-park-outdoor-summer-camps__10-day-sequoia-high-country-adventure.html"
   },
   {
@@ -410,7 +416,7 @@
   {
     "path": "/lassen-volcanic-national-park-outdoor-summer-camps",
     "title": "Adventure Summer Camps in Lassen Volcanic National Park",
-    "description": "Looking for Adventure Summer Camps? Lasting Adventures Lassen Volcanic National Park Summer Camps are Perfect for Kids of All Ages!",
+    "description": "Looking for Adventure Summer Camps? Lasting Adventures Lassen Volcanic National Park Summer Camps are for students entering grades 6–12.",
     "file": "lassen-volcanic-national-park-outdoor-summer-camps.html"
   },
   {
@@ -686,7 +692,7 @@
   {
     "path": "/young-womens-summer-camps",
     "title": "Young Women's Summer Camp: All-Girls Backpacking",
-    "description": "An all-girls young women's summer camp in Yosemite and Olympic for ages 13-17, with female guides, leadership focus, and 6-day or 13-day trip options.",
+    "description": "An all-girls young women's summer camp in Yosemite and Olympic for students entering grades 9-12, with female guides, leadership focus, and 6-day or 13-day trip options.",
     "file": "young-womens-summer-camps.html"
   },
   {

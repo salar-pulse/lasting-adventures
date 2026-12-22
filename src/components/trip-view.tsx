@@ -2,7 +2,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { Accordion, SectionHeading } from "@/components/controls";
 import { TripStory } from "@/components/trip-story";
-import { PackageCard, TripFacts } from "@/components/package-card";
+import { TripFacts } from "@/components/package-card";
+import { TripCardGrid } from "@/components/trip-card-list";
 import { Icon, type IconName } from "@/components/icon";
 import { PageAlerts } from "@/components/page-alerts";
 import { placedAlertIds } from "@/lib/alerts";
@@ -15,7 +16,8 @@ import {
   destinationName,
   difficultyLabel,
   difficultyRank,
-  ageRange,
+  gradeRange,
+  GRADE_LEVEL_NOTE,
   formatDuration,
   formatMiles,
   priceLabel,
@@ -50,17 +52,16 @@ export async function TripView({ trip }: { trip: Trip }) {
   const faqs = tripFaqs(org.phoneDisplay);
   const crumbs = breadcrumbsForTrip(trip);
   const related = relatedTrips(trip);
-  const ages = trip.type === "youth-camp" ? ageRange(trip) : null;
+  const grades = trip.type === "youth-camp" ? gradeRange(trip) : null;
   const body = getLongformHtml(trip.path);
   const formatted = body ? formatTripBody(body, trip.name) : null;
   const layout = getTripLayout(trip.id) ?? (formatted ? layoutFromFormatted(formatted) : null);
   const included = layout?.modules.some((module) => module.type === "details" && /all-inclusive/i.test(module.html)) ?? false;
   const facts: { label: string; value: string; icon: IconName; wide?: boolean }[] = [
-    ...(ages ? [{ label: "Ages", value: ages, icon: "people" as const }] : []),
+    ...(grades ? [{ label: "Entering grades", value: grades, icon: "people" as const }] : []),
     { label: "Length", value: formatDuration(trip), icon: "calendar" },
     { label: "Distance", value: formatMiles(trip.miles), icon: "route" },
     { label: "Level", value: trip.difficulty ? difficultyLabel[trip.difficulty] : "Not rated", icon: "mountain" },
-    ...(layout?.meeting ? [{ label: "Meet", value: layout.meeting, icon: "pin" as const, wide: true }] : []),
     { label: "Price", value: priceLabel(trip), icon: "tag" },
   ];
   const label = bookLabel(trip, "page");
@@ -102,6 +103,7 @@ export async function TripView({ trip }: { trip: Trip }) {
           priceNote={priceNote(trip)}
           cards
         />
+        {grades ? <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">{GRADE_LEVEL_NOTE}</p> : null}
       </div>
       <PageAlerts path={trip.path} skip={layout ? placedAlertIds(layout.modules) : []} className="mx-auto max-w-6xl px-4 pt-6 lg:px-6" />
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-6 lg:pb-10 lg:pt-8">
@@ -138,9 +140,6 @@ export async function TripView({ trip }: { trip: Trip }) {
           <div className="mt-4">
             <BookAction trip={trip} seller={org.xolaSeller} label={label} className="flex w-full items-center justify-center rounded-full bg-gold px-4 py-3 text-sm font-semibold text-ink hover:bg-[#efb43a]" />
           </div>
-          <a href={`tel:${org.phoneTel}`} className="mt-2 block text-center text-sm font-semibold text-ink underline-offset-2 hover:underline">
-            Call {org.phoneDisplay}
-          </a>
           <div className="mt-4 border-t border-line">
             {bookingPolicies
               .filter((policy) => policy.title !== "Dates firm up in advance")
@@ -166,12 +165,12 @@ export async function TripView({ trip }: { trip: Trip }) {
 
       {related.length > 0 ? (
         <section className="mx-auto max-w-6xl px-4 pb-4 lg:px-6">
-          <h2 className="trip-rule pt-8 font-serif text-2xl tracking-tight text-ink">Other trips like this</h2>
-          <div className="mt-4 grid gap-4">
-            {related.map((item) => (
-              <PackageCard key={item.id} trip={item} seller={org.xolaSeller} />
-            ))}
-          </div>
+          <TripCardGrid
+            trips={related}
+            seller={org.xolaSeller}
+            initial="wide"
+            heading={<h2 className="trip-rule pt-8 font-serif text-2xl tracking-tight text-ink">Other trips like this</h2>}
+          />
         </section>
       ) : null}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur-md lg:hidden">

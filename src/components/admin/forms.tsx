@@ -175,7 +175,9 @@ export function TripForm({
             </select>
           </label>
           <TripField label="Price from, dollars" name="priceFrom" defaultValue={trip?.priceFrom != null ? String(trip.priceFrom) : ""} hint="Leave blank when this trip is quoted by request. Enter only the real published rate." />
-          <TripField label="Youngest age" name="ageMin" defaultValue={trip?.ageMin ? String(trip.ageMin) : ""} />
+          <TripField label="Youngest entering grade" name="gradeMin" defaultValue={trip?.gradeMin ? String(trip.gradeMin) : ""} hint="The grade the student will be entering in the fall after the trip." />
+          <TripField label="Oldest entering grade" name="gradeMax" defaultValue={trip?.gradeMax ? String(trip.gradeMax) : ""} />
+          <TripField label="Youngest age" name="ageMin" defaultValue={trip?.ageMin ? String(trip.ageMin) : ""} hint="Optional. Age requirements may still apply." />
           <TripField label="Oldest age" name="ageMax" defaultValue={trip?.ageMax ? String(trip.ageMax) : ""} />
           <fieldset className="text-sm">
             <legend>Who it’s for</legend>

@@ -71,7 +71,7 @@ export function buildLlmsTxt() {
           `- [Donate](${absoluteUrl("/donate")}): tax-deductible gifts. The office sends the secure card form.`,
         ]
       : []),
-    `- [Find a trip](${absoluteUrl("/trip-finder")}): Help me find my next adventure. Where you want to go, what you want to do, how long you have, and who’s coming. ${trips.length} published trips.`,
+    `- [Find a trip](${absoluteUrl("/trip-finder")}): Help me find my next adventure. Where you want to go, what you want to do, and how long you have. ${trips.length} published trips.`,
     `- [Youth camps](${absoluteUrl("/outdoor-summer-camps")}): backpacking camps from 6 days to a 20-day leadership expedition.`,
     `- [Backpacking](${absoluteUrl("/guided-backpacking-trips")}): scheduled routes that can also be reserved privately.`,
     `- [Day hikes](${absoluteUrl("/guided-day-hikes")}): private guided days in Yosemite and Olympic.`,

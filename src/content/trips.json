@@ -96,7 +96,9 @@
     "fit": "Teen winter break",
     "xolaId": "64c82fd673db9079e0499b1a",
     "ageMin": 13,
-    "ageMax": 17
+    "ageMax": 17,
+    "gradeMin": 8,
+    "gradeMax": 12
   },
   {
     "id": "yosemite-6-day-young-adventurers-program",
@@ -123,7 +125,9 @@
     "fit": "First backpacking camp",
     "xolaId": "544a0b41cf8b9cc12e8b4585",
     "ageMin": 11,
-    "ageMax": 13
+    "ageMax": 13,
+    "gradeMin": 6,
+    "gradeMax": 8
   },
   {
     "id": "half-dome-in-a-day",
@@ -242,6 +246,30 @@
     "featured": false,
     "status": "published",
     "xolaId": "651af68e05fc5c1ac60a2349"
+  },
+  {
+    "id": "enchanted-valley",
+    "path": "/olympic-national-park-guide-service/backpacking-trips/enchanted-valley",
+    "name": "The Enchanted Valley",
+    "seoTitle": "Enchanted Valley Backpacking Trip | Olympic National Park",
+    "seoDescription": "Explore Enchanted Valley on a 4-day guided backpacking trip in Olympic National Park. Hike 26 miles through rainforest and waterfalls. From $1,800.",
+    "summary": "Journey deep into Olympic National Park’s Enchanted Valley, where ancient rainforest opens to soaring cliffs and cascading waterfalls.",
+    "image": "/pictures/2026-11-backpackers-in-front-of-waterfall-enchanted-valley.jpg",
+    "imageAlt": "Backpackers in front of a waterfall in Enchanted Valley",
+    "destination": "olympic",
+    "type": "backpacking",
+    "durationDays": 4,
+    "miles": 26,
+    "difficulty": "moderate",
+    "priceFrom": 1800,
+    "booking": "scheduled",
+    "audience": [
+      "adults"
+    ],
+    "halfDome": false,
+    "featured": false,
+    "status": "published",
+    "xolaId": "6afce8abd73de9896e0512d8"
   },
   {
     "id": "rainforests-and-alpine-lakes",
@@ -504,7 +532,9 @@
     "status": "published",
     "xolaId": "676dbf521b03c50186058f72",
     "ageMin": 14,
-    "ageMax": 18
+    "ageMax": 18,
+    "gradeMin": 9,
+    "gradeMax": 12
   },
   {
     "id": "13-day-olympic-backpacking-adventure-for-teens",
@@ -530,15 +560,17 @@
     "status": "published",
     "xolaId": "616c711d0f8355007c2334ef",
     "ageMin": 14,
-    "ageMax": 18
+    "ageMax": 18,
+    "gradeMin": 9,
+    "gradeMax": 12
   },
   {
     "id": "backpacking-adventure-for-teens",
     "path": "/olympic-national-park-outdoor-summer-camps/backpacking-adventure-for-teens",
     "name": "6-Day Teen Backpacking Adventure",
-    "seoTitle": "6-Day Olympic Backpacking Camp for Teens 13-18",
-    "seoDescription": "A 6-day Olympic backpacking camp for teens ages 13-18, with a choice of rugged coastal or alpine routes through rainforest and alpine lakes.",
-    "summary": "A 6-day Olympic backpacking camp for teens ages 13-18, with a choice of rugged coastal or alpine routes through rainforest and alpine lakes.",
+    "seoTitle": "6-Day Olympic Backpacking Camp for Teens Entering Grades 9-12",
+    "seoDescription": "A 6-day Olympic backpacking camp for teens entering grades 9-12, with a choice of rugged coastal or alpine routes through rainforest and alpine lakes.",
+    "summary": "A 6-day Olympic backpacking camp for teens entering grades 9-12, with a choice of rugged coastal or alpine routes through rainforest and alpine lakes.",
     "image": "/pictures/2022-12-6dayolybackground2026.jpg",
     "destination": "olympic",
     "type": "youth-camp",
@@ -557,16 +589,8 @@
     "ageMin": 13,
     "ageMax": 18,
     "xolaId": "639222f985aaf532db2f6b1e",
-    "ageGroups": [
-      {
-        "min": 13,
-        "max": 15
-      },
-      {
-        "min": 15,
-        "max": 18
-      }
-    ]
+    "gradeMin": 9,
+    "gradeMax": 12
   },
   {
     "id": "olympic-6-day-young-adventurers-program",
@@ -594,7 +618,9 @@
     "fit": "First backpacking camp",
     "xolaId": "5c391ee7c581e1a91f8b4576",
     "ageMin": 11,
-    "ageMax": 13
+    "ageMax": 13,
+    "gradeMin": 6,
+    "gradeMax": 8
   },
   {
     "id": "olympic-6-day-young-womens-program",
@@ -632,24 +658,16 @@
     ],
     "ageMin": 13,
     "ageMax": 18,
-    "ageGroups": [
-      {
-        "min": 13,
-        "max": 15
-      },
-      {
-        "min": 15,
-        "max": 18
-      }
-    ]
+    "gradeMin": 9,
+    "gradeMax": 12
   },
   {
     "id": "10-day-sequoia-high-country-adventure",
     "path": "/sequoia-national-park-outdoor-summer-camps/10-day-sequoia-high-country-adventure",
     "name": "8-Day Sequoia High Country",
     "seoTitle": "Sequoia Backpacking for Teens: 8-Day High Country Trip",
-    "seoDescription": "An 8-day Sequoia backpacking trip for teens ages 14-18, with alpine lakes, high passes like Kaweah Gap, and a summit of 11,208-foot Alta Peak.",
-    "summary": "An 8-day Sequoia backpacking trip for teens ages 14-18, with alpine lakes, high passes like Kaweah Gap, and a summit of 11,208-foot Alta Peak.",
+    "seoDescription": "An 8-day Sequoia backpacking trip for teens entering grades 9-12, with alpine lakes, high passes like Kaweah Gap, and a summit of 11,208-foot Alta Peak.",
+    "summary": "An 8-day Sequoia backpacking trip for teens entering grades 9-12, with alpine lakes, high passes like Kaweah Gap, and a summit of 11,208-foot Alta Peak.",
     "image": "/pictures/2023-01-sequoia-high-country-adventure-group-shot-rest-stop-2.jpg",
     "destination": "sequoia",
     "type": "youth-camp",
@@ -667,7 +685,9 @@
     "status": "published",
     "ageMin": 14,
     "ageMax": 18,
-    "xolaId": "63c74f5a34301e39e84e7adf"
+    "xolaId": "63c74f5a34301e39e84e7adf",
+    "gradeMin": 9,
+    "gradeMax": 12
   },
   {
     "id": "alpine-lakes-and-summits",
@@ -1395,8 +1415,8 @@
     "path": "/yosemite-national-park-outdoor-summer-camps/10-day-yosemite-high-country-adventure",
     "name": "10-Day High Country Adventure",
     "seoTitle": "Summer Camp Yosemite - 10 Day High Country Adventure",
-    "seoDescription": "Our 10-Day High Country Summer Camp in Yosemite is Perfect for Teens 13-18 who are Experienced Backpackers & Want to Explore Yosemite!",
-    "summary": "Our 10-Day High Country Summer Camp in Yosemite is Perfect for Teens 13-18 who are Experienced Backpackers & Want to Explore Yosemite!",
+    "seoDescription": "Our 10-Day High Country Summer Camp in Yosemite is Perfect for Teens Entering Grades 9-12 who are Experienced Backpackers & Want to Explore Yosemite!",
+    "summary": "Our 10-Day High Country Summer Camp in Yosemite is Perfect for Teens Entering Grades 9-12 who are Experienced Backpackers & Want to Explore Yosemite!",
     "image": "/pictures/2025-01-summer-camp-mammoth-to-yosemite-thousand-island-lake.jpg",
     "destination": "yosemite",
     "type": "youth-camp",
@@ -1414,15 +1434,17 @@
     "status": "published",
     "ageMin": 14,
     "ageMax": 18,
-    "xolaId": "676db8973c44c3bf910d5a9d"
+    "xolaId": "676db8973c44c3bf910d5a9d",
+    "gradeMin": 9,
+    "gradeMax": 12
   },
   {
     "id": "13-day-high-country-adventure",
     "path": "/yosemite-national-park-outdoor-summer-camps/13-day-high-country-adventure",
     "name": "13-Day High Country Adventure",
     "seoTitle": "Backpacking Summer Camp - 13 Day Yosemite High Country",
-    "seoDescription": "Our 13-Day Yosemite High Country Adventure is the Perfect backpacking Summer Camp Experience for Teens 13-18. #1 Rated & Reviewed Program!",
-    "summary": "Our 13-Day Yosemite High Country Adventure is the Perfect backpacking Summer Camp Experience for Teens 13-18.",
+    "seoDescription": "Our 13-Day Yosemite High Country Adventure is the Perfect backpacking Summer Camp Experience for Teens Entering Grades 9-12. #1 Rated & Reviewed Program!",
+    "summary": "Our 13-Day Yosemite High Country Adventure is the Perfect backpacking Summer Camp Experience for Teens Entering Grades 9-12.",
     "image": "/pictures/2022-02-13dayyosemitebackground2026.jpg",
     "destination": "yosemite",
     "type": "youth-camp",
@@ -1440,7 +1462,9 @@
     "status": "published",
     "ageMin": 14,
     "ageMax": 18,
-    "xolaId": "512322ac986ae5e92300004e"
+    "xolaId": "512322ac986ae5e92300004e",
+    "gradeMin": 9,
+    "gradeMax": 12
   },
   {
     "id": "junior-guide-leadership-expedition",
@@ -1467,15 +1491,17 @@
     "fit": "Learn to lead a trip",
     "xolaId": "5874047ae01798f5158b45d1",
     "ageMin": 14,
-    "ageMax": 18
+    "ageMax": 18,
+    "gradeMin": 9,
+    "gradeMax": 12
   },
   {
     "id": "6-day-yosemite-high-country-adventure",
     "path": "/yosemite-national-park-outdoor-summer-camps/6-day-yosemite-high-country-adventure",
     "name": "6-Day High Country Adventure",
     "seoTitle": "Summer Camp Yosemite - 6 Day High Country Adventure",
-    "seoDescription": "Our 6-Day High Country Summer Camp in Yosemite is Perfect for Teens 13-18 who are Experienced Backpackers & Want to Explore Yosemite!",
-    "summary": "Our 6-Day High Country Summer Camp in Yosemite is Perfect for Teens 13-18 who are Experienced Backpackers & Want to Explore Yosemite!",
+    "seoDescription": "Our 6-Day High Country Summer Camp in Yosemite is Perfect for Teens Entering Grades 9-12 who are Experienced Backpackers & Want to Explore Yosemite!",
+    "summary": "Our 6-Day High Country Summer Camp in Yosemite is Perfect for Teens Entering Grades 9-12 who are Experienced Backpackers & Want to Explore Yosemite!",
     "image": "/pictures/2022-02-west-coast-summer-camps-yosemite-national-park-california.jpg",
     "destination": "yosemite",
     "type": "youth-camp",
@@ -1494,24 +1520,16 @@
     "ageMin": 13,
     "ageMax": 18,
     "xolaId": "50086dec536e865d4c00002e",
-    "ageGroups": [
-      {
-        "min": 13,
-        "max": 15
-      },
-      {
-        "min": 15,
-        "max": 18
-      }
-    ]
+    "gradeMin": 9,
+    "gradeMax": 12
   },
   {
     "id": "yosemite-13-day-young-womens-program",
     "path": "/yosemite-national-park-outdoor-summer-camps/yosemite-13-day-young-womens-program",
     "name": "Young Women's Program",
     "seoTitle": "Girls Summer Camp Adventure in Yosemite - #1 Rated Program",
-    "seoDescription": "This 6-Day or 13-Day Yosemite Girls Summer Camp Trip is for young women 13-18 who are Experienced Backpackers & Want to Explore Yosemite!",
-    "summary": "This 6-Day or 13-Day Yosemite Girls Summer Camp Trip is for young women 13-18 who are Experienced Backpackers & Want to Explore Yosemite!",
+    "seoDescription": "This 6-Day or 13-Day Yosemite Girls Summer Camp Trip is for young women entering grades 9-12 who are Experienced Backpackers & Want to Explore Yosemite!",
+    "summary": "This 6-Day or 13-Day Yosemite Girls Summer Camp Trip is for young women entering grades 9-12 who are Experienced Backpackers & Want to Explore Yosemite!",
     "image": "/pictures/2022-02-ywyosemitebackground2026.jpg",
     "destination": "yosemite",
     "type": "youth-camp",
@@ -1542,15 +1560,7 @@
         "label": "6-day"
       }
     ],
-    "ageGroups": [
-      {
-        "min": 13,
-        "max": 15
-      },
-      {
-        "min": 15,
-        "max": 18
-      }
-    ]
+    "gradeMin": 9,
+    "gradeMax": 12
   }
 ]

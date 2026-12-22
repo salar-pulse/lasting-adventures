@@ -1,5 +1,12 @@
-import { destinationName, typeLabel } from "@/lib/format";
+import { collections } from "@/content/site";
+import { destinationName, formatGrades, typeLabel } from "@/lib/format";
 import type { Filters, Trip } from "@/lib/types";
+
+const womensAdventures = collections.find((collection) => collection.path === "/womens-adventures");
+
+function isFemaleOnlyTrip(trip: Trip) {
+  return trip.audience.includes("women") || Boolean(womensAdventures?.match(trip));
+}
 
 function haystack(trip: Trip) {
   return [
@@ -11,6 +18,10 @@ function haystack(trip: Trip) {
     destinationName[trip.destination],
     typeLabel[trip.type],
     trip.halfDome ? "half dome" : "",
+    formatGrades(trip) ?? "",
+    trip.gradeMin && trip.gradeMax
+      ? Array.from({ length: trip.gradeMax - trip.gradeMin + 1 }, (_, index) => `entering ${trip.gradeMin! + index} grade ${trip.gradeMin! + index}`).join(" ")
+      : "",
     ...(trip.audience ?? []),
   ]
     .join(" ")
@@ -34,18 +45,12 @@ function lengthMatches(trip: Trip, length: Filters["length"]) {
 
 function gradeMatches(trip: Trip, grade: Filters["grade"]) {
   if (!grade) return true;
-  const bands: Record<"11-13" | "13-15" | "14-18", [number, number]> = {
-    "11-13": [11, 13],
-    "13-15": [13, 15],
-    "14-18": [14, 18],
-  };
-  if (grade !== "11-13" && grade !== "13-15" && grade !== "14-18") return true;
-  const band = bands[grade];
-  if (!band) return true;
-  const low = trip.ageMin ?? trip.ageMax;
-  const high = trip.ageMax ?? trip.ageMin;
+  const wanted = Number(grade);
+  if (!Number.isInteger(wanted)) return true;
+  const low = trip.gradeMin ?? trip.gradeMax;
+  const high = trip.gradeMax ?? trip.gradeMin;
   if (low == null || high == null) return false;
-  return high >= band[0] && low <= band[1];
+  return wanted >= low && wanted <= high;
 }
 
 function experienceMatches(trip: Trip, experience: Filters["experience"]) {
@@ -82,7 +87,9 @@ export function filterTrips(trips: Trip[], filters: Filters = {}) {
     if (filters.destination && trip.destination !== filters.destination) return false;
     if (filters.type && trip.type !== filters.type) return false;
     if (filters.difficulty && trip.difficulty !== filters.difficulty) return false;
-    if (filters.audience && !trip.audience.includes(filters.audience)) return false;
+    if (filters.audience === "women") {
+      if (!isFemaleOnlyTrip(trip)) return false;
+    } else if (filters.audience && !trip.audience.includes(filters.audience)) return false;
     if (filters.halfDome && !trip.halfDome) return false;
     if (!lengthMatches(trip, filters.length)) return false;
     if (!gradeMatches(trip, filters.grade)) return false;

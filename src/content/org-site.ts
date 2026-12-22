@@ -103,7 +103,7 @@ export const orgPrograms: OrgProgram[] = [
   {
     href: "/olympic-national-park-summer-camp-for-kids/",
     title: "Olympic",
-    text: "Coast, rainforest, and alpine lakes. Camps for ages 11–13 and for teens, including a young women’s program.",
+    text: "Coast, rainforest, and alpine lakes. Camps for students entering grades 6–8 and for teens entering grades 9–12, including a young women’s program.",
     destination: "olympic",
     image: shot("2023/11/olympic-national-park-youth-camps.jpg"),
     gallery: [
@@ -374,7 +374,7 @@ export const orgPages: PageDef[] = [
       {
         question: "Who are the youth programs for?",
         answer:
-          "Youth programs are for ages 11 through 17. They run in Yosemite, Olympic, Sequoia–Kings Canyon, and Joshua Tree, with group programs in Lassen Volcanic and a high-Sierra route on the Inyo National Forest. Ages and previous experience are printed on each trip.",
+          "Youth programs are for students entering grades 6 through 12. They run in Yosemite, Olympic, Sequoia–Kings Canyon, and Joshua Tree, with group programs in Lassen Volcanic and a high-Sierra route on the Inyo National Forest. Grade levels refer to the school year participants will be entering in the fall following their summer adventure. Age requirements may also apply. Entering grades and previous experience are printed on each trip.",
       },
       {
         question: "How do scholarships work?",
@@ -512,7 +512,7 @@ export const orgPages: PageDef[] = [
     path: "/yosemite-outdoor-education",
     title: "Yosemite National Park",
     seoTitle: "Yosemite youth programs",
-    description: "Backpacking summer camps in Yosemite for ages 11 through 18, from a first trip to a leadership expedition.",
+    description: "Backpacking summer camps in Yosemite for students entering grades 6 through 12, from a first trip to a leadership expedition.",
     template: "article",
     kicker: "Programs",
     blocks: [
@@ -541,7 +541,7 @@ export const orgPages: PageDef[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "The Yosemite camp model now runs in Olympic National Park: a shorter introduction for ages 11 to 13, teen backpacks, and a young women’s program. The landscape is the Pacific coast, mossy rainforest, and alpine crests.",
+        text: "The Yosemite camp model now runs in Olympic National Park: a shorter introduction for students entering grades 6–8, teen backpacks for students entering grades 9–12, and a young women’s program. The landscape is the Pacific coast, mossy rainforest, and alpine crests.",
       },
       {
         type: "paragraph",
@@ -579,13 +579,13 @@ export const orgPages: PageDef[] = [
     path: "/joshua-tree-national-park-youth-camps",
     title: "Joshua Tree National Park",
     seoTitle: "Joshua Tree youth camps",
-    description: "A five-day winter backpacking camp in Joshua Tree National Park for teens ages 13 to 17.",
+    description: "A five-day winter backpacking camp in Joshua Tree National Park for students entering grades 8–12.",
     template: "article",
     kicker: "Programs",
     blocks: [
       {
         type: "paragraph",
-        text: "The Joshua Tree program is a winter backpack for teens ages 13 to 17, added for the 2023–2024 winter. The route crosses Joshua tree woodland, rocky summits, canyons, and mining ruins. Days are about four to six hours, with a layover the group chooses.",
+        text: "The Joshua Tree program is a winter backpack for students entering grades 8–12, added for the 2023–2024 winter. The route crosses Joshua tree woodland, rocky summits, canyons, and mining ruins. Days are about four to six hours, with a layover the group chooses.",
       },
       {
         type: "paragraph",
@@ -682,7 +682,7 @@ export const orgPages: PageDef[] = [
       },
       {
         type: "note",
-        text: "Write Groups@LastingAdventures.org with the unit, ages, and the weeks you have. Scholarship details can go in the group inquiry form.",
+        text: "Write Groups@LastingAdventures.org with the unit, the entering grades, and the weeks you have. Scholarship details can go in the group inquiry form.",
       },
       {
         type: "links",
@@ -697,13 +697,13 @@ export const orgPages: PageDef[] = [
     path: "/inyo-national-forest-trips",
     title: "Inyo National Forest",
     seoTitle: "Inyo National Forest youth trips",
-    description: "A six-day alpine backpack from Mammoth Lakes through the Ansel Adams Wilderness into Yosemite, for teens ages 13 to 17.",
+    description: "A six-day alpine backpack from Mammoth Lakes through the Ansel Adams Wilderness into Yosemite, for students entering grades 9–12.",
     template: "article",
     kicker: "Programs",
     blocks: [
       {
         type: "paragraph",
-        text: "The Inyo program started in 2024. It is a six-day backpack for teens ages 13 to 17, from Mammoth Lakes through the Ansel Adams Wilderness and over passes into the Yosemite high country. Camp is beside alpine lakes, with 13,000-foot peaks overhead. Most trips have a chance to climb a summit or walk to a nearby lake, waterfall, or geologic feature. Ancient bristlecone pines are part of the country the route travels.",
+        text: "The Inyo program started in 2024. It is a six-day backpack for students entering grades 9–12, from Mammoth Lakes through the Ansel Adams Wilderness and over passes into the Yosemite high country. Camp is beside alpine lakes, with 13,000-foot peaks overhead. Most trips have a chance to climb a summit or walk to a nearby lake, waterfall, or geologic feature. Ancient bristlecone pines are part of the country the route travels.",
       },
       {
         type: "paragraph",

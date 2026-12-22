@@ -1,3 +1,4 @@
+import { PageAside } from "@/components/page-aside";
 import { PageAlerts } from "@/components/page-alerts";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Accordion, SectionHeading } from "@/components/controls";
@@ -15,7 +16,6 @@ import { placedAlertIds } from "@/lib/alerts";
 import { layoutHasSections, type TripLayout } from "@/lib/trip-layout";
 import { isOrgSite } from "@/lib/site-mode";
 import { tripadvisorPageQuotes } from "@/lib/tripadvisor-reviews";
-import Link from "next/link";
 
 function resolvedFaqs(items: ChosenFaq[], catalog: ReturnType<typeof listSiteFaqs>) {
   return items
@@ -85,23 +85,7 @@ export function LongformArticle({ article, html }: { article: LongformMeta; html
         ) : (
           articleBody
         )}
-        {org ? (
-          <aside className="z-10 h-fit rounded-3xl bg-forest p-5 text-paper lg:sticky lg:top-[calc(var(--site-header,6.5rem)+1rem)]">
-            <p className="text-xs uppercase tracking-[0.16em] text-gold">Office</p>
-            <p className="mt-3 font-serif text-3xl">{org.phoneDisplay}</p>
-            <a href={`mailto:${org.email}`} className="mt-2 block text-sm text-paper/80 hover:underline">
-              {org.email}
-            </a>
-            <p className="mt-3 text-sm text-paper/80">
-              {org.street}
-              <br />
-              {org.locality}, {org.region} {org.postalCode}
-            </p>
-            <Link href={isOrgSite() ? "/programs/" : "/trip-finder/"} className="mt-5 inline-flex rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink">
-              {isOrgSite() ? "See the programs" : "Find a trip"}
-            </Link>
-          </aside>
-        ) : null}
+        {org ? <PageAside /> : null}
       </div>
     </div>
   );
