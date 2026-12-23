@@ -102,7 +102,7 @@ export function DateList({
   const year = datesYear(title);
   return (
     <section id={id} className="mt-10 scroll-mt-[calc(var(--site-header,6.5rem)+4.5rem)]">
-      <h2 className="font-serif text-2xl tracking-tight text-ink">{datesHeading(title)}</h2>
+      <h2 className="trip-rule pt-8 font-serif text-2xl tracking-tight text-ink">{datesHeading(title)}</h2>
       <div className="mt-6 space-y-8">
         {months.map((month, index) => (
           <div key={`${month.label}-${index}`}>
@@ -145,6 +145,8 @@ function dayNumber(title: string, index: number) {
 
 function datesHeading(title: string) {
   const year = title.match(/\b(?:19|20)\d{2}\b/)?.[0];
+  const length = title.match(/\b(\d+)\s*[-–]?\s*day\b/i)?.[1];
+  if (year && length) return `${year} ${length}-day departures`;
   if (year) return `${year} departures`;
   return title.replace(/\s*by month\s*/i, " ").replace(/\s+/g, " ").trim();
 }

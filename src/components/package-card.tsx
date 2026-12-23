@@ -1,3 +1,4 @@
+import { FactTip } from "@/components/fact-tip";
 import { Icon, type IconName } from "@/components/icon";
 import { Photo } from "@/components/photo";
 import { XolaBook } from "@/components/xola-book";
@@ -135,7 +136,7 @@ export function TripFacts({
   columns,
   className = "",
 }: {
-  facts: { label: string; value: string; icon: IconName; wide?: boolean }[];
+  facts: { label: string; value: string; icon: IconName; wide?: boolean; hint?: string }[];
   levelRank?: number;
   priceNote?: string;
   cards?: boolean;
@@ -163,7 +164,10 @@ export function TripFacts({
     >
       <FactIcon name={fact.icon} large={cards} />
       <div className="min-w-0">
-        <dt className="text-xs font-medium text-muted">{fact.label}</dt>
+        <dt className="text-xs font-medium text-muted">
+          {fact.label}
+          {fact.hint ? <FactTip text={fact.hint} label={fact.label} /> : null}
+        </dt>
         <dd className={`mt-0.5 flex flex-col gap-1 text-ink ${cards ? "font-serif text-lg leading-snug tracking-tight" : "text-[15px] font-semibold leading-snug"}`}>
           {fact.label === "Level" && levelRank != null ? (
             <LevelDots rank={levelRank} large />

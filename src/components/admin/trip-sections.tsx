@@ -9,7 +9,6 @@ import { Tip } from "@/components/admin/tip";
 import { fieldClass, hintClass } from "@/components/admin/ui";
 import { VisualEditor } from "@/components/admin/visual-editor";
 import { AlertChoice } from "@/components/admin/alert-choice";
-import { datesYear, permitStatus } from "@/lib/departure-note";
 import { alertMenuLabel, type AlertOption } from "@/lib/alerts";
 import type { SiteFaq } from "@/lib/site-faqs";
 import { blankTripModule, type TripDate, type TripLayout, type TripModule, type TripQa } from "@/lib/trip-layout";
@@ -39,7 +38,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const journalTypes = ["html", "faqs", "photos", "reviews", "note"] as const;
-const tripTypes = ["html", "dates", "days", "details", "prepare", "faqs", "photos", "permits", "reviews", "note"] as const;
+const tripTypes = ["html", "dates", "days", "details", "prepare", "faqs", "photos", "reviews", "note"] as const;
 
 function storySource(layout: TripLayout) {
   return layout.modules
@@ -153,7 +152,6 @@ export function TripSections({
             module={module}
             update={update}
             media={media}
-            permitThrough={permitThrough(layout)}
             faqBlocks={journal && module.type === "html"}
             faqCatalog={journal ? faqCatalog : []}
             alerts={alerts}
@@ -197,11 +195,6 @@ function setDeparture(
   });
 }
 
-function permitThrough(layout: TripLayout) {
-  const permit = layout.modules.find((module) => module.type === "permits" && !module.hidden);
-  return permit?.type === "permits" ? permit.through : "";
-}
-
 function Note({ tips, text }: { tips: boolean; text: string }) {
   return tips ? <Tip text={text} /> : <span className={hintClass}>{text}</span>;
 }
@@ -210,7 +203,6 @@ function ModuleFields({
   module,
   update,
   media,
-  permitThrough: through,
   faqBlocks = false,
   faqCatalog = [],
   alerts = [],
@@ -219,7 +211,6 @@ function ModuleFields({
   module: TripModule;
   update: (next: TripModule) => void;
   media: { name: string; url: string }[];
-  permitThrough: string;
   faqBlocks?: boolean;
   faqCatalog?: SiteFaq[];
   alerts?: AlertOption[];
@@ -276,7 +267,7 @@ function ModuleFields({
                   </Field>
                   <Field label="Note">
                     <input
-                      value={date.note ?? permitStatus(date.when, datesYear(module.title), through)}
+                      value={date.note ?? ""}
                       onChange={(event) => setDeparture(module, update, index, dateIndex, { note: event.target.value })}
                       placeholder="Note for this date"
                       className={fieldClass}
@@ -297,7 +288,7 @@ function ModuleFields({
                 </div>
               ))}
             </div>
-            <Note tips={tips} text="The note stays on this date. It is not sent to Xola. It starts as Fully permitted or Permit pending. Change it, or clear it to remove the line. Open seats and sold out follow Xola when this trip is connected." />
+            <Note tips={tips} text="The note stays on this date. It is not sent to Xola. Open seats and sold out follow Xola when this trip is connected." />
             <button
               type="button"
               className="text-sm font-semibold text-pine"
@@ -325,6 +316,8 @@ function ModuleFields({
       <>
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-moss">Note under the trip name</p>
         <PieceEditor html={module.note} media={media} onChange={(note) => update({ ...module, note })} />
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-moss">Note after the days</p>
+        <PieceEditor html={module.footer} media={media} onChange={(footer) => update({ ...module, footer })} />
         {module.days.map((day, index) => (
           <fieldset key={`${day.title}-${index}`} className="grid gap-2 rounded-2xl border border-line p-3">
             <div className="flex justify-end">

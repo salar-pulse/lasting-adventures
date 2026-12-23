@@ -27,7 +27,7 @@ import {
 } from "@/lib/format";
 import { formatTripBody } from "@/lib/format-body";
 import { layoutFromFormatted } from "@/lib/trip-layout";
-import { loadDepartureSeats } from "@/lib/xola";
+import { loadTripDepartures } from "@/lib/xola";
 import { getLongformHtml } from "@/lib/longform";
 import { breadcrumbJsonLd, faqJsonLd, tripJsonLd } from "@/lib/seo";
 import type { Trip } from "@/lib/types";
@@ -56,9 +56,9 @@ export async function TripView({ trip }: { trip: Trip }) {
   const body = getLongformHtml(trip.path);
   const formatted = body ? formatTripBody(body, trip.name) : null;
   const layout = getTripLayout(trip.id) ?? (formatted ? layoutFromFormatted(formatted) : null);
-  const included = layout?.modules.some((module) => module.type === "details" && /all-inclusive/i.test(module.html)) ?? false;
-  const facts: { label: string; value: string; icon: IconName; wide?: boolean }[] = [
-    ...(grades ? [{ label: "Entering grades", value: grades, icon: "people" as const }] : []),
+  const included = layout?.modules.some((module) => module.type === "details" && /our trips are all-inclusive/i.test(module.html)) ?? false;
+  const facts: { label: string; value: string; icon: IconName; wide?: boolean; hint?: string }[] = [
+    ...(grades ? [{ label: "Entering grades", value: grades, icon: "people" as const, hint: GRADE_LEVEL_NOTE }] : []),
     { label: "Length", value: formatDuration(trip), icon: "calendar" },
     { label: "Distance", value: formatMiles(trip.miles), icon: "route" },
     { label: "Level", value: trip.difficulty ? difficultyLabel[trip.difficulty] : "Not rated", icon: "mountain" },
@@ -66,7 +66,11 @@ export async function TripView({ trip }: { trip: Trip }) {
   ];
   const label = bookLabel(trip, "page");
   const experienceId = trip.xolaId ?? trip.xolaOptions?.[0]?.id;
-  const seats = layout && experienceId ? await loadDepartureSeats(experienceId, layout) : undefined;
+  const liveByExperience = layout ? await loadTripDepartures(trip, layout) : undefined;
+  const seatsByExperience = liveByExperience
+    ? Object.fromEntries(Object.entries(liveByExperience).map(([id, live]) => [id, live.seats]))
+    : undefined;
+  const seats = experienceId ? seatsByExperience?.[experienceId] : undefined;
 
   return (
     <article className="pb-28 lg:pb-0">
@@ -103,14 +107,23 @@ export async function TripView({ trip }: { trip: Trip }) {
           priceNote={priceNote(trip)}
           cards
         />
-        {grades ? <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">{GRADE_LEVEL_NOTE}</p> : null}
       </div>
       <PageAlerts path={trip.path} skip={layout ? placedAlertIds(layout.modules) : []} className="mx-auto max-w-6xl px-4 pt-6 lg:px-6" />
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-6 lg:pb-10 lg:pt-8">
         <div className="contents lg:block">
           <div className="order-2 min-w-0 lg:order-none">
           {layout ? (
-            <TripStory layout={layout} tripName={trip.name} experienceId={experienceId} seller={org.xolaSeller} seats={seats} />
+            <TripStory
+              layout={layout}
+              tripName={trip.name}
+              experienceId={experienceId}
+              seller={org.xolaSeller}
+              seats={seats}
+              seatsByExperience={seatsByExperience}
+              liveByExperience={liveByExperience}
+              durationDays={trip.durationDays}
+              xolaOptions={trip.xolaOptions}
+            />
           ) : (
             <>
               <h2 className="mt-10 font-serif text-2xl tracking-tight text-ink">The trip</h2>

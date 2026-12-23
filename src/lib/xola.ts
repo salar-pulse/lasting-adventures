@@ -5,9 +5,11 @@ import {
   normalizeIso,
   openSeats,
   planDepartureSync,
+  seasonWindows,
   todayInCalifornia,
   type DeparturePlan,
 } from "@/lib/xola-departures";
+import { datesYear } from "@/lib/departure-note";
 import { durationMinutes, readListings, type XolaListing } from "@/lib/xola-catalog";
 
 const API = "https://xola.com/api";
@@ -33,6 +35,76 @@ type RemoteSchedule = {
 export type AlignResult =
   | { ok: true; layout: TripLayout; scheduleId?: string; added: number; pushed: boolean }
   | { ok: false; error: string; scheduleId?: string };
+
+export type LiveDepartures = {
+  seats: Record<string, number>;
+  dates: string[];
+};
+
+function departureYears(layout: TripLayout) {
+  const years = layout.modules.flatMap((module) => {
+    if (module.type !== "dates" || module.hidden) return [];
+    const year = datesYear(module.title);
+    return year ? [year] : [];
+  });
+  return [...new Set(years)];
+}
+
+/** Live Xola dates and seats for each listing on the trip. Grouped camps load the matching 6-day or 13-day listing. */
+export async function loadTripDepartures(
+  trip: { xolaId?: string; xolaOptions?: { id: string; label: string }[] },
+  layout: TripLayout,
+) {
+  const options = trip.xolaOptions?.length ? trip.xolaOptions : trip.xolaId ? [{ id: trip.xolaId, label: "" }] : [];
+  const scoped = layout.modules.some((module) => module.type === "dates" && module.option);
+  const fallbackId = trip.xolaId ?? options[0]?.id;
+  const chosen = scoped ? options : fallbackId ? [{ id: fallbackId, label: "" }] : [];
+  const years = departureYears(layout);
+  const liveByExperience: Record<string, LiveDepartures> = {};
+  await Promise.all(
+    chosen.map(async (option) => {
+      const live = years.length ? await loadLiveDepartures(option.id, years) : undefined;
+      if (live) liveByExperience[option.id] = live;
+    }),
+  );
+  return liveByExperience;
+}
+
+/** Seats for each Xola listing on the trip. Grouped camp dates use the matching 6-day or 13-day listing. */
+export async function loadTripDepartureSeats(
+  trip: { xolaId?: string; xolaOptions?: { id: string; label: string }[] },
+  layout: TripLayout,
+) {
+  const live = await loadTripDepartures(trip, layout);
+  return Object.fromEntries(Object.entries(live).map(([id, item]) => [id, item.seats]));
+}
+
+async function loadLiveDepartures(experienceId: string, years: number[]) {
+  if (!experienceIdSafe(experienceId)) return undefined;
+  const today = todayInCalifornia();
+  const seats: Record<string, number> = {};
+  const dates: string[] = [];
+  for (const year of years) {
+    const windows = await Promise.all(
+      seasonWindows(year).map(async (window) => {
+        const body = await readAvailability(experienceId, window.start, window.end);
+        return body;
+      }),
+    );
+    if (windows.some((body) => !body)) return undefined;
+    for (const body of windows) {
+      if (!body) continue;
+      for (const [iso, value] of Object.entries(body)) {
+        const day = normalizeIso(iso);
+        if (!day || day < today || !day.startsWith(String(year))) continue;
+        const open = openSeats(value);
+        seats[day] = open ?? 0;
+        dates.push(day);
+      }
+    }
+  }
+  return { seats, dates: [...new Set(dates)].sort() };
+}
 
 /** Open seats for each visible departure. Missing Xola data leaves the page's own sold-out text in place. */
 export async function loadDepartureSeats(experienceId: string, layout: TripLayout) {
@@ -206,7 +278,8 @@ async function readAvailability(experienceId: string, start: string, end: string
     );
     if (!response.ok) return null;
     const body: unknown = await response.json();
-    if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+    if (Array.isArray(body)) return body.length ? null : {};
+    if (!body || typeof body !== "object") return null;
     return body as Record<string, unknown>;
   } catch {
     return null;

@@ -2,14 +2,14 @@ import type { FormattedTrip, TripReview, TripSection } from "@/lib/format-body";
 
 export type TripQa = { question: string; answer: string; catalogId?: string };
 export type TripDay = { title: string; meta: string; html: string };
-/** `note: null` keeps the automatic permit line. A string replaces it, and "" removes it. */
+/** `note: null` leaves the date without a note. A string sets the note, and "" removes it. */
 export type TripDate = { when: string; note: string | null };
 export type TripMonth = { label: string; dates: TripDate[] };
 
 export type TripModule =
   | { id: string; hidden: boolean; type: "html"; html: string }
-  | { id: string; hidden: boolean; type: "dates"; title: string; months: TripMonth[] }
-  | { id: string; hidden: boolean; type: "days"; note: string; days: TripDay[] }
+  | { id: string; hidden: boolean; type: "dates"; title: string; months: TripMonth[]; option?: string }
+  | { id: string; hidden: boolean; type: "days"; note: string; footer: string; days: TripDay[] }
   | { id: string; hidden: boolean; type: "details"; html: string }
   | { id: string; hidden: boolean; type: "prepare"; items: TripQa[] }
   | { id: string; hidden: boolean; type: "faqs"; items: TripQa[] }
@@ -32,16 +32,12 @@ export function layoutFromFormatted(formatted: FormattedTrip): TripLayout {
   const modules: TripModule[] = [];
   let htmlCount = 0;
   let dateCount = 0;
-  let placedPermit = false;
+  let daysCount = 0;
   for (const section of formatted.sections) {
     if (section.kind === "dates" && /\b2026\b/.test(section.title)) {
       modules.push(datesModule(section, dateCount, true));
       dateCount += 1;
       continue;
-    }
-    if (section.kind === "dates" && !placedPermit && formatted.permitHtml) {
-      modules.push({ id: "permits", hidden: false, type: "permits", html: formatted.permitHtml, through: formatted.permitThrough ?? "" });
-      placedPermit = true;
     }
     if (section.kind === "html") {
       modules.push({ id: `html-${htmlCount}`, hidden: false, type: "html", html: section.html });
@@ -50,7 +46,15 @@ export function layoutFromFormatted(formatted: FormattedTrip): TripLayout {
       modules.push(datesModule(section, dateCount, false));
       dateCount += 1;
     } else if (section.kind === "days") {
-      modules.push({ id: "itinerary", hidden: false, type: "days", note: section.note, days: section.days });
+      modules.push({
+        id: daysCount === 0 ? "itinerary" : `itinerary-${daysCount}`,
+        hidden: false,
+        type: "days",
+        note: section.note,
+        footer: section.footer,
+        days: section.days,
+      });
+      daysCount += 1;
     } else if (section.kind === "details") {
       modules.push({ id: "details", hidden: false, type: "details", html: section.html });
     } else if (section.kind === "prepare") {
@@ -58,9 +62,6 @@ export function layoutFromFormatted(formatted: FormattedTrip): TripLayout {
     } else {
       modules.push({ id: "faqs", hidden: false, type: "faqs", items: section.items });
     }
-  }
-  if (!placedPermit && formatted.permitHtml) {
-    modules.push({ id: "permits", hidden: false, type: "permits", html: formatted.permitHtml, through: formatted.permitThrough ?? "" });
   }
   modules.push({ id: "photos", hidden: formatted.photos.length === 0, type: "photos", photos: formatted.photos });
   modules.push({ id: "reviews", hidden: formatted.reviews.length === 0, type: "reviews", reviews: formatted.reviews });
@@ -82,6 +83,7 @@ function datesModule(section: Extract<TripSection, { kind: "dates" }>, index: nu
       label: month.label,
       dates: month.dates.map((when) => ({ when, note: null })),
     })),
+    ...(section.option ? { option: section.option } : {}),
   };
 }
 
@@ -174,7 +176,8 @@ function readModule(value: unknown): TripModule | null {
           .slice(0, 18)
       : [];
     if (!title) return null;
-    return { id, hidden, type, title, months };
+    const option = clip((value as { option?: unknown }).option, 40);
+    return { id, hidden, type, title, months, ...(option ? { option } : {}) };
   }
   if (type === "days") {
     const days = Array.isArray((value as { days?: unknown }).days)
@@ -188,7 +191,14 @@ function readModule(value: unknown): TripModule | null {
           .filter((day): day is TripDay => Boolean(day))
           .slice(0, 20)
       : [];
-    return { id, hidden, type, note: clip((value as { note?: unknown }).note, 4000), days };
+    return {
+      id,
+      hidden,
+      type,
+      note: clip((value as { note?: unknown }).note, 4000),
+      footer: clip((value as { footer?: unknown }).footer, 8000),
+      days,
+    };
   }
   if (type === "prepare" || type === "faqs") {
     const items = Array.isArray((value as { items?: unknown }).items)
@@ -251,7 +261,7 @@ export function blankTripModule(type: TripModule["type"], alertId = ""): TripMod
   if (type === "alert") return { id, hidden: false, type, alertId };
   if (type === "html") return { id, hidden: false, type, html: "<p></p>" };
   if (type === "dates") return { id, hidden: false, type, title: "Departure dates", months: [{ label: "May", dates: [] }] };
-  if (type === "days") return { id, hidden: false, type, note: "", days: [{ title: "Day 1", meta: "", html: "" }] };
+  if (type === "days") return { id, hidden: false, type, note: "", footer: "", days: [{ title: "Day 1", meta: "", html: "" }] };
   if (type === "details") return { id, hidden: false, type, html: "" };
   if (type === "prepare") return { id, hidden: false, type, items: [{ question: "What should I bring?", answer: "" }] };
   if (type === "faqs") return { id, hidden: false, type, items: [{ question: "", answer: "" }] };

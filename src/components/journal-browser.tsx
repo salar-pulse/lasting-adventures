@@ -107,11 +107,9 @@ export function JournalBrowser({ posts }: { posts: Post[] }) {
                   <Photo src={post.image} alt="" className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
                 </div>
                 <div className="flex flex-1 flex-col p-4">
-                  {post.publishedAt || post.author ? (
+                  {post.publishedAt ? (
                     <p className="text-sm text-muted">
-                      {post.publishedAt ? <time dateTime={post.publishedAt}>{formatJournalDate(post.publishedAt)}</time> : null}
-                      {post.publishedAt && post.author ? <span> · </span> : null}
-                      {post.author ? <span>{post.author}</span> : null}
+                      <time dateTime={post.publishedAt}>{formatJournalDate(post.publishedAt)}</time>
                     </p>
                   ) : null}
                   <h2 className="mt-1.5 font-serif text-xl leading-tight text-ink group-hover:underline">{post.title}</h2>

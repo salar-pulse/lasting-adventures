@@ -485,7 +485,7 @@ function faqsFromLayout(layout: TripLayout): BlogPost["faqs"] {
 function sanitizeModule(module: TripModule): TripModule {
   if (module.type === "html" || module.type === "details" || module.type === "note") return { ...module, html: sanitizeHtml(module.html) };
   if (module.type === "permits") return { ...module, html: sanitizeHtml(module.html) };
-  if (module.type === "days") return { ...module, note: sanitizeHtml(module.note), days: module.days.map((day) => ({ ...day, html: sanitizeHtml(day.html) })) };
+  if (module.type === "days") return { ...module, note: sanitizeHtml(module.note), footer: sanitizeHtml(module.footer), days: module.days.map((day) => ({ ...day, html: sanitizeHtml(day.html) })) };
   if (module.type === "prepare" || module.type === "faqs") return { ...module, items: module.items.map((item) => ({ ...item, answer: sanitizeHtml(item.answer) })) };
   if (module.type === "reviews") return { ...module, reviews: module.reviews.map((review) => ({ ...review, quote: sanitizeHtml(review.quote) })) };
   return module;
@@ -542,7 +542,7 @@ function layoutHasVisibleContent(layout: TripLayout) {
   return layout.modules.some((module) => {
     if (module.hidden) return false;
     if (module.type === "html" || module.type === "details" || module.type === "note" || module.type === "permits") return htmlHasContent(module.html);
-    if (module.type === "days") return module.days.length > 0 || htmlHasContent(module.note);
+    if (module.type === "days") return module.days.length > 0 || htmlHasContent(module.note) || htmlHasContent(module.footer);
     if (module.type === "dates") return module.months.some((month) => month.label.trim().length > 0);
     if (module.type === "prepare" || module.type === "faqs") return module.items.some((item) => item.question.trim() || htmlHasContent(item.answer));
     if (module.type === "photos") return module.photos.length > 0;

@@ -6,8 +6,43 @@ import { PhotoGallery } from "@/components/photo-gallery";
 import { ReviewRotator } from "@/components/review-rotator";
 import { XolaBook } from "@/components/xola-book";
 import { emphasizeLeads } from "@/lib/lead-in";
-import type { TripLayout, TripModule } from "@/lib/trip-layout";
+import type { TripLayout, TripModule, TripMonth } from "@/lib/trip-layout";
+import { datesYear } from "@/lib/departure-note";
+import { monthsFromDepartures, notesByDeparture } from "@/lib/xola-departures";
+import type { LiveDepartures } from "@/lib/xola";
 import Link from "next/link";
+
+function optionKey(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+function experienceForDates(
+  option: string | undefined,
+  experienceId: string | undefined,
+  xolaOptions?: { id: string; label: string }[],
+) {
+  if (option && xolaOptions?.length) {
+    const match = xolaOptions.find((item) => optionKey(item.label) === optionKey(option));
+    if (match) return match.id;
+  }
+  return experienceId;
+}
+
+function durationForDates(option: string | undefined, durationDays: number) {
+  const length = option?.match(/\b(\d+)\s*[-–]?\s*day\b/i)?.[1];
+  return length ? Number(length) : durationDays;
+}
+
+function monthsForDates(
+  module: Extract<TripModule, { type: "dates" }>,
+  live: LiveDepartures | undefined,
+  durationDays: number,
+): TripMonth[] {
+  if (!live) return module.months;
+  const year = datesYear(module.title);
+  const dates = year ? live.dates.filter((iso) => iso.startsWith(String(year))) : live.dates;
+  return monthsFromDepartures(dates, durationForDates(module.option, durationDays), notesByDeparture(module.months, year));
+}
 
 export function TripStory({
   layout,
@@ -15,6 +50,10 @@ export function TripStory({
   experienceId,
   seller,
   seats,
+  seatsByExperience,
+  liveByExperience,
+  durationDays = 1,
+  xolaOptions,
   policies = true,
 }: {
   layout: TripLayout;
@@ -22,13 +61,16 @@ export function TripStory({
   experienceId?: string;
   seller: string;
   seats?: Readonly<Record<string, number>>;
+  seatsByExperience?: Readonly<Record<string, Readonly<Record<string, number>>>>;
+  liveByExperience?: Readonly<Record<string, LiveDepartures>>;
+  durationDays?: number;
+  xolaOptions?: { id: string; label: string }[];
   policies?: boolean;
 }) {
-  const visible = layout.modules.filter((module) => !module.hidden);
-  const permit = visible.find((module) => module.type === "permits");
-  const through = permit?.type === "permits" ? permit.through || null : null;
+  const visible = layout.modules.filter((module) => !module.hidden && module.type !== "permits");
   const firstDates = visible.find((module) => module.type === "dates")?.id;
   const itinerary = visible.find((module) => module.type === "days");
+  const firstDays = itinerary?.id;
   const meetingItem =
     !itinerary && layout.meeting.trim()
       ? { question: "Where and when do we meet?", answer: `<p>${escapeHtml(meetingLine(layout.meeting))}</p>` }
@@ -47,40 +89,41 @@ export function TripStory({
               <FutureDatesNote key={module.id} experienceId={experienceId} seller={seller} />
             );
           }
-          return <Longform key={module.id} html={module.html} />;
+          return <Longform key={module.id} html={module.html} className="trip-copy" />;
         }
-        if (module.type === "permits") return <PermitNotice key={module.id} html={module.html} through={module.through || null} />;
         if (module.type === "alert") return <PlacedAlert key={module.id} alertId={module.alertId} className="my-8" />;
         if (module.type === "dates") {
+          const listingId = experienceForDates(module.option, experienceId, xolaOptions);
+          const live = listingId ? liveByExperience?.[listingId] : undefined;
           return (
             <div key={module.id} id={module.id === firstDates ? "trip-dates" : undefined}>
               <DateList
                 title={module.title}
-                months={module.months}
-                experienceId={experienceId}
+                months={monthsForDates(module, live, durationDays)}
+                experienceId={listingId}
                 seller={seller}
-                permittedThrough={through}
-                bookHref={experienceId ? undefined : "#book"}
-                seats={seats}
+                bookHref={listingId ? undefined : "#book"}
+                seats={live?.seats ?? seatsByExperience?.[listingId ?? ""] ?? seats}
               />
             </div>
           );
         }
         if (module.type === "days") {
+          const first = module.id === firstDays;
           return (
             <div key={module.id}>
-              <SectionHeading id="trip-days" icon="route">
+              <SectionHeading id={first ? "trip-days" : undefined} icon="route">
                 Itinerary
               </SectionHeading>
-              {layout.meeting ? <p className="mt-3 font-bold text-ink">{meetingLine(layout.meeting)}</p> : null}
-              {layout.mapHref ? (
+              {first && layout.meeting ? <p className="mt-3 font-bold text-ink">{meetingLine(layout.meeting)}</p> : null}
+              {first && layout.mapHref ? (
                 <p className="mt-3">
                   <a href={layout.mapHref} className="text-sm font-semibold text-pine underline underline-offset-2" target="_blank" rel="noreferrer">
                     {layout.mapLabel || "Map and elevation"}
                   </a>
                 </p>
               ) : null}
-              <p className="mt-4 font-serif text-2xl tracking-tight text-ink">{tripName}</p>
+              {first ? <p className="mt-4 font-serif text-2xl tracking-tight text-ink">{tripName}</p> : null}
               {module.note ? <Longform html={module.note} /> : null}
               <Accordion
                 variant="day"
@@ -90,6 +133,7 @@ export function TripStory({
                   body: <Longform html={day.html} />,
                 }))}
               />
+              {module.footer ? <Longform html={module.footer} /> : null}
             </div>
           );
         }
@@ -160,6 +204,7 @@ export function TripStory({
           );
         }
         if (module.type === "reviews") return <ReviewRotator key={module.id} reviews={module.reviews} />;
+        if (module.type === "permits") return null;
         return (
           <div key={module.id}>
             <SectionHeading icon="list">{module.title}</SectionHeading>
@@ -213,22 +258,6 @@ function FutureDatesNote({ experienceId, seller }: { experienceId?: string; sell
         </a>
       )}{" "}
       for later departures.
-    </aside>
-  );
-}
-
-function PermitNotice({ html, through }: { html: string; through: string | null }) {
-  return (
-    <aside className="mt-10 rounded-2xl border border-line bg-card p-5" aria-labelledby="trip-permits">
-      <h2 id="trip-permits" className="font-serif text-2xl tracking-tight text-ink">
-        Permits
-      </h2>
-      <Longform html={html} />
-      {through ? (
-        <p className="mt-3 text-sm leading-relaxed text-ink">
-          Departures that start on or before {through} are marked fully permitted. Later dates are still waiting on the park.
-        </p>
-      ) : null}
     </aside>
   );
 }

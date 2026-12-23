@@ -103,6 +103,51 @@ export function availabilityWindows(isos: string[]) {
   return windows;
 }
 
+/** Xola availability windows that cover a calendar year, each at most 60 days. */
+export function seasonWindows(year: number) {
+  const windows: { start: string; end: string }[] = [];
+  let start = `${year}-01-01`;
+  const last = `${year}-12-31`;
+  while (start <= last) {
+    const spanned = addDays(start, 59);
+    const end = spanned < last ? spanned : last;
+    windows.push({ start, end });
+    start = addDays(end, 1);
+  }
+  return windows;
+}
+
+/** Month groups for the public date list, using Xola start days and the trip length. */
+export function monthsFromDepartures(
+  isos: string[],
+  durationDays: number,
+  notes: Readonly<Record<string, string | null>> = {},
+): TripMonth[] {
+  const months: TripMonth[] = [];
+  for (const iso of unique(isos.map(normalizeIso).filter(Boolean)).sort()) {
+    const formatted = formatDeparture(iso, durationDays);
+    if (!formatted) continue;
+    const date: TripDate = { when: formatted.when, note: notes[iso] ?? null };
+    const month = months.find((item) => item.label === formatted.month);
+    if (month) month.dates.push(date);
+    else months.push({ label: formatted.month, dates: [date] });
+  }
+  return months;
+}
+
+/** Notes already written on the page, keyed by the departure start day. */
+export function notesByDeparture(months: TripMonth[], year: number | null) {
+  const notes: Record<string, string | null> = {};
+  if (!year) return notes;
+  for (const month of months) {
+    for (const date of month.dates) {
+      const iso = departureIso(date.when, year);
+      if (iso) notes[iso] = date.note;
+    }
+  }
+  return notes;
+}
+
 export function openSeats(value: unknown) {
   if (typeof value === "number" && Number.isFinite(value)) return Math.max(0, Math.floor(value));
   if (Array.isArray(value)) {

@@ -1,4 +1,4 @@
-import { departureIso, formatDeparture, openSeats, planDepartureSync } from "./xola-departures";
+import { departureIso, formatDeparture, monthsFromDepartures, openSeats, planDepartureSync, seasonWindows } from "./xola-departures";
 import type { TripLayout } from "./trip-layout";
 
 function assert(condition: unknown, message: string) {
@@ -51,5 +51,15 @@ assert(departureIso("Fri, May 28th – Mon, May 31st", 2027) === "2027-05-28", "
 assert(formatDeparture("2027-05-28", 4)?.when === "Fri, May 28th – Mon, May 31st", "formatted range");
 assert(openSeats([9]) === 9, "open seats");
 assert(openSeats([0]) === 0, "sold out");
+
+const windows = seasonWindows(2027);
+assert(windows[0]?.start === "2027-01-01", "season starts in January");
+assert(windows.at(-1)?.end === "2027-12-31", "season ends in December");
+assert(windows.every((window) => window.start <= window.end), "season windows stay in order");
+
+const liveMonths = monthsFromDepartures(["2027-06-13", "2027-07-11", "2027-08-01"], 6, { "2027-08-01": "Call the office" });
+assert(liveMonths.map((month) => month.label).join(",") === "June,July,August", "live dates group by month");
+assert(liveMonths[0]?.dates[0]?.when === "Sun, June 13th – Fri, June 18th", "6-day range");
+assert(liveMonths[2]?.dates[0]?.note === "Call the office", "matching notes stay on the live date");
 
 console.log("xola departure notes stayed put");
